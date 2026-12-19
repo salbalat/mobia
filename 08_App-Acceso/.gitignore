@@ -1,0 +1,12 @@
+node_modules/
+data/
+.env
+.DS_Store
+*.log
+.vercel
+
+# El rastreo de scouting SI se versiona: es el dato que consume
+# src/scouting.js, y sin el fichero la pantalla sale vacia en Vercel.
+# Lo regenera 10_SuperAgente-Scouting con: node cli.js exportar
+!data/
+!data/oportunidades.json

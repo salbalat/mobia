@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Busco casa en València · Mobia</title>
+<link rel="icon" type="image/svg+xml" href="mobia-icono.svg">
+<meta name="description" content="Dinos qué vivienda buscas en València y te enseñamos las de nuestra cartera que encajan contigo. Gratis y sin compromiso.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300;6..72,400;6..72,500&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* Mismo diseño que la página de valoración (colores de Mobia). */
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{--arena:#e7eff4;--fondo:#f5f8fa;--carbon:#1c2b36;--tinta2:#3b5566;--tenue:#6f8796;--borde:#c3d5df;--ocre:#0b78a8;--error:#9b2c1a;--ok:#2f5d3a}
+  html,body{background:var(--fondo);color:var(--carbon);font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:16px;line-height:1.55}
+  a{color:inherit}
+  .seclabel{font-family:'Space Grotesk',monospace;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--tenue)}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 32px}
+  header{background:var(--arena)}
+  header .wrap{display:flex;align-items:center;gap:24px;padding-block:18px}
+  header img{height:42px;display:block}
+  header .de{font-size:13px;color:#3b5566;letter-spacing:.04em}
+  header .tel{margin-left:auto;font-size:15px;color:var(--tinta2);text-decoration:none}
+  .hero{background:linear-gradient(135deg,#0b78a8 0%,#145a7a 55%,#1c2b36 100%);color:#fff}
+  .hero .wrap{padding-block:64px 56px}
+  .hero .seclabel{color:var(--arena)}
+  .hero h1{font-family:'Newsreader',Georgia,serif;font-weight:300;font-size:clamp(36px,5vw,56px);line-height:1.04;max-width:780px;margin-top:16px;text-wrap:balance}
+  .hero p{font-size:18px;max-width:600px;margin-top:18px;color:#e7eff4}
+  #zona{background:#e7eff4;padding-block:56px}
+  .tarjeta{background:#fff;border:1px solid #d6e2ea;border-radius:2px;padding:32px;max-width:760px;margin:0 auto}
+  h2{font-family:'Newsreader',Georgia,serif;font-weight:400;font-size:clamp(28px,3.2vw,40px);line-height:1.06;margin:10px 0 10px}
+  .intro{color:var(--tinta2);margin-bottom:22px}
+  .pestanas{display:flex;gap:0;border-bottom:1px solid var(--borde);margin-bottom:22px}
+  .pestanas button{all:unset;cursor:pointer;padding:10px 18px;font-weight:600;color:var(--tenue);border-bottom:2px solid transparent}
+  .pestanas button[aria-selected=true]{color:var(--carbon);border-color:var(--carbon)}
+  .campos{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .campos .ancho{grid-column:1/-1}
+  fieldset{border:0;margin-top:22px}
+  legend{font-family:'Space Grotesk',monospace;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--tenue);margin-bottom:12px}
+  label{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ocre);font-weight:600;display:block;margin-bottom:6px}
+  input,select,textarea{font:inherit;font-size:16px;color:var(--carbon);width:100%;border:1px solid var(--borde);background:#fff;border-radius:2px;padding:12px 14px}
+  textarea{min-height:80px;resize:vertical}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chips label{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--borde);border-radius:999px;padding:7px 13px;font-size:14px;color:var(--tinta2)}
+  .chips input{width:16px;height:16px;accent-color:var(--carbon)}
+  .chips label:has(input:checked){background:var(--carbon);color:var(--arena);border-color:var(--carbon)}
+  .zona-fila{display:flex;gap:8px;margin-bottom:10px}
+  .zona-fila input{flex:1}
+  .zona-fila button{flex:none;width:auto;padding:0 18px}
+  .elegidas{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+  .elegidas button{all:unset;cursor:pointer;background:var(--carbon);color:var(--arena);border-radius:999px;padding:7px 13px;font-size:14px}
+  .ideas{display:flex;flex-wrap:wrap;gap:6px}
+  .ideas button{all:unset;cursor:pointer;border:1px dashed var(--borde);border-radius:999px;padding:5px 11px;font-size:13px;color:var(--tinta2)}
+  .acepto{display:flex;gap:10px;align-items:flex-start;margin:18px 0 0;font-size:14px;color:var(--tinta2)}
+  .acepto input{width:20px;height:20px;flex:none;margin-top:2px;accent-color:var(--carbon)}
+  .acepto label{font-size:14px;letter-spacing:0;text-transform:none;color:var(--tinta2);font-weight:400;margin:0}
+  .btn{display:inline-block;font:inherit;font-size:16px;font-weight:600;border:0;border-radius:2px;padding:15px 26px;cursor:pointer;text-decoration:none;margin-top:22px}
+  .btn-oscuro{background:var(--carbon);color:var(--arena);width:100%}
+  .btn-sec{background:none;border:1px solid var(--borde);color:var(--tinta2);padding:10px 16px;font-size:14px}
+  .btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible,.pestanas button:focus-visible{outline:2px solid var(--carbon);outline-offset:2px}
+  .trampa{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+  .aviso{font-size:15px;margin-top:14px;min-height:1.2em}
+  .aviso.error{color:var(--error)} .aviso.bien{color:var(--ok)}
+  .rgpd{font-size:13px;color:var(--tenue);margin-top:14px}
+  .rgpd summary{cursor:pointer;color:var(--ocre)}
+  .rgpd p{margin-top:8px}
+  .cuenta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:8px}
+  .cuenta .quien{color:var(--tinta2)}
+  .resumen{margin-top:16px;padding:16px;background:var(--fondo);border-left:3px solid var(--arena);color:var(--tinta2)}
+  .baja{margin-top:28px;border-top:1px solid #d6e2ea;padding-top:18px;font-size:14px;color:var(--tinta2)}
+  .baja summary{cursor:pointer;color:var(--ocre)}
+  #pisos{padding-block:48px}
+  #pisos .cab{max-width:760px;margin:0 auto 18px}
+  .rejilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+  .piso{background:#fff;border:1px solid #d6e2ea;border-radius:2px;display:flex;flex-direction:column}
+  .piso .foto{aspect-ratio:4/3;background:linear-gradient(135deg,#e7eff4,#0b78a8);background-size:cover;background-position:center;display:flex;align-items:flex-end;padding:12px}
+  .piso .foto span{background:rgba(28,43,54,.78);color:var(--arena);font-family:'Space Grotesk',monospace;font-size:12px;letter-spacing:.12em;padding:4px 8px}
+  .piso .cuerpo{padding:18px;display:flex;flex-direction:column;gap:6px;flex:1}
+  .piso h3{font-family:'Newsreader',Georgia,serif;font-weight:400;font-size:24px;line-height:1.1}
+  .piso .precio{font-size:20px;font-weight:600;font-variant-numeric:tabular-nums}
+  .piso .datos{color:var(--tinta2);font-size:15px}
+  .piso .motivos{font-size:13px;color:var(--ocre)}
+  .piso .btn{margin-top:auto;padding:12px 18px;font-size:15px}
+  .piso .btn[disabled]{background:#d6e2ea;color:var(--tinta2);cursor:default}
+  .sin{color:var(--tinta2);text-align:center;padding:30px;background:#fff;border:1px solid #d6e2ea}
+  footer{background:var(--carbon);color:#a9c3d1;font-size:14px}
+  footer .wrap{padding-block:32px;display:flex;flex-wrap:wrap;gap:24px 48px;justify-content:space-between}
+  [hidden]{display:none!important}
+  @media (max-width:560px){ .wrap{padding:0 18px} .campos{grid-template-columns:1fr} .tarjeta{padding:22px} }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <img src="mobia-logo.svg" alt="Mobia">
+    <a class="tel" href="tel:+34960660660"><b>960 660 660</b></a>
+  </div>
+</header>
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="seclabel">Busco casa · València</div>
+      <h1>Dinos qué casa buscas y te enseñamos las que tenemos para ti.</h1>
+      <p>Crea tu cuenta gratis, cuéntanos zona, precio y tamaño, y te avisamos cuando haya viviendas de nuestra cartera que encajen contigo.</p>
+    </div>
+  </section>
+  <section id="zona">
+    <div class="wrap">
+      <!-- Sin sesión: crear cuenta o entrar -->
+      <div class="tarjeta" id="acceso">
+        <div class="pestanas" role="tablist">
+          <button role="tab" id="t-alta" aria-selected="true" aria-controls="f-alta">Crear cuenta</button>
+          <button role="tab" id="t-entrar" aria-selected="false" aria-controls="f-entrar">Ya tengo cuenta</button>
+        </div>
+        <form id="f-alta" novalidate>
+          <div class="campos">
+            <div class="ancho"><label for="a-nombre">Nombre</label><input id="a-nombre" autocomplete="name" placeholder="Tu nombre"></div>
+            <div><label for="a-email">Email</label><input id="a-email" type="email" autocomplete="email" placeholder="tu@email.com"></div>
+            <div><label for="a-telefono">Teléfono (opcional)</label><input id="a-telefono" type="tel" autocomplete="tel" placeholder="+34 6…"></div>
+            <div class="ancho"><label for="a-password">Contraseña (mínimo 8 caracteres)</label><input id="a-password" type="password" autocomplete="new-password"></div>
+          </div>
+          <div class="trampa" aria-hidden="true"><label for="a-web">No rellenar</label><input id="a-web" tabindex="-1" autocomplete="off"></div>
+          <div class="acepto"><input id="a-acepta" type="checkbox"><label for="a-acepta">He leído y acepto la información sobre privacidad de abajo.</label></div>
+          <div class="acepto"><input id="a-avisos" type="checkbox"><label for="a-avisos">Quiero que me avisen por email o teléfono cuando entre una vivienda que encaje (opcional).</label></div>
+          <button class="btn btn-oscuro" type="submit">Crear mi cuenta</button>
+          <p class="aviso" id="aviso-alta" role="alert" aria-live="polite"></p>
+        </form>
+        <form id="f-entrar" novalidate hidden>
+          <div class="campos">
+            <div class="ancho"><label for="e-email">Email</label><input id="e-email" type="email" autocomplete="email"></div>
+            <div class="ancho"><label for="e-password">Contraseña</label><input id="e-password" type="password" autocomplete="current-password"></div>
+          </div>
+          <button class="btn btn-oscuro" type="submit">Entrar</button>
+          <p class="aviso" id="aviso-entrar" role="alert" aria-live="polite"></p>
+        </form>
+        <details class="rgpd">
+          <summary>Información sobre privacidad</summary>
+          <p><b>Responsable:</b> GARPE GESTIÓN S.L.U. (Mobia), Gran Vía Marqués del Turia 46, 46005 València. <b>Para qué:</b> gestionar tu cuenta, guardar lo que buscas y enseñarte viviendas de nuestra cartera que encajen; solo si lo marcas, avisarte cuando entre una nueva. <b>Legitimación:</b> tu consentimiento. <b>Destinatarios:</b> no se ceden a terceros. <b>Derechos:</b> acceso, rectificación, supresión y los demás que te reconoce la ley, escribiendo a info@casasdelmediterraneo.com. Puedes borrar tu cuenta tú mismo desde esta página.</p>
+        </details>
+      </div>
+
+      <!-- Con sesión: lo que busca -->
+      <div class="tarjeta" id="perfil" hidden>
+        <div class="cuenta">
+          <span class="quien">Hola, <b id="p-nombre"></b></span>
+          <button class="btn btn-sec" id="salir" type="button" style="margin-top:0">Salir</button>
+        </div>
+        <div class="seclabel">Lo que buscas</div>
+        <h2>Cuéntanos tu casa ideal</h2>
+        <p class="intro">Cuanto más nos cuentes, mejor elegimos. Puedes cambiarlo cuando quieras.</p>
+        <form id="f-perfil" novalidate>
+          <div class="campos">
+            <div><label for="p-operacion">Quiero</label><select id="p-operacion"></select></div>
+            <div><label for="p-precio">Precio máximo (€)</label><input id="p-precio" type="number" inputmode="numeric" min="100" placeholder="300000"></div>
+            <div><label for="p-m2">Metros mínimos</label><input id="p-m2" type="number" inputmode="numeric" min="10" placeholder="70"></div>
+            <div><label for="p-hab">Habitaciones mínimas</label><input id="p-hab" type="number" inputmode="numeric" min="0" max="10" placeholder="2"></div>
+          </div>
+          <fieldset><legend>Zonas: ciudad, barrio, pueblo o comarca (si no pones ninguna, cualquiera)</legend>
+            <div class="elegidas" id="p-zonas" aria-live="polite"></div>
+            <div class="zona-fila"><input id="p-zona" list="p-zona-lista" maxlength="60" autocomplete="off" placeholder="Escribe: Xàbia, Marina Alta, Madrid, Russafa…"><button type="button" class="btn btn-oscuro" id="p-zona-mas">Añadir</button></div>
+            <datalist id="p-zona-lista"></datalist>
+            <div class="ideas" id="p-ideas"></div>
+          </fieldset>
+          <fieldset><legend>Tipo de vivienda</legend><div class="chips" id="p-tipos"></div></fieldset>
+          <fieldset><legend>Algo más</legend><textarea id="p-notas" maxlength="400" placeholder="Terraza, ascensor, cerca del metro…"></textarea></fieldset>
+          <div class="acepto"><input id="p-avisos" type="checkbox"><label for="p-avisos">Quiero que me avisen cuando entre una vivienda que encaje.</label></div>
+          <button class="btn btn-oscuro" type="submit">Guardar lo que busco</button>
+          <p class="aviso" id="aviso-perfil" role="alert" aria-live="polite"></p>
+        </form>
+        <div class="resumen" id="p-resumen" hidden></div>
+        <details class="baja">
+          <summary>Borrar mi cuenta</summary>
+          <p style="margin-top:10px">Se borran tu cuenta y lo que buscas. Escribe tu contraseña para confirmarlo.</p>
+          <form id="f-baja" novalidate><input id="b-password" type="password" autocomplete="current-password" style="margin-top:10px"><button class="btn btn-sec" type="submit">Borrar mi cuenta</button></form>
+          <p class="aviso" id="aviso-baja" role="alert" aria-live="polite"></p>
+        </details>
+      </div>
+    </div>
+  </section>
+  <section id="pisos" hidden>
+    <div class="wrap">
+      <div class="cab"><div class="seclabel">Pisos para ti</div><h2>Viviendas de nuestra cartera que encajan contigo</h2><p class="intro" id="pisos-intro"></p></div>
+      <div class="rejilla" id="pisos-lista"></div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <div><img src="mobia-logo-blanco.svg" alt="Mobia" style="height:30px;display:block;margin-bottom:10px">Gran Vía Marqués del Turia 46 · 46005 València</div>
+    <div><a href="tel:+34960660660">960 660 660</a><br><a href="mailto:info@casasdelmediterraneo.com">info@casasdelmediterraneo.com</a></div>
+  </div>
+</footer>
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const api = async (ruta, metodo, cuerpo) => {
+    const r = await fetch('/api/compradores/' + ruta, { method: metodo || 'GET', headers: cuerpo ? { 'Content-Type': 'application/json' } : {}, body: cuerpo ? JSON.stringify(cuerpo) : undefined, credentials: 'same-origin' });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) { const e = new Error(j.error || 'Algo ha fallado. Llámanos al 960 660 660.'); e.status = r.status; throw e; }
+    return j;
+  };
+  const decir = (id, txt, tipo) => { $(id).className = 'aviso' + (tipo ? ' ' + tipo : ''); $(id).textContent = txt || ''; };
+  const chip = (cont, valor, nombre) => {
+    const l = document.createElement('label'); const i = document.createElement('input');
+    i.type = 'checkbox'; i.value = valor; i.name = nombre; l.append(i, document.createTextNode(valor)); $(cont).append(l);
+  };
+  let zonas = [], maxZonas = 15;
+  const pintarZonas = () => {
+    const c = $('p-zonas'); c.textContent = '';
+    zonas.forEach((z) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = z + ' ✕'; b.setAttribute('aria-label', 'Quitar ' + z); b.onclick = () => { zonas = zonas.filter((x) => x !== z); pintarZonas(); }; c.append(b); });
+  };
+  const sinAcentos = (x) => x.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+  const anadirZona = (z) => {
+    z = String(z || '').trim(); if (z.length < 2) return;
+    if (!zonas.some((x) => sinAcentos(x) === sinAcentos(z)) && zonas.length < maxZonas) zonas.push(z);
+    $('p-zona').value = ''; pintarZonas();
+  };
+  const marcados = (cont) => [...$(cont).querySelectorAll('input:checked')].map((i) => i.value);
+  const numero = (id) => ($(id).value === '' ? null : Number($(id).value));
+
+  function pestana(cual) {
+    $('t-alta').setAttribute('aria-selected', cual === 'alta'); $('t-entrar').setAttribute('aria-selected', cual === 'entrar');
+    $('f-alta').hidden = cual !== 'alta'; $('f-entrar').hidden = cual !== 'entrar';
+  }
+  $('t-alta').onclick = () => pestana('alta'); $('t-entrar').onclick = () => pestana('entrar');
+
+  function resumen(p) {
+    const partes = [p.operacion];
+    if (p.tipos && p.tipos.length) partes.push(p.tipos.join(', ').toLowerCase());
+    const zs = (p.zonas && p.zonas.length) ? p.zonas : (p.barrios || []);
+    partes.push(zs.length ? 'en ' + zs.join(', ') : 'en cualquier zona');
+    if (p.precio_max) partes.push('hasta ' + p.precio_max.toLocaleString('es-ES') + ' €');
+    if (p.m2_min) partes.push('desde ' + p.m2_min + ' m²');
+    if (p.hab_min) partes.push(p.hab_min + ' habitaciones o más');
+    return partes.join(' · ');
+  }
+  function mostrar(c) {
+    $('acceso').hidden = true; $('perfil').hidden = false;
+    $('p-nombre').textContent = c.nombre.split(' ')[0];
+    const p = c.perfil || {};
+    $('p-operacion').value = p.operacion || 'Comprar';
+    $('p-precio').value = p.precio_max ?? ''; $('p-m2').value = p.m2_min ?? ''; $('p-hab').value = p.hab_min ?? '';
+    $('p-notas').value = p.notas || ''; $('p-avisos').checked = !!c.avisos;
+    zonas = [...((p.zonas && p.zonas.length) ? p.zonas : (p.barrios || []))]; pintarZonas();
+    $('p-tipos').querySelectorAll('input').forEach((i) => { i.checked = (p.tipos || []).includes(i.value); });
+    $('p-resumen').hidden = false; $('p-resumen').textContent = 'Buscas: ' + resumen({ operacion: 'Comprar', ...p });
+    pisos();
+  }
+  function fuera() { $('perfil').hidden = true; $('pisos').hidden = true; $('acceso').hidden = false; pestana('entrar'); }
+
+  const eur = (n) => Math.round(n).toLocaleString('es-ES') + ' €';
+  async function pisos() {
+    try {
+      const { data, total_cartera } = await api('pisos');
+      $('pisos').hidden = false;
+      $('pisos-intro').textContent = data.length ? `${data.length} de ${total_cartera} viviendas encajan con lo que buscas. Pulsa «Me interesa» y un asesor te llama.` : '';
+      const lista = $('pisos-lista'); lista.textContent = '';
+      if (!data.length) { const d = document.createElement('div'); d.className = 'sin'; d.textContent = 'Ahora mismo no tenemos ninguna que encaje. Prueba a ampliar zonas o precio, o espera: te la enseñaremos aquí en cuanto entre.'; lista.append(d); return; }
+      data.forEach((x) => {
+        const art = document.createElement('article'); art.className = 'piso';
+        const foto = document.createElement('div'); foto.className = 'foto';
+        if (x.fotos[0]) foto.style.backgroundImage = `url("${encodeURI(x.fotos[0])}")`;
+        const ref = document.createElement('span'); ref.textContent = x.ref; foto.append(ref);
+        const cu = document.createElement('div'); cu.className = 'cuerpo';
+        const h = document.createElement('h3'); h.textContent = x.titulo;
+        const pr = document.createElement('div'); pr.className = 'precio'; pr.textContent = eur(x.precio) + (x.operacion === 'Alquilar' ? ' /mes' : '');
+        const da = document.createElement('div'); da.className = 'datos'; da.textContent = [x.m2 && x.m2 + ' m²', x.hab && x.hab + ' hab.', x.banos && x.banos + (x.banos === 1 ? ' baño' : ' baños'), x.barrio + (x.ciudad && x.ciudad !== 'València' ? ', ' + x.ciudad : '')].filter(Boolean).join(' · ');
+        const mo = document.createElement('div'); mo.className = 'motivos'; mo.textContent = 'Encaja ' + x.puntos + '%: ' + x.motivos.join(' · ');
+        cu.append(h, pr, da, mo);
+        if (x.descripcion) { const de = document.createElement('p'); de.className = 'datos'; de.textContent = x.descripcion.slice(0, 220); cu.append(de); }
+        const b = document.createElement('button'); b.className = 'btn btn-oscuro'; b.type = 'button';
+        const hecho = () => { b.disabled = true; b.textContent = 'Te llamaremos ✓'; };
+        if (x.me_interesa) hecho(); else b.textContent = 'Me interesa';
+        b.onclick = async () => { b.disabled = true; try { await api('interes', 'POST', { ref: x.ref }); hecho(); } catch (e) { b.disabled = false; b.textContent = e.message; } };
+        cu.append(b); art.append(foto, cu); lista.append(art);
+      });
+    } catch (e) { if (e.status === 401) fuera(); }
+  }
+
+  api('opciones').then(({ data }) => {
+    data.operaciones.forEach((o) => { const op = document.createElement('option'); op.textContent = o; $('p-operacion').append(op); });
+    maxZonas = data.max_zonas || 15;
+    (data.zonas_sugeridas || data.barrios).forEach((z) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = '+ ' + z; b.onclick = () => anadirZona(z); $('p-ideas').append(b); });
+    data.tipos.forEach((t) => chip('p-tipos', t, 'tipo'));
+    return api('yo').then((j) => mostrar(j.comprador)).catch(() => {});
+  }).catch(() => decir('aviso-alta', 'No se ha podido cargar el formulario. Llámanos al 960 660 660.', 'error'));
+
+  $('f-alta').addEventListener('submit', async (ev) => {
+    ev.preventDefault(); decir('aviso-alta', '');
+    try {
+      const j = await api('alta', 'POST', { nombre: $('a-nombre').value, email: $('a-email').value, telefono: $('a-telefono').value, password: $('a-password').value, acepta: $('a-acepta').checked, avisos: $('a-avisos').checked, web: $('a-web').value });
+      if (j.comprador) { mostrar(j.comprador); decir('aviso-perfil', 'Cuenta creada. Ahora dinos qué buscas.', 'bien'); }
+    } catch (e) { decir('aviso-alta', e.message, 'error'); }
+  });
+  $('f-entrar').addEventListener('submit', async (ev) => {
+    ev.preventDefault(); decir('aviso-entrar', '');
+    try { const j = await api('entrar', 'POST', { email: $('e-email').value, password: $('e-password').value }); mostrar(j.comprador); }
+    catch (e) { decir('aviso-entrar', e.message, 'error'); }
+  });
+  $('p-zona-mas').onclick = () => anadirZona($('p-zona').value);
+  $('p-zona').addEventListener('keydown', (ev) => { if (ev.key === 'Enter') { ev.preventDefault(); anadirZona($('p-zona').value); } });
+  let espera;
+  $('p-zona').addEventListener('input', () => {
+    clearTimeout(espera); const q = $('p-zona').value.trim(); if (q.length < 2) return;
+    espera = setTimeout(() => api('zonas?q=' + encodeURIComponent(q)).then(({ data }) => {
+      const l = $('p-zona-lista'); l.textContent = '';
+      data.forEach((z) => { const o = document.createElement('option'); o.value = z.nombre; o.label = z.tipo; l.append(o); });
+    }).catch(() => {}), 200);
+  });
+  $('f-perfil').addEventListener('submit', async (ev) => {
+    ev.preventDefault(); decir('aviso-perfil', '');
+    const perfil = { operacion: $('p-operacion').value, precio_max: numero('p-precio'), m2_min: numero('p-m2'), hab_min: numero('p-hab'), zonas: (anadirZona($('p-zona').value), zonas), tipos: marcados('p-tipos'), notas: $('p-notas').value };
+    try { const j = await api('yo', 'PUT', { perfil, avisos: $('p-avisos').checked }); mostrar(j.comprador); decir('aviso-perfil', 'Guardado. Te enseñaremos las viviendas que encajen.', 'bien'); }
+    catch (e) { if (e.status === 401) fuera(); decir('aviso-perfil', e.message, 'error'); }
+  });
+  $('salir').onclick = async () => { try { await api('salir', 'POST', {}); } catch (_) {} fuera(); };
+  $('f-baja').addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    try { await api('yo', 'DELETE', { password: $('b-password').value }); fuera(); pestana('alta'); decir('aviso-alta', 'Tu cuenta se ha borrado.', 'bien'); }
+    catch (e) { decir('aviso-baja', e.message, 'error'); }
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+[Unit]
+Description=Mobia (Casas del Mediterraneo) - solo red privada Tailscale, puerto 8330
+After=network-online.target
+
+[Service]
+# 02-10-2026: la app y sus datos pasan al servidor (revision RGPD de Business Adapter).
+# Copia de este fichero en el repo: 08_App-Acceso/servidor/mediterra.service
+WorkingDirectory=%h/Proyectos/CasasDelMediterraneo/08_App-Acceso
+ExecStart=%h/.local/bin/node arrancar-en-servidor.mjs
+# Solo la IP de Tailscale: ni la red de casa ni internet. La app interna nunca va por Funnel;
+# solo la página pública de valoración, por su propio enchufe (abajo).
+Environment=HOST=100.89.139.18
+Environment=PORT=8330
+Environment=MIA_SQLITE=%h/datos/casasdelmediterraneo/mediterra.db
+# Scouting: barrido de cada mañana y particulares nuevos (10_SuperAgente-Scouting/alertas-diarias.js)
+Environment=SCOUTING_JSON=%h/scouting-barridos/actual.json
+Environment=SCOUTING_NUEVOS_JSON=%h/scouting-barridos/nuevos-actual.json
+# Enchufe local para la puerta «mediterra» (caja Docker de Tailscale): ver servidor/ts-mediterra.md
+Environment=MIA_SOCKET=%h/datos/mediterra-enchufe/app.sock
+# Enchufe de la página PÚBLICA de valoración (solo api/_publico.js), para la caja «valora» con Funnel: ver servidor/ts-valora.md
+Environment=MIA_SOCKET_PUBLICO=%h/datos/mediterra-enchufe/publico.sock
+# Ficheros nuevos (base de datos y sus diarios) solo legibles por perrix
+UMask=0077
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=default.target

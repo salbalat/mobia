@@ -1,0 +1,15 @@
+[Unit]
+Description=Mobia - barrido diario de portales y aviso de particulares nuevos
+After=network-online.target
+
+[Service]
+Type=oneshot
+# 04-10-2026, Salvador: barrido automático a las 7:00 y aviso a la directora.
+WorkingDirectory=%h/Proyectos/CasasDelMediterraneo/10_SuperAgente-Scouting
+ExecStart=%h/.local/bin/node alertas-diarias.js
+Environment=SCOUT_PAGINAS=10
+Environment=SCOUT_TODOS=1
+# Correo de la directora: pendiente (Salvador no lo ha dado). Vacío = solo aviso en la app.
+Environment=SCOUT_AVISO_PARA=
+TimeoutStartSec=2h
+UMask=0077

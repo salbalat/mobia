@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Valora tu vivienda gratis · Mobia</title>
+<link rel="icon" type="image/svg+xml" href="mobia-icono.svg">
+<meta name="description" content="¿Cuánto vale tu vivienda en València? Estimación orientativa al momento y valoración experta y gratuita de un asesor de Mobia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300;6..72,400;6..72,500&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* Diseño: «Soy Propietario» y «Valoración IA» de Claude Design (repo casas-mediterraneo-ia), colores de Mobia. */
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{--arena:#e7eff4;--fondo:#f5f8fa;--carbon:#1c2b36;--tinta2:#3b5566;--tenue:#6f8796;--borde:#c3d5df;--ocre:#0b78a8;--error:#9b2c1a;--ok:#2f5d3a}
+  html,body{background:var(--fondo);color:var(--carbon);font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:16px;line-height:1.55}
+  ::selection{background:var(--carbon);color:#fff}
+  a{color:inherit}
+  .serif{font-family:'Newsreader',Georgia,serif}
+  .seclabel{font-family:'Space Grotesk',monospace;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--tenue)}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+  header{background:var(--arena)}
+  header .wrap{display:flex;align-items:center;gap:24px;padding-block:18px}
+  header img{height:42px;display:block}
+  header .de{font-size:13px;color:#3b5566;letter-spacing:.04em}
+  header .tel{margin-left:auto;font-size:15px;color:var(--tinta2);text-decoration:none}
+  header .tel b{color:var(--carbon)}
+  .hero{background:linear-gradient(135deg,#0b78a8 0%,#145a7a 55%,#1c2b36 100%);color:#fff;position:relative;overflow:hidden}
+  .hero::after{content:"";position:absolute;inset:0;background-image:repeating-linear-gradient(135deg,rgba(0,0,0,.05) 0 2px,transparent 2px 12px);pointer-events:none}
+  .hero .wrap{position:relative;z-index:1;padding-block:84px 76px}
+  .hero .seclabel{color:var(--arena)}
+  .hero h1{font-family:'Newsreader',Georgia,serif;font-weight:300;font-size:clamp(38px,5.6vw,62px);line-height:1.03;max-width:820px;margin-top:18px;text-wrap:balance}
+  .hero p{font-size:18px;max-width:600px;margin-top:20px;color:#e7eff4}
+  .btn{display:inline-block;font:inherit;font-size:16px;font-weight:600;border:0;border-radius:2px;padding:15px 26px;cursor:pointer;text-decoration:none}
+  .btn-claro{background:var(--arena);color:var(--carbon);margin-top:30px}
+  .btn-oscuro{background:var(--carbon);color:var(--arena);width:100%}
+  .btn:hover{filter:brightness(1.08)}
+  .btn:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--carbon);outline-offset:2px}
+  .hero .btn:focus-visible{outline-color:#fff}
+  .incluye{padding-block:64px;display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:start}
+  .incluye h2{font-family:'Newsreader',Georgia,serif;font-weight:400;font-size:clamp(30px,3.4vw,42px);line-height:1.06;margin-top:12px;max-width:520px}
+  .incluye p{color:var(--tinta2);margin-top:16px;max-width:560px}
+  .lista{border-top:1px solid var(--carbon)}
+  .lista div{display:flex;gap:18px;padding:16px 0;border-bottom:1px solid rgba(28,43,54,.15);font-size:17px}
+  .lista span:first-child{font-family:'Space Grotesk',monospace;color:var(--tenue);font-size:14px;padding-top:2px}
+  #valoracion{background:#e7eff4;padding-block:72px}
+  .form-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:40px;align-items:start}
+  .tarjeta{background:#fff;border:1px solid #d6e2ea;border-radius:2px;padding:32px}
+  #valoracion h2{font-family:'Newsreader',Georgia,serif;font-weight:400;font-size:clamp(30px,3.4vw,44px);line-height:1.04;margin:12px 0 10px}
+  #valoracion .intro{color:var(--tinta2);margin-bottom:26px}
+  .campos{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .campos .ancho{grid-column:1/-1}
+  fieldset{border:0;margin-top:26px}
+  legend{font-family:'Space Grotesk',monospace;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--tenue);margin-bottom:12px}
+  label{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ocre);font-weight:600;display:block;margin-bottom:6px}
+  input,select{font:inherit;font-size:16px;color:var(--carbon);width:100%;border:1px solid var(--borde);background:#fff;border-radius:2px;padding:12px 14px}
+  input:focus,select:focus{border-color:var(--carbon)}
+  input::placeholder{color:#8aa5b4}
+  .trampa{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+  .acepto{display:flex;gap:10px;align-items:flex-start;margin:22px 0 18px;font-size:14px;color:var(--tinta2)}
+  .acepto input{width:20px;height:20px;flex:none;margin-top:2px;accent-color:var(--carbon)}
+  .acepto label{font-size:14px;letter-spacing:0;text-transform:none;color:var(--tinta2);font-weight:400;margin:0}
+  .rgpd{font-size:13px;color:var(--tenue);margin-top:14px}
+  .rgpd summary{cursor:pointer;color:var(--ocre)}
+  .rgpd p{margin-top:8px}
+  .aviso{font-size:15px;margin-top:14px;min-height:1.2em}
+  .aviso.error{color:var(--error)}
+  /* Panel de estimación */
+  .estim{position:sticky;top:20px;background:var(--carbon);color:#e7eff4;border-radius:2px;padding:32px}
+  .estim .seclabel{color:var(--arena)}
+  .estim .vacio{color:#a9c3d1;margin-top:14px}
+  .estim .valor{font-family:'Newsreader',Georgia,serif;font-weight:300;font-size:clamp(40px,4.4vw,54px);line-height:1;margin-top:14px;color:#fff;font-variant-numeric:tabular-nums}
+  .estim .ppm{color:var(--arena);margin-top:8px;font-size:15px}
+  .barra{height:6px;background:#1c2b36;border-radius:3px;margin-top:24px;position:relative}
+  .barra i{position:absolute;left:12%;right:12%;top:0;bottom:0;background:var(--arena);border-radius:3px}
+  .rango{display:flex;justify-content:space-between;font-family:'Space Grotesk',monospace;font-size:13px;color:#a9c3d1;margin-top:8px}
+  .estim .nota{font-size:14px;color:#a9c3d1;margin-top:22px;border-top:1px solid #1c2b36;padding-top:16px}
+  .hecho{display:none;text-align:left}
+  .hecho h3{font-family:'Newsreader',Georgia,serif;font-weight:400;font-size:34px;line-height:1.08;margin:12px 0 12px}
+  .hecho p{color:var(--tinta2)}
+  .hecho .resumen{margin-top:20px;padding:18px;background:var(--fondo);border-left:3px solid var(--arena)}
+  footer{background:var(--carbon);color:#a9c3d1;font-size:14px}
+  footer .wrap{padding-block:40px;display:flex;flex-wrap:wrap;gap:24px 48px;align-items:flex-start;justify-content:space-between}
+  footer img{height:34px;display:block;margin-bottom:12px}
+  footer .pie{border-top:1px solid #2a3e4c;padding-block:16px;font-family:'Space Grotesk',monospace;font-size:12px;letter-spacing:.08em}
+  @media (max-width:900px){
+    .wrap{padding:0 20px}
+    .incluye,.form-grid{grid-template-columns:1fr;gap:32px}
+    .estim{position:static;order:-1}
+    .hero .wrap{padding-block:56px 52px}
+  }
+  @media (max-width:560px){ .campos{grid-template-columns:1fr} .tarjeta{padding:22px} header .tel span{display:none} }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <img src="mobia-logo.svg" alt="Mobia">
+    <a class="tel" href="tel:+34960660660"><span>¿Prefieres hablar? </span><b>960 660 660</b></a>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="seclabel">Soy propietario · Valoración IA</div>
+      <h1>Vende o alquila tu vivienda antes y al mejor precio.</h1>
+      <p>Mira al momento cuánto puede valer tu vivienda y pide la valoración experta de un asesor. Gratis y sin compromiso.</p>
+      <a class="btn btn-claro" href="#valoracion">Valorar mi vivienda →</a>
+    </div>
+  </section>
+
+  <section class="wrap incluye">
+    <div>
+      <div class="seclabel">Valoración experta</div>
+      <h2>Datos del mercado de València y la mirada de un asesor</h2>
+      <p>Te damos una primera estimación con los precios de tu barrio. Después, un asesor conoce tu vivienda y te entrega su informe de valoración. Sin compromiso.</p>
+    </div>
+    <div>
+      <div class="seclabel" style="margin-bottom:14px">Tu informe incluye</div>
+      <div class="lista">
+        <div><span>01</span><span>Precio recomendado y rango de mercado</span></div>
+        <div><span>02</span><span>Comparables de tu zona y €/m²</span></div>
+        <div><span>03</span><span>Estrategia de difusión y tiempo estimado</span></div>
+        <div><span>04</span><span>Recomendaciones para aumentar el valor</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="valoracion">
+    <div class="wrap form-grid">
+      <div class="tarjeta">
+        <form id="form" novalidate>
+          <div class="seclabel">Valoración gratuita</div>
+          <h2>¿Cuánto vale tu vivienda?</h2>
+          <p class="intro">Rellena los datos y verás la estimación al momento. Un asesor te contactará para la valoración experta.</p>
+
+          <fieldset>
+            <legend>Tu vivienda</legend>
+            <div class="campos">
+              <div class="ancho"><label for="direccion">Dirección</label><input id="direccion" name="direccion" autocomplete="street-address" placeholder="Calle y número · València"></div>
+              <div><label for="barrio">Barrio</label><select id="barrio" name="barrio" required><option value="">Elige el barrio</option></select></div>
+              <div><label for="tipo">Tipo</label><select id="tipo" name="tipo"><option>Piso</option><option>Ático</option><option>Casa / Chalet</option><option>Apartamento</option><option>Local / Otro</option></select></div>
+              <div><label for="m2">Metros cuadrados</label><input id="m2" name="m2" type="number" inputmode="numeric" min="15" max="2000" placeholder="90" required></div>
+              <div><label for="hab">Habitaciones</label><input id="hab" name="hab" type="number" inputmode="numeric" min="0" max="20" placeholder="3"></div>
+              <div><label for="estado">Estado</label><select id="estado" name="estado"><option>Buen estado</option><option>Reformado / nuevo</option><option>A reformar</option></select></div>
+              <div><label for="operacion">Quiero</label><select id="operacion" name="operacion"><option>Vender</option><option>Alquilar</option><option>No lo tengo claro</option></select></div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Tus datos</legend>
+            <div class="campos">
+              <div class="ancho"><label for="nombre">Nombre</label><input id="nombre" name="nombre" autocomplete="name" placeholder="Tu nombre" required></div>
+              <div><label for="telefono">Teléfono</label><input id="telefono" name="telefono" type="tel" autocomplete="tel" placeholder="+34 6…"></div>
+              <div><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" placeholder="tu@email.com"></div>
+            </div>
+          </fieldset>
+          <div class="trampa" aria-hidden="true"><label for="web">No rellenar</label><input id="web" name="web" tabindex="-1" autocomplete="off"></div>
+
+          <div class="acepto"><input id="acepta" name="acepta" type="checkbox"><label for="acepta">He leído y acepto la información sobre privacidad de abajo.</label></div>
+          <button class="btn btn-oscuro" type="submit" id="enviar">Solicitar valoración gratuita</button>
+          <p class="aviso" id="aviso" role="alert" aria-live="polite"></p>
+          <details class="rgpd">
+            <summary>Información sobre privacidad</summary>
+            <p><b>Responsable:</b> GARPE GESTIÓN S.L.U. (Mobia), Gran Vía Marqués del Turia 46, 46005 València. <b>Para qué:</b> contactarte y preparar la valoración de tu vivienda que nos pides. <b>Legitimación:</b> tu consentimiento. <b>Destinatarios:</b> no se ceden a terceros. <b>Derechos:</b> acceso, rectificación, supresión y los demás que te reconoce la ley, escribiendo a info@casasdelmediterraneo.com.</p>
+          </details>
+        </form>
+
+        <div class="hecho" id="hecho" tabindex="-1">
+          <div class="seclabel">Solicitud recibida</div>
+          <h3>Gracias, <span id="h-nombre"></span>. Un asesor te contactará muy pronto.</h3>
+          <p>Hemos recibido los datos de tu vivienda. Revisaremos la estimación con los datos reales de tu zona y te llamaremos o escribiremos para concertar la valoración experta.</p>
+          <div class="resumen" id="h-resumen"></div>
+          <p style="margin-top:18px">¿Prisa? Llámanos al <a href="tel:+34960660660"><b>960 660 660</b></a>.</p>
+        </div>
+      </div>
+
+      <aside class="estim" aria-live="polite">
+        <div class="seclabel">Estimación orientativa</div>
+        <div id="e-vacio" class="vacio">Elige el barrio y los metros cuadrados y aquí verás el valor estimado y su rango.</div>
+        <div id="e-lleno" hidden>
+          <div class="valor" id="e-valor">—</div>
+          <div class="ppm" id="e-ppm"></div>
+          <div class="barra"><i></i></div>
+          <div class="rango"><span id="e-min"></span><span id="e-max"></span></div>
+        </div>
+        <p class="nota">Cálculo automático con los precios medios por barrio de València. Es orientativo: el precio recomendado lo da el asesor tras conocer la vivienda.</p>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><img src="mobia-logo-blanco.svg" alt="Mobia">Gran Vía Marqués del Turia 46<br>46005 València · España</div>
+    <div><a href="tel:+34960660660">960 660 660</a><br><a href="mailto:info@casasdelmediterraneo.com">info@casasdelmediterraneo.com</a></div>
+  </div>
+  <div class="wrap pie">© 2026 Mobia · GARPE GESTIÓN S.L.U.</div>
+</footer>
+
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const eur = (n) => Math.round(n).toLocaleString('es-ES') + ' €';
+  const f = $('form');
+  fetch('/api/publico/barrios').then((r) => r.json()).then((j) => {
+    (j.data || []).forEach((b) => { const o = document.createElement('option'); o.textContent = b; $('barrio').appendChild(o); });
+  }).catch(() => {});
+
+  let t;
+  function estimar() {
+    clearTimeout(t);
+    t = setTimeout(async () => {
+      const barrio = $('barrio').value, m2 = Number($('m2').value);
+      if (!barrio || !(m2 >= 15)) { $('e-vacio').hidden = false; $('e-lleno').hidden = true; return; }
+      try {
+        const r = await fetch('/api/publico/estimacion', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ barrio, m2, hab: $('hab').value, estado: $('estado').value }) });
+        const j = await r.json(); if (!r.ok) return;
+        const e = j.data;
+        $('e-valor').textContent = eur(e.valor);
+        $('e-ppm').textContent = Math.round(e.ppm).toLocaleString('es-ES') + ' €/m² · ' + e.barrio;
+        $('e-min').textContent = 'Mín · ' + eur(e.min); $('e-max').textContent = 'Máx · ' + eur(e.max);
+        $('e-vacio').hidden = true; $('e-lleno').hidden = false;
+      } catch (_) {}
+    }, 250);
+  }
+  ['barrio', 'm2', 'hab', 'estado'].forEach((id) => { $(id).addEventListener('input', estimar); $(id).addEventListener('change', estimar); });
+
+  f.addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    const aviso = $('aviso'); aviso.className = 'aviso'; aviso.textContent = '';
+    const datos = Object.fromEntries(new FormData(f).entries());
+    datos.acepta = $('acepta').checked;
+    const boton = $('enviar'); boton.disabled = true; boton.textContent = 'Enviando…';
+    try {
+      const r = await fetch('/api/publico/solicitud', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(datos) });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(j.error || 'No se ha podido enviar. Llámanos al 960 660 660.');
+      $('h-nombre').textContent = datos.nombre.split(' ')[0];
+      if (j.data) $('h-resumen').innerHTML = '';
+      if (j.data) $('h-resumen').append(document.createTextNode(`${j.data.barrio} · ${j.data.m2} m² · estimación orientativa entre ${eur(j.data.min)} y ${eur(j.data.max)}.`));
+      f.style.display = 'none'; $('hecho').style.display = 'block'; $('hecho').focus();
+    } catch (e) {
+      aviso.className = 'aviso error'; aviso.textContent = e.message;
+      boton.disabled = false; boton.textContent = 'Solicitar valoración gratuita';
+    }
+  });
+})();
+</script>
+</body>
+</html>

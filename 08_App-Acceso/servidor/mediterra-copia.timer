@@ -1,0 +1,9 @@
+[Unit]
+Description=Mobia - copia de seguridad cada noche (03:45)
+
+[Timer]
+OnCalendar=*-*-* 03:45:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target

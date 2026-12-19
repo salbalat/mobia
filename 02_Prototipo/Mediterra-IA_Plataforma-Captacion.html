@@ -1,0 +1,614 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Casas del Mediterráneo · Plataforma IA — Captación</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+:root{
+  /* Identidad Casas del Mediterráneo */
+  --navy:#232323; --navy2:#2e2e2c; --teal:#0690C3; --teal-soft:#34a8d6;
+  --gold:#b2964f; --gold-soft:#dfccaf; --cream:#e6dac5; --sand:#f1e9da; --paper:#fbf7ef;
+  --ink:#232323; --muted:#867f70; --line:#e7ddc9; --good:#3a8f5b; --warn:#c98a2b; --bad:#bb4d3e;
+  --card:#ffffff; --head:'Roboto','Helvetica Neue',Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Roboto','Helvetica Neue',Helvetica,Arial,sans-serif;background:var(--paper);color:var(--ink);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.serif{font-family:var(--head);letter-spacing:-.01em}
+.mono{font-family:'JetBrains Mono',monospace}
+.app{display:grid;grid-template-columns:230px 1fr;min-height:100vh}
+/* sidebar */
+.side{background:var(--navy);color:#dfeaec;padding:22px 16px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh}
+.brand{display:flex;flex-direction:column;gap:3px;padding:2px 6px 16px;border-bottom:1px solid rgba(255,255,255,.12);margin-bottom:12px}
+.brand .logobox{background:#fff;border-radius:8px;padding:9px 11px;display:flex;align-items:center;justify-content:center;margin-bottom:6px}
+.brand .logo-img{max-width:100%;max-height:42px;height:auto;display:block}
+.brand .logo{font-family:var(--head);font-weight:700;font-size:15px;color:#fff;letter-spacing:.14em;text-transform:uppercase;line-height:1.25}
+.brand .tagline{display:flex;align-items:center;gap:6px;font-size:10.5px;color:var(--gold-soft);letter-spacing:.1em;text-transform:uppercase}
+.brand .tagline:before{content:"";width:16px;height:1px;background:var(--gold-soft);display:inline-block}
+.nav{display:flex;flex-direction:column;gap:3px;margin-top:6px}
+.nav button{all:unset;cursor:pointer;display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:9px;color:#bcccd0;font-weight:500;font-size:13.5px;transition:.15s}
+.nav button:hover{background:rgba(255,255,255,.06);color:#fff}
+.nav button.on{background:var(--teal);color:#fff;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.nav .ico{width:18px;height:18px;flex:none}
+.side .spacer{flex:1}
+.agent{display:flex;align-items:center;gap:10px;padding:10px;border-radius:10px;background:rgba(255,255,255,.05)}
+.avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--teal));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:600;font-size:13px;flex:none}
+.agent .nm{font-size:13px;color:#fff;font-weight:600}
+.agent .rl{font-size:11px;color:#9fb2b6}
+/* main */
+.main{padding:26px 32px 60px;max-width:1180px}
+.top{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:22px;flex-wrap:wrap;gap:12px}
+.top h1{font-size:34px;font-weight:600;color:var(--navy);line-height:1.1}
+.top .sub{color:var(--muted);font-size:13.5px;margin-top:2px}
+.top .date{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted);text-align:right}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:20px}
+.pill.live{background:rgba(47,143,91,.12);color:var(--good)}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--good);box-shadow:0 0 0 0 rgba(47,143,91,.5);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(47,143,91,.45)}70%{box-shadow:0 0 0 7px rgba(47,143,91,0)}100%{box-shadow:0 0 0 0 rgba(47,143,91,0)}}
+/* kpi cards */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 17px;position:relative;overflow:hidden}
+.kpi:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--gold)}
+.kpi .lab{font-size:11.5px;color:var(--muted);font-weight:500;text-transform:uppercase;letter-spacing:.5px}
+.kpi .val{font-family:var(--head);font-size:30px;font-weight:700;color:var(--navy);margin-top:4px;line-height:1;letter-spacing:-.02em}
+.kpi .delta{font-size:12px;margin-top:5px;font-weight:600}
+.up{color:var(--good)} .down{color:var(--bad)}
+/* generic card */
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin-bottom:18px}
+.card h2{font-size:22px;color:var(--navy);font-weight:600;margin-bottom:3px}
+.card .cdesc{color:var(--muted);font-size:13px;margin-bottom:14px}
+.row{display:flex;gap:18px;flex-wrap:wrap}
+.row>.card{flex:1;min-width:300px}
+/* filters */
+.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.chip{all:unset;cursor:pointer;font-size:12.5px;padding:6px 12px;border-radius:18px;border:1px solid var(--line);color:var(--muted);background:#fff;transition:.15s}
+.chip:hover{border-color:var(--teal);color:var(--teal)}
+.chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.search{flex:1;min-width:160px;display:flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:18px;padding:6px 12px;background:#fff}
+.search input{all:unset;flex:1;font-size:13px}
+/* opportunity list */
+.opp{display:grid;grid-template-columns:54px 1fr auto;gap:14px;align-items:center;padding:14px 12px;border-radius:12px;border:1px solid transparent;cursor:pointer;transition:.15s}
+.opp:hover{background:var(--sand);border-color:var(--line)}
+.opp+.opp{border-top:1px solid var(--line)}
+.score{width:54px;height:54px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-weight:700;flex:none}
+.score .n{font-size:18px;line-height:1;font-family:'JetBrains Mono',monospace}
+.score .t{font-size:8px;opacity:.85;letter-spacing:.5px}
+.opp .nm{font-weight:600;font-size:14.5px;color:var(--ink)}
+.opp .meta{font-size:12.5px;color:var(--muted);margin-top:2px}
+.tag{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:6px;background:rgba(46,125,134,.1);color:var(--teal);margin-top:6px}
+.opp .val{text-align:right}
+.opp .val .e{font-family:var(--head);font-size:19px;font-weight:700;color:var(--navy);letter-spacing:-.01em}
+.opp .val .sm{font-size:11px;color:var(--muted)}
+.btn{all:unset;cursor:pointer;background:var(--teal);color:#fff;font-size:12.5px;font-weight:600;padding:8px 14px;border-radius:9px;text-align:center;transition:.15s}
+.btn:hover{background:var(--teal-soft)}
+.btn.ghost{background:transparent;color:var(--teal);border:1px solid var(--teal)}
+.btn.gold{background:var(--gold)} .btn.gold:hover{background:var(--gold-soft)}
+.btn.block{display:block;width:100%}
+/* table */
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);font-weight:600;padding:8px 10px;border-bottom:2px solid var(--line)}
+td{padding:10px;border-bottom:1px solid var(--line)}
+tr:hover td{background:var(--sand)}
+.st{font-size:11px;font-weight:600;padding:2px 8px;border-radius:6px}
+.st.pub{background:rgba(47,143,91,.12);color:var(--good)}
+.st.neg{background:rgba(201,138,43,.14);color:var(--warn)}
+.st.res{background:rgba(46,125,134,.12);color:var(--teal)}
+/* AVM form */
+.form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fld{display:flex;flex-direction:column;gap:5px}
+.fld label{font-size:12px;font-weight:600;color:var(--muted)}
+.fld select,.fld input{font-family:inherit;font-size:13.5px;padding:9px 11px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink)}
+.fld input:focus,.fld select:focus{outline:none;border-color:var(--teal)}
+.avmres{background:linear-gradient(160deg,var(--navy),var(--navy2));color:#fff;border-radius:14px;padding:22px;display:flex;flex-direction:column;justify-content:center}
+.avmres .lab{font-size:11.5px;color:var(--gold-soft);text-transform:uppercase;letter-spacing:1px}
+.avmres .big{font-family:var(--head);font-size:40px;font-weight:700;line-height:1.05;margin:4px 0;letter-spacing:-.02em}
+.avmres .rng{font-size:13px;color:#bcccd0;font-family:'JetBrains Mono',monospace}
+.bar{height:8px;border-radius:5px;background:rgba(255,255,255,.15);margin:16px 0 6px;position:relative}
+.bar .fill{position:absolute;height:100%;border-radius:5px;background:linear-gradient(90deg,var(--gold),var(--teal-soft))}
+.comps{margin-top:10px}
+.comp{display:flex;justify-content:space-between;font-size:12.5px;padding:7px 0;border-bottom:1px solid var(--line)}
+.comp .a{color:var(--muted)}
+/* drawer */
+.scrim{position:fixed;inset:0;background:rgba(20,40,50,.45);opacity:0;pointer-events:none;transition:.2s;z-index:40}
+.scrim.show{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;height:100vh;width:460px;max-width:94vw;background:var(--paper);box-shadow:-12px 0 40px rgba(0,0,0,.2);transform:translateX(100%);transition:.28s cubic-bezier(.4,0,.2,1);z-index:41;overflow-y:auto}
+.drawer.show{transform:none}
+.dhead{background:var(--navy);color:#fff;padding:22px 24px}
+.dhead .x{float:right;cursor:pointer;font-size:22px;color:#9fb2b6;line-height:1}
+.dhead h2{font-size:25px;font-weight:600;color:#fff}
+.dhead .ad{color:#bcccd0;font-size:13px;margin-top:2px}
+.dbody{padding:22px 24px}
+.kv{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px}
+.kv .k{color:var(--muted)}
+.kv .v{font-weight:600}
+.sec-t{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--teal);margin:20px 0 8px}
+.script{background:#fff;border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:10px;padding:14px;font-size:13px;color:var(--ink);font-style:italic}
+.gauge{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px}
+.miniscore{width:64px;height:64px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-weight:700;flex:none}
+.signals{display:flex;flex-direction:column;gap:7px;margin-top:4px}
+.sig{display:flex;align-items:center;gap:8px;font-size:12.5px}
+.sigbar{flex:1;height:6px;border-radius:4px;background:var(--line);overflow:hidden}
+.sigbar i{display:block;height:100%;background:var(--teal);border-radius:4px}
+.dactions{display:flex;gap:9px;margin-top:20px}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--navy);color:#fff;padding:13px 20px;border-radius:11px;font-size:13.5px;font-weight:500;box-shadow:0 10px 30px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:.25s;z-index:60;display:flex;align-items:center;gap:9px}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.note{font-size:12px;color:var(--muted);text-align:center;padding:18px;border-top:1px solid var(--line);margin-top:8px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:10px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:11px;height:11px;border-radius:3px;display:inline-block}
+.hide{display:none}
+@media(max-width:880px){.app{grid-template-columns:1fr}.side{position:static;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center}.side .spacer{display:none}.nav{flex-direction:row;flex-wrap:wrap}.kpis{grid-template-columns:repeat(2,1fr)}.form{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="brand">
+      <div class="logobox"><img class="logo-img" src="https://www.casasdelmediterraneo.com/wp-content/uploads/2021/09/MARCA.png" alt="Casas del Mediterráneo" onerror="this.parentNode.style.display='none';document.getElementById('logoFallback').style.display='block'"></div>
+      <span class="logo" id="logoFallback" style="display:none">Casas del Mediterráneo</span>
+      <span class="tagline">Plataforma IA · Captación</span>
+    </div>
+    <nav class="nav" id="nav">
+      <button data-v="radar" class="on">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 12l5-3"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>
+        Radar de captación</button>
+      <button data-v="leads">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5.5h13l3.5 6.5v5a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-5z"/></svg>
+        Leads <span id="leadsBadge" style="margin-left:auto;background:#bb4d3e;color:#fff;font-size:10px;font-weight:700;padding:1px 6px;border-radius:10px"></span></button>
+      <button data-v="avm">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21V10l9-7 9 7v11"/><path d="M9 21v-6h6v6"/></svg>
+        Valoración IA</button>
+      <button data-v="cartera">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+        Mi cartera</button>
+      <button data-v="panel">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 14l3-4 3 3 4-6"/></svg>
+        Panel dirección</button>
+    </nav>
+    <div class="spacer"></div>
+    <div class="agent"><div class="avatar">AM</div><div><div class="nm">Ana M.</div><div class="rl">Agente · zona Centro</div></div></div>
+  </aside>
+
+  <main class="main">
+    <!-- RADAR -->
+    <section id="view-radar">
+      <div class="top">
+        <div>
+          <h1>Radar de captación</h1>
+          <div class="sub">Propietarios con alta probabilidad de vender — antes de que salgan a portales</div>
+        </div>
+        <div class="date"><span class="pill live"><span class="dot"></span>IA activa</span><br><span id="today"></span></div>
+      </div>
+      <div class="kpis" id="kpis"></div>
+      <div class="card">
+        <h2>Oportunidades priorizadas</h2>
+        <div class="cdesc">Ordenadas por Índice de Captación. Haz clic en una para ver la valoración, las señales y el guion de contacto.</div>
+        <div class="filters" id="filters"></div>
+        <div id="opplist"></div>
+        <div class="legend">
+          <span><i class="sw" style="background:#2f8f5b"></i>Índice alto (≥75) · contactar hoy</span>
+          <span><i class="sw" style="background:#c98a2b"></i>Medio (55–74) · seguimiento</span>
+          <span><i class="sw" style="background:#8aa0a6"></i>Bajo (&lt;55) · vigilar</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- LEADS -->
+    <section id="view-leads" class="hide">
+      <div class="top">
+        <div>
+          <h1>Leads entrantes</h1>
+          <div class="sub">Respuesta automática en menos de 5 minutos · el 78% cierra con quien responde primero</div>
+        </div>
+        <div class="date"><span class="pill live"><span class="dot"></span>Auto-respuesta activa</span><br><span class="mono" style="font-size:11px">webhook portales → WhatsApp</span></div>
+      </div>
+      <div class="kpis" id="kpisLeads"></div>
+      <div class="card">
+        <h2>Bandeja de entrada</h2>
+        <div class="cdesc">Leads de portales y web, priorizados por scoring. Haz clic para ver la respuesta automática y las acciones.</div>
+        <div id="leadlist"></div>
+        <div class="legend">
+          <span><i class="sw" style="background:#bb4d3e"></i>Tier A · caliente (llamar hoy)</span>
+          <span><i class="sw" style="background:#0690C3"></i>Tier B · templado</span>
+          <span><i class="sw" style="background:#867f70"></i>Tier C · nurturing</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- AVM -->
+    <section id="view-avm" class="hide">
+      <div class="top"><div><h1>Valoración IA</h1><div class="sub">Estimación de valor de mercado en segundos · modelo AVM hiperlocal</div></div></div>
+      <div class="row">
+        <div class="card" style="flex:1.1">
+          <h2>Datos del inmueble</h2>
+          <div class="cdesc">Ajusta los parámetros y la valoración se recalcula al instante.</div>
+          <div class="form">
+            <div class="fld"><label>Barrio</label><select id="f_barrio"></select></div>
+            <div class="fld"><label>Superficie (m²)</label><input id="f_m2" type="number" value="95" min="25" max="400"></div>
+            <div class="fld"><label>Habitaciones</label><select id="f_hab"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select></div>
+            <div class="fld"><label>Planta</label><select id="f_planta"><option>Bajo</option><option selected>Intermedia</option><option>Ático</option></select></div>
+            <div class="fld"><label>Estado</label><select id="f_estado"><option>A reformar</option><option selected>Buen estado</option><option>Reformado / nuevo</option></select></div>
+            <div class="fld"><label>Ascensor</label><select id="f_asc"><option selected>Sí</option><option>No</option></select></div>
+            <div class="fld"><label>Exterior / luz</label><select id="f_ext"><option selected>Exterior luminoso</option><option>Interior</option></select></div>
+            <div class="fld"><label>&nbsp;</label><button class="btn gold block" id="genInforme">Generar informe de valoración</button></div>
+          </div>
+        </div>
+        <div class="card avmres" id="avmres" style="flex:.9"></div>
+      </div>
+      <div class="card">
+        <h2>Comparables de la zona</h2>
+        <div class="cdesc">Inmuebles similares usados por el modelo (transparente y auditable).</div>
+        <div id="comps"></div>
+      </div>
+    </section>
+
+    <!-- CARTERA -->
+    <section id="view-cartera" class="hide">
+      <div class="top"><div><h1>Mi cartera</h1><div class="sub">Sincronizada con Inmovilla vía API · estado en portales en tiempo real</div></div></div>
+      <div class="kpis" id="kpis2"></div>
+      <div class="card">
+        <h2>Inmuebles en gestión</h2>
+        <div class="cdesc">Multipublicación y despublicación automáticas. La IA sugiere acciones por inmueble.</div>
+        <table><thead><tr><th>Referencia</th><th>Barrio</th><th>Tipo</th><th>Precio</th><th>Días</th><th>Visitas</th><th>Estado</th><th>Sugerencia IA</th></tr></thead><tbody id="carteraBody"></tbody></table>
+      </div>
+    </section>
+
+    <!-- PANEL -->
+    <section id="view-panel" class="hide">
+      <div class="top"><div><h1>Panel de dirección</h1><div class="sub">Rendimiento de captación y ROI de la IA — vista de gerencia</div></div></div>
+      <div class="kpis" id="kpis3"></div>
+      <div class="row">
+        <div class="card"><h2>Embudo de captación</h2><div class="cdesc">Del detectado por IA al encargo firmado (últimos 30 días)</div><div id="funnel"></div></div>
+        <div class="card"><h2>Precio medio por barrio (€/m²)</h2><div class="cdesc">Base del modelo de valoración · Valencia 2026</div><div id="barchart"></div></div>
+      </div>
+      <div class="card"><h2>Impacto de la automatización</h2><div class="cdesc">Antes vs. después de Mediterra IA</div><div id="impact"></div></div>
+    </section>
+
+    <div class="note">Prototipo Fase 2 · datos simulados realistas de Valencia · Casas del Mediterráneo. En producción los datos provienen de Inmovilla (API), portales y fuentes públicas. Toda salida de IA es un borrador que el agente revisa y aprueba.</div>
+  </main>
+</div>
+
+<div class="scrim" id="scrim" onclick="closeDrawer()"></div>
+<div class="drawer" id="drawer"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ---------- seeded PRNG ---------- */
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+let rnd=mulberry32(20260626);
+const pick=a=>a[Math.floor(rnd()*a.length)];
+const ri=(a,b)=>Math.floor(rnd()*(b-a+1))+a;
+const eur=n=>'€'+Math.round(n).toLocaleString('es-ES');
+const eurk=n=>'€'+(Math.round(n/1000)).toLocaleString('es-ES')+'k';
+
+/* ---------- Valencia barrio data (€/m², realistic 2026) ---------- */
+const BARRIOS=[
+  {n:'Russafa',m2:3200},{n:'El Carmen',m2:3400},{n:'El Cabanyal',m2:2900},
+  {n:'Benimaclet',m2:2600},{n:'Mestalla / Pla del Real',m2:3300},{n:'Gran Vía / Extramurs',m2:3100},
+  {n:'Patraix',m2:2300},{n:'Campanar',m2:2800},{n:'Algirós',m2:2500},
+  {n:'Quatre Carreres',m2:2400},{n:'Jesús',m2:2200},{n:'Poblats Marítims',m2:2700},
+  {n:"L'Eixample",m2:3300},{n:'Benimàmet',m2:1900}
+];
+const barrioM2=n=>BARRIOS.find(b=>b.n===n).m2;
+const CALLES={
+ 'Russafa':['Carrer de Cuba','Carrer de Sueca','Carrer de Puerto Rico','Carrer de Dénia'],
+ 'El Carmen':['Carrer de Quart','Carrer Baix','Carrer de Caballeros','Plaça del Tossal'],
+ 'El Cabanyal':['Carrer de la Reina','Carrer de Josep Benlliure','Carrer del Rosari'],
+ 'Benimaclet':['Carrer de Baró de San Petrillo','Carrer d\'Enric Navarro','Avinguda de Valladolid'],
+ 'Mestalla / Pla del Real':['Carrer d\'Artes Gràfiques','Avinguda d\'Aragó','Carrer del Comte d\'Altea'],
+ 'Gran Vía / Extramurs':['Gran Via Ferran el Catòlic','Carrer de Sant Vicent','Carrer de Cádiz'],
+ 'Patraix':['Carrer de Beat Nicolau Factor','Carrer d\'Almassora','Plaça de Patraix'],
+ 'Campanar':['Carrer de Sant Pancraç','Avinguda del General Avilés','Carrer del Pare Tomás'],
+ 'Algirós':['Carrer del Serpis','Avinguda de Blasco Ibáñez','Carrer de Bernat Descoll'],
+ 'Quatre Carreres':['Carrer d\'Oltà','Carrer de l\'Illa Cabrera','Carrer de Luis Oliag'],
+ 'Jesús':['Carrer de Sant Vicent Màrtir','Carrer de l\'Arquebisbe Fabián','Carrer de Castán Tobeñas'],
+ 'Poblats Marítims':['Carrer de la Barraca','Carrer del Pintor Ferrandis','Avinguda del Port'],
+ "L'Eixample":['Carrer de Russafa','Carrer de Cirilo Amorós','Carrer de Colón'],
+ 'Benimàmet':['Carrer Major','Carrer de l\'Empedrat','Carrer del Canó']
+};
+const NAMES=['María','José','Carmen','Antonio','Francisca','Manuel','Dolores','Vicente','Pilar','Rafael',
+ 'Amparo','Salvador','Teresa','Joaquín','Lucía','Enrique','Consuelo','Ramón','Marta','Andreu','Empar','Ximo'];
+const APE=['García','Martínez','López','Sánchez','Ferrer','Gimeno','Soler','Marí','Llopis','Esteve','Tarazona','Bru','Català','Roig','Server','Montó'];
+const SIGNALS=[
+  {t:'Valoración online reciente',w:30,desc:'Solicitó una valoración en un portal hace pocos días'},
+  {t:'Herencia / sucesión',w:26,desc:'Cambio de titularidad reciente por herencia (fuente pública)'},
+  {t:'Fin de alquiler de larga duración',w:18,desc:'Contrato de alquiler que finaliza en los próximos meses'},
+  {t:'Anuncio decae en portal',w:16,desc:'Lleva +120 días publicado por un particular sin cerrar'},
+  {t:'Cliente histórico',w:22,desc:'Operó con Casas del Mediterráneo en el pasado'},
+  {t:'Segunda vivienda infrautilizada',w:14,desc:'Vivienda vacía la mayor parte del año'},
+  {t:'Mudanza / traslado laboral',w:17,desc:'Indicios de cambio de residencia'}
+];
+const ESTADOS=[['A reformar',.82],['Buen estado',1.0],['Reformado / nuevo',1.12]];
+const PLANTAS=[['Bajo',.94],['Intermedia',1.0],['Ático',1.10]];
+
+function valuation(barrio,m2,estadoF,plantaF,asc,ext,planta,hab){
+  let base=barrioM2(barrio);
+  let v=m2*base*estadoF*plantaF;
+  if(asc==='No'&&planta!=='Bajo')v*=0.90;
+  if(ext==='Interior')v*=0.93;
+  if(hab){ // distribución: penaliza superficie mal aprovechada (demasiadas o muy pocas habitaciones para los m²)
+    const ideal=Math.max(1,Math.round(m2/28));
+    v*=1-Math.min(0.06,Math.abs(hab-ideal)*0.02);
+  }
+  return v;
+}
+
+/* build opportunities */
+const FIRST_SIG=()=>{const s=pick(SIGNALS);return s};
+const opportunities=[];
+for(let i=0;i<46;i++){
+  const b=pick(BARRIOS).n;
+  const m2=ri(58,165);
+  const hab=ri(1,4)+1;
+  const [estN,estF]=pick(ESTADOS);
+  const [plN,plF]=pick(PLANTAS);
+  const asc=rnd()>0.25?'Sí':'No';
+  const ext=rnd()>0.3?'Exterior luminoso':'Interior';
+  // 1-3 signals
+  const sigs=[];const pool=[...SIGNALS];
+  const ns=ri(1,3);
+  for(let k=0;k<ns;k++){sigs.push(pool.splice(Math.floor(rnd()*pool.length),1)[0])}
+  let raw=sigs.reduce((a,s)=>a+s.w,0)+ri(-6,10);
+  const barrioBoost={'Russafa':6,'El Cabanyal':5,"L'Eixample":4,'Benimaclet':4}[b]||0;
+  raw+=barrioBoost;
+  const score=Math.max(38,Math.min(97,Math.round(raw)));
+  const val=valuation(b,m2,estF,plF,asc,ext,plN);
+  opportunities.push({
+    id:i, owner:pick(NAMES)+' '+pick(APE), barrio:b, calle:pick(CALLES[b]), num:ri(2,140),
+    m2,hab,estN,plN,asc,ext,sigs,score,val,
+    phone:'6'+ri(10,79)+' '+ri(100,899)+' '+ri(100,899)
+  });
+}
+opportunities.sort((a,b)=>b.score-a.score);
+
+/* cartera (current listings) */
+const cartera=[];
+for(let i=0;i<9;i++){
+  const b=pick(BARRIOS).n;const m2=ri(60,150);const [estN,estF]=pick(ESTADOS);const[plN,plF]=pick(PLANTAS);
+  const price=Math.round(valuation(b,m2,estF,plF,'Sí','Exterior luminoso',plN)/1000)*1000;
+  const dias=ri(4,210);const vis=ri(0,28);
+  let estado='pub',sug='Mantener';
+  if(dias>120&&vis<6){estado='neg';sug='Bajar precio 3–5% / nuevas fotos IA'}
+  else if(vis>18){estado='res';sug='Cerrar visita prioritaria'}
+  else if(dias<14){estado='pub';sug='Optimizar título (+30% clics)'}
+  cartera.push({ref:'CM-'+ri(1000,9999),b,tipo:pick(['Piso','Ático','Dúplex','Estudio']),price,dias,vis,estado,sug});
+}
+
+/* ---------- helpers ---------- */
+const scoreColor=s=>s>=75?'#2f8f5b':s>=55?'#c98a2b':'#8aa0a6';
+const $=s=>document.querySelector(s);
+function toast(msg){const t=$('#toast');t.innerHTML='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7fd3a0" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>'+msg;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),2600)}
+
+/* ---------- KPIs ---------- */
+const activeOpp=opportunities.filter(o=>o.score>=55).length;
+const avgScore=Math.round(opportunities.reduce((a,o)=>a+o.score,0)/opportunities.length);
+const potential=opportunities.filter(o=>o.score>=75).reduce((a,o)=>a+o.val,0);
+const hot=opportunities.filter(o=>o.score>=75).length;
+function kpiCard(lab,val,delta,cls){return `<div class="kpi"><div class="lab">${lab}</div><div class="val">${val}</div><div class="delta ${cls}">${delta}</div></div>`}
+$('#kpis').innerHTML=[
+  kpiCard('Oportunidades activas',activeOpp,'▲ +12 esta semana','up'),
+  kpiCard('Para contactar hoy',hot,'Índice ≥ 75','up'),
+  kpiCard('Índice medio',avgScore,'▲ +4 vs. mes pasado','up'),
+  kpiCard('Valor potencial',eurk(potential),'cartera captable','up')
+].join('');
+
+/* ---------- filters + list ---------- */
+let curFilter='Todos';
+const barriosWith=[...new Set(opportunities.map(o=>o.barrio))];
+function renderFilters(){
+  const fs=['Todos',...BARRIOS.map(b=>b.n).filter(n=>barriosWith.includes(n))];
+  $('#filters').innerHTML=`<div class="search"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#6b7b80" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg><input id="q" placeholder="Buscar propietario o calle…"></div>`+
+    fs.slice(0,8).map(f=>`<button class="chip ${f===curFilter?'on':''}" data-f="${f}">${f}</button>`).join('');
+  $('#filters').querySelectorAll('.chip').forEach(c=>c.onclick=()=>{curFilter=c.dataset.f;renderFilters();renderList()});
+  $('#q').oninput=renderList;
+}
+function renderList(){
+  const q=($('#q')&&$('#q').value||'').toLowerCase();
+  const list=opportunities.filter(o=>(curFilter==='Todos'||o.barrio===curFilter)&&(!q||o.owner.toLowerCase().includes(q)||o.calle.toLowerCase().includes(q)));
+  $('#opplist').innerHTML=list.map(o=>`
+    <div class="opp" onclick="openOpp(${o.id})">
+      <div class="score" style="background:${scoreColor(o.score)}"><span class="n">${o.score}</span><span class="t">ÍNDICE</span></div>
+      <div>
+        <div class="nm">${o.owner}</div>
+        <div class="meta">${o.calle}, ${o.num} · ${o.barrio} · ${o.m2} m² · ${o.hab} hab · ${o.estN}</div>
+        <span class="tag">${o.sigs[0].t}${o.sigs.length>1?' +'+(o.sigs.length-1):''}</span>
+      </div>
+      <div class="val"><div class="e">${eur(o.val)}</div><div class="sm">valor estimado IA</div></div>
+    </div>`).join('')||'<div class="cdesc">Sin resultados.</div>';
+}
+
+/* ---------- drawer ---------- */
+function openOpp(id){
+  const o=opportunities.find(x=>x.id===id);
+  const maxw=Math.max(...o.sigs.map(s=>s.w));
+  $('#drawer').innerHTML=`
+    <div class="dhead"><span class="x" onclick="closeDrawer()">×</span>
+      <h2>${o.owner}</h2><div class="ad">${o.calle}, ${o.num} · ${o.barrio}</div></div>
+    <div class="dbody">
+      <div class="gauge">
+        <div class="miniscore" style="background:${scoreColor(o.score)}"><span style="font-size:22px;font-family:'JetBrains Mono',monospace">${o.score}</span><span style="font-size:8px">ÍNDICE</span></div>
+        <div style="flex:1">
+          <div style="font-weight:600;font-size:14px;color:var(--navy)">${o.score>=75?'Prioridad alta — contactar hoy':o.score>=55?'Seguimiento esta semana':'Vigilar'}</div>
+          <div class="cdesc" style="margin:2px 0 0">Probabilidad de venta a corto plazo</div>
+        </div>
+      </div>
+      <div class="sec-t">Señales detectadas por la IA</div>
+      <div class="signals">${o.sigs.map(s=>`<div><div class="sig"><span style="flex:1">${s.t}</span><span class="mono" style="color:var(--teal);font-size:12px">+${s.w}</span></div><div class="sigbar"><i style="width:${Math.round(s.w/maxw*100)}%"></i></div><div class="cdesc" style="margin:3px 0 0;font-size:11.5px">${s.desc}</div></div>`).join('')}</div>
+      <div class="sec-t">Valoración estimada</div>
+      <div class="kv"><span class="k">Valor de mercado (IA)</span><span class="v">${eur(o.val)}</span></div>
+      <div class="kv"><span class="k">Rango</span><span class="v">${eur(o.val*0.93)} – ${eur(o.val*1.07)}</span></div>
+      <div class="kv"><span class="k">€/m² aplicado</span><span class="v">${eur(o.val/o.m2)}/m²</span></div>
+      <div class="kv"><span class="k">Inmueble</span><span class="v">${o.m2} m² · ${o.hab} hab · ${o.plN} · ${o.asc==='Sí'?'con ascensor':'sin ascensor'}</span></div>
+      <div class="sec-t">Guion de contacto sugerido</div>
+      <div class="script">"Hola ${o.owner.split(' ')[0]}, soy Ana de Casas del Mediterráneo. Llevamos casi 30 años vendiendo en ${o.barrio} y ahora mismo tenemos compradores buscando un ${o.hab} habitaciones en la zona. Si alguna vez se plantea vender su vivienda de ${o.calle}, puedo prepararle una valoración gratuita y sin compromiso. ¿Le viene bien que le llame esta semana?"</div>
+      <div class="kv" style="margin-top:14px"><span class="k">Teléfono</span><span class="v mono">${o.phone}</span></div>
+      <div class="dactions">
+        <button class="btn block" onclick="act('Añadido a Inmovilla como oportunidad de captación')">Añadir a Inmovilla</button>
+        <button class="btn gold block" onclick="act('Informe de valoración generado (borrador para revisar)')">Generar informe</button>
+      </div>
+      <button class="btn ghost block" style="margin-top:9px" onclick="act('Recordatorio de llamada creado en la agenda')">Programar llamada</button>
+    </div>`;
+  $('#drawer').classList.add('show');$('#scrim').classList.add('show');
+}
+function closeDrawer(){$('#drawer').classList.remove('show');$('#scrim').classList.remove('show')}
+function act(m){toast(m);closeDrawer()}
+
+/* ---------- AVM view ---------- */
+$('#f_barrio').innerHTML=BARRIOS.map(b=>`<option ${b.n==='Russafa'?'selected':''}>${b.n}</option>`).join('');
+function runAVM(){
+  const barrio=$('#f_barrio').value, m2=+$('#f_m2').value||90;
+  const estadoF=ESTADOS.find(e=>e[0]===$('#f_estado').value)[1];
+  const plN=$('#f_planta').value, plantaF=PLANTAS.find(p=>p[0]===plN)[1];
+  const asc=$('#f_asc').value, ext=$('#f_ext').value, hab=+$('#f_hab').value||3;
+  const v=valuation(barrio,m2,estadoF,plantaF,asc,ext,plN,hab);
+  const ppm=v/m2, base=barrioM2(barrio);
+  $('#avmres').innerHTML=`
+    <div class="lab">Valor de mercado estimado</div>
+    <div class="big">${eur(v)}</div>
+    <div class="rng">${eur(v*0.93)} — ${eur(v*1.07)}</div>
+    <div class="bar"><div class="fill" style="left:8%;width:84%"></div></div>
+    <div style="display:flex;justify-content:space-between;font-size:11px;color:#9fb2b6" class="mono"><span>${eur(v*0.93)}</span><span>${eur(ppm)}/m²</span><span>${eur(v*1.07)}</span></div>
+    <div style="margin-top:16px;font-size:12.5px;color:#bcccd0">Barrio base: <b style="color:#fff">${eur(base)}/m²</b> · ${m2} m² · ${hab} hab · ${plN} · ${asc==='Sí'?'con ascensor':'sin ascensor'} · ${ext}</div>`;
+  // comparables
+  const comps=[];
+  for(let i=0;i<4;i++){
+    const dm=m2+ri(-15,15);const pv=valuation(barrio,dm,ESTADOS[ri(0,2)][1],PLANTAS[ri(0,2)][1],rnd()>.3?'Sí':'No','Exterior luminoso',plN);
+    comps.push({c:pick(CALLES[barrio]),m2:dm,v:pv});
+  }
+  $('#comps').innerHTML=comps.map(c=>`<div class="comp"><span class="a">${c.c} · ${c.m2} m²</span><span class="mono">${eur(c.v)} · ${eur(c.v/c.m2)}/m²</span></div>`).join('');
+}
+['f_barrio','f_m2','f_hab','f_planta','f_estado','f_asc','f_ext'].forEach(id=>{const el=$('#'+id);el.addEventListener('input',runAVM);el.addEventListener('change',runAVM)});
+$('#genInforme').onclick=()=>toast('Informe de valoración generado — borrador listo para revisar');
+
+/* ---------- cartera view ---------- */
+$('#kpis2').innerHTML=[
+  kpiCard('Inmuebles en gestión',cartera.length,'sincronizado con Inmovilla','up'),
+  kpiCard('Visitas esta semana',ri(9,17),'▲ +3','up'),
+  kpiCard('Días medios en mercado',ri(48,72),'▼ −9 con IA','up'),
+  kpiCard('Leads sin responder','0','respuesta <5 min','up')
+].join('');
+$('#carteraBody').innerHTML=cartera.map(c=>`<tr>
+  <td class="mono">${c.ref}</td><td>${c.b}</td><td>${c.tipo}</td><td><b>${eur(c.price)}</b></td>
+  <td>${c.dias}</td><td>${c.vis}</td>
+  <td><span class="st ${c.estado}">${c.estado==='pub'?'Publicado':c.estado==='neg'?'Revisar':'En negociación'}</span></td>
+  <td style="color:var(--teal);font-weight:600">${c.sug}</td></tr>`).join('');
+
+/* ---------- panel (direccion) ---------- */
+$('#kpis3').innerHTML=[
+  kpiCard('Captaciones / mes','14','▲ +6 con IA','up'),
+  kpiCard('Tiempo respuesta lead','4 min','▼ desde 3 h','up'),
+  kpiCard('Horas admin / mes','10 h','▼ desde 50 h','up'),
+  kpiCard('ROI estimado año 1','340%','payback 2 meses','up')
+].join('');
+const funnelData=[['Detectadas por IA',420],['Contactadas',186],['Valoración hecha',98],['Encargo firmado',31]];
+const fmax=funnelData[0][1];
+$('#funnel').innerHTML=funnelData.map((f,i)=>`<div style="margin:9px 0">
+  <div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:4px"><span>${f[0]}</span><span class="mono" style="color:var(--navy);font-weight:600">${f[1]}</span></div>
+  <div style="height:22px;border-radius:6px;background:var(--sand);overflow:hidden"><div style="height:100%;width:${Math.round(f[1]/fmax*100)}%;background:linear-gradient(90deg,var(--teal),var(--gold));border-radius:6px"></div></div></div>`).join('');
+// bar chart €/m²
+const sorted=[...BARRIOS].sort((a,b)=>b.m2-a.m2);const bmax=sorted[0].m2;
+$('#barchart').innerHTML=sorted.map(b=>`<div style="display:flex;align-items:center;gap:9px;margin:5px 0;font-size:12px">
+  <span style="width:140px;color:var(--muted)">${b.n}</span>
+  <div style="flex:1;height:14px;background:var(--sand);border-radius:4px;overflow:hidden"><div style="height:100%;width:${Math.round(b.m2/bmax*100)}%;background:var(--teal);border-radius:4px"></div></div>
+  <span class="mono" style="width:60px;text-align:right;color:var(--navy)">${b.m2}€</span></div>`).join('');
+const impact=[['Leads atendidos en <5 min','30%','90%'],['Captaciones mensuales','8','14'],['Horas admin/mes','50 h','10 h'],['Días medios en mercado','78','58']];
+$('#impact').innerHTML='<table><thead><tr><th>Métrica</th><th>Antes</th><th>Con Mediterra IA</th><th>Mejora</th></tr></thead><tbody>'+
+  impact.map(r=>`<tr><td>${r[0]}</td><td style="color:var(--muted)">${r[1]}</td><td style="font-weight:700;color:var(--navy)">${r[2]}</td><td style="color:var(--good);font-weight:600">▲</td></tr>`).join('')+'</tbody></table>';
+
+/* ---------- leads (captación buyer-side) ---------- */
+const CANALES=['Idealista','Fotocasa','Habitaclia','Web propia'];
+const tierColor=t=>t==='A'?'#bb4d3e':t==='B'?'#0690C3':'#867f70';
+const leads=[];
+for(let i=0;i<11;i++){
+  const c=pick(cartera);
+  const first=pick(NAMES); const name=first+' '+pick(APE);
+  const canal=pick(CANALES);
+  const budget=Math.round(c.price*(0.88+rnd()*0.26)/1000)*1000;
+  const sBudget=budget>=c.price*0.95?28:budget>=c.price*0.85?16:8;
+  const sZone=ri(10,20), sType=ri(6,16), sUrg=rnd()>0.5?ri(9,18):ri(0,6), sChan=canal==='Web propia'?14:canal==='Habitaclia'?8:11;
+  const raw=sBudget+sZone+sType+sUrg+sChan;
+  const tier=raw>=72?'A':raw>=52?'B':'C';
+  const minsAgo=ri(1,55);
+  const responded=rnd()>0.18, respMin=ri(1,4);
+  const alts=cartera.filter(x=>x.ref!==c.ref).sort((a,b)=>Math.abs(a.price-budget)-Math.abs(b.price-budget)).slice(0,2);
+  leads.push({id:i,name,first,inm:c,canal,budget,tier,minsAgo,responded,respMin,alts,
+    sig:[['Presupuesto encaja',sBudget,28],['Zona objetivo',sZone,20],['Tipología y habitaciones',sType,16],['Urgencia declarada',sUrg,18],['Canal · '+canal,sChan,14]],
+    phone:'6'+ri(10,79)+' '+ri(100,899)+' '+ri(100,899)});
+}
+const tord={A:0,B:1,C:2};
+// Garantiza 2 leads pendientes (uno dentro de objetivo, otro vencido) para ilustrar el SLA
+if(leads.filter(l=>!l.responded).length<2){
+  const byOld=[...leads].sort((a,b)=>b.minsAgo-a.minsAgo);
+  byOld[0].responded=false; byOld[0].minsAgo=Math.max(byOld[0].minsAgo,9);
+  byOld[1].responded=false; byOld[1].minsAgo=Math.min(byOld[1].minsAgo,4);
+}
+leads.sort((a,b)=>(a.responded-b.responded)||(tord[a.tier]-tord[b.tier])||(b.minsAgo-a.minsAgo));
+function slaInfo(l){
+  if(l.responded) return {t:'Respondido en '+l.respMin+' min',bg:'rgba(58,143,91,.14)',c:'#3a8f5b'};
+  if(l.minsAgo<=5) return {t:'Respondiendo… '+l.minsAgo+' min',bg:'rgba(201,138,43,.16)',c:'#c98a2b'};
+  return {t:'Pendiente · '+l.minsAgo+' min',bg:'rgba(187,77,62,.14)',c:'#bb4d3e'};
+}
+const pend=leads.filter(l=>!l.responded).length;
+const pctResp=Math.round(leads.filter(l=>l.responded).length/leads.length*100);
+$('#kpisLeads').innerHTML=[
+  kpiCard('Leads hoy',leads.length,'▲ +'+ri(3,7)+' vs. ayer','up'),
+  kpiCard('Respondidos <5 min',pctResp+'%','objetivo > 85%','up'),
+  kpiCard('Tiempo medio resp.','3 min','▼ desde 3 h','up'),
+  kpiCard('Sin responder',pend,pend>0?'requieren atención':'al día',pend>0?'down':'up')
+].join('');
+(function(){const lb=$('#leadsBadge'); if(pend>0){lb.textContent=pend}else{lb.style.display='none'}})();
+$('#leadlist').innerHTML=leads.map(l=>{const s=slaInfo(l);return `
+  <div class="opp" onclick="openLead(${l.id})">
+    <div class="score" style="background:${tierColor(l.tier)}"><span class="n">${l.tier}</span><span class="t">TIER</span></div>
+    <div>
+      <div class="nm">${l.name}</div>
+      <div class="meta">Interesado en ${l.inm.ref} · ${l.inm.b} · ${l.inm.tipo} ${eur(l.inm.price)} · vía ${l.canal}</div>
+      <span class="tag" style="background:${s.bg};color:${s.c}">${s.t}</span>
+    </div>
+    <div class="val"><div class="e" style="font-size:15px">${l.minsAgo} min</div><div class="sm">desde la consulta</div></div>
+  </div>`}).join('');
+function openLead(id){
+  const l=leads.find(x=>x.id===id);const s=slaInfo(l);const maxw=Math.max(...l.sig.map(x=>x[2]));
+  const altTxt=l.alts.map((a,i)=>`${i+1}) ${a.ref} · ${a.b} · ${a.tipo} · ${eur(a.price)}`).join('<br>');
+  $('#drawer').innerHTML=`
+    <div class="dhead"><span class="x" onclick="closeDrawer()">×</span><h2>${l.name}</h2><div class="ad">Interesado en ${l.inm.ref} · ${l.inm.b}</div></div>
+    <div class="dbody">
+      <div class="gauge">
+        <div class="miniscore" style="background:${tierColor(l.tier)}"><span style="font-size:22px;font-family:'JetBrains Mono',monospace">${l.tier}</span><span style="font-size:8px">TIER</span></div>
+        <div style="flex:1"><div style="font-weight:600;font-size:14px;color:var(--navy)">${l.tier==='A'?'Caliente — llamar hoy':l.tier==='B'?'Templado — seguimiento 24 h':'Frío — secuencia de nurturing'}</div>
+        <div style="margin-top:5px"><span class="tag" style="background:${s.bg};color:${s.c}">${s.t}</span></div></div>
+      </div>
+      <div class="sec-t">Scoring del lead</div>
+      <div class="signals">${l.sig.map(x=>`<div><div class="sig"><span style="flex:1">${x[0]}</span><span class="mono" style="color:var(--teal);font-size:12px">+${x[1]}</span></div><div class="sigbar"><i style="width:${Math.round(x[1]/maxw*100)}%"></i></div></div>`).join('')}</div>
+      <div class="sec-t">Respuesta automática · WhatsApp (&lt; 5 min)</div>
+      <div class="script">Hola ${l.first}, soy Ana de Casas del Mediterráneo. Gracias por tu interés en <b>${l.inm.ref}</b> (${l.inm.b}), sigue disponible. Según lo que buscas, también te encajarían:<br>${altTxt}<br>¿Te viene bien que te enseñe alguna esta semana? Reserva tu visita aquí: calendly.com/casasmediterraneo</div>
+      <div class="kv" style="margin-top:14px"><span class="k">Teléfono</span><span class="v mono">${l.phone}</span></div>
+      <div class="kv"><span class="k">Canal de origen</span><span class="v">${l.canal}</span></div>
+      <div class="kv"><span class="k">Presupuesto estimado</span><span class="v">${eur(l.budget)}</span></div>
+      <div class="dactions">
+        <button class="btn block" onclick="act('Mensaje de WhatsApp enviado al lead')">Enviar WhatsApp</button>
+        <button class="btn gold block" onclick="act('Lead asignado al agente de zona en Inmovilla')">Asignar agente</button>
+      </div>
+      <button class="btn ghost block" style="margin-top:9px" onclick="act('Enlace de visita (Calendly) enviado al lead')">Agendar visita</button>
+    </div>`;
+  $('#drawer').classList.add('show');$('#scrim').classList.add('show');
+}
+
+/* ---------- nav ---------- */
+$('#nav').querySelectorAll('button').forEach(b=>b.onclick=()=>{
+  $('#nav').querySelectorAll('button').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on');
+  ['radar','leads','avm','cartera','panel'].forEach(v=>$('#view-'+v).classList.toggle('hide',v!==b.dataset.v));
+  if(b.dataset.v==='avm')runAVM();
+  window.scrollTo(0,0);
+});
+
+/* ---------- init ---------- */
+$('#today').textContent=new Date(2026,5,26).toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+renderFilters();renderList();runAVM();
+</script>
+</body>
+</html>

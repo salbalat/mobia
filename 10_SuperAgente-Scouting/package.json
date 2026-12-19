@@ -1,0 +1,13 @@
+{
+  "name": "mediterra-superagente-scouting",
+  "version": "1.0.0",
+  "description": "Superagente de captación inmobiliaria con harness sobre datos reales: detecta oportunidades por canales legítimos (alertas de portales, Catastro, BOE), las criba y las puntúa. Lectura de Inmovilla, sin escribir en el CRM. Sin dependencias externas.",
+  "main": "src/harness.js",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "fuentes": "node cli.js fuentes",
+    "demo": "node cli.js demo"
+  },
+  "license": "UNLICENSED",
+  "private": true
+}

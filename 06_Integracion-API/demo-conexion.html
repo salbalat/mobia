@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mediterra IA · Demo de conexión a la API</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+:root{--navy:#232323;--teal:#0690C3;--gold:#b2964f;--sand:#f1e9da;--paper:#fbf7ef;--ink:#232323;--muted:#867f70;--line:#e7ddc9;--good:#3a8f5b;--bad:#bb4d3e;--head:'Roboto','Helvetica Neue',Helvetica,Arial,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--head);background:var(--paper);color:var(--ink);font-size:14px;line-height:1.5}
+.mono{font-family:'JetBrains Mono',monospace}
+.bar{background:var(--navy);color:#fff;padding:18px 28px}
+.bar .t{font-size:20px;font-weight:700}.bar .s{font-size:12px;color:#bcc3c0}
+.wrap{max-width:960px;margin:0 auto;padding:24px 28px 60px}
+.status{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:18px}
+.dot{width:10px;height:10px;border-radius:50%;background:#ccc}
+.dot.ok{background:var(--good)}.dot.err{background:var(--bad)}
+.badge{font-size:11px;font-weight:700;padding:3px 9px;border-radius:20px;background:var(--sand);color:var(--gold);text-transform:uppercase;letter-spacing:.04em}
+.cfg{margin-left:auto;font-size:12px;color:var(--muted)}
+.cfg input{font-family:'JetBrains Mono',monospace;font-size:12px;border:1px solid var(--line);border-radius:7px;padding:5px 8px;width:230px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:16px}
+.card h2{font-size:16px;color:var(--navy);font-weight:700;margin-bottom:3px}
+.card .cd{font-size:12px;color:var(--muted);margin-bottom:12px}
+.row{display:flex;justify-content:space-between;gap:10px;padding:9px 6px;border-bottom:1px solid var(--line);font-size:13px}
+.row:last-child{border:none}
+.sc{display:inline-flex;width:30px;height:30px;border-radius:50%;color:#fff;font-weight:700;align-items:center;justify-content:center;font-size:12px;flex:none;font-family:'JetBrains Mono',monospace}
+.muted{color:var(--muted);font-size:12px}
+.val{font-weight:700;color:var(--navy)}
+.err{color:var(--bad);font-size:13px}
+.hint{font-size:12px;color:var(--muted);margin-top:6px}
+.kpi{font-family:var(--head);font-size:26px;font-weight:700;color:var(--teal)}
+</style>
+</head>
+<body>
+<div class="bar"><div class="t">Mediterra IA — Demo de conexión a la API</div><div class="s">El front consume datos del proxy (Inmovilla o mock), no del navegador.</div></div>
+<div class="wrap">
+  <div class="status">
+    <span class="dot" id="dot"></span>
+    <span id="statusText">Conectando…</span>
+    <span class="badge" id="srcBadge" style="display:none"></span>
+    <span class="cfg">Proxy: <input id="apiBase" value="http://localhost:4137"></span>
+  </div>
+
+  <div class="card">
+    <h2>Valoración IA (AVM)</h2><div class="cd">POST /api/valuation · Russafa, 95 m², buen estado</div>
+    <div id="avm" class="muted">…</div>
+  </div>
+  <div class="card">
+    <h2>Radar de captación</h2><div class="cd">GET /api/opportunities</div>
+    <div id="opps" class="muted">…</div>
+  </div>
+  <div class="card">
+    <h2>Leads entrantes</h2><div class="cd">GET /api/leads</div>
+    <div id="leads" class="muted">…</div>
+  </div>
+</div>
+<script>
+const $=s=>document.querySelector(s);
+const eur=n=>'€'+Math.round(n).toLocaleString('es-ES');
+const scColor=s=>s>=75?'#3a8f5b':s>=55?'#c98a2b':'#867f70';
+const tierC=t=>t==='A'?'#bb4d3e':t==='B'?'#0690C3':'#867f70';
+async function load(){
+  const base=$('#apiBase').value.replace(/\/$/,'');
+  try{
+    const h=await (await fetch(base+'/api/health')).json();
+    $('#dot').className='dot ok'; $('#statusText').textContent='Conectado al proxy';
+    const b=$('#srcBadge'); b.style.display='inline-block'; b.textContent='fuente: '+h.mode;
+    // AVM
+    const av=await (await fetch(base+'/api/valuation',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({barrio:'Russafa',m2:95,estado:'Buen estado',planta:'Intermedia',asc:'Sí',ext:'Exterior'})})).json();
+    $('#avm').innerHTML=`<span class="kpi">${eur(av.data.value)}</span> &nbsp;<span class="muted">rango ${eur(av.data.min)}–${eur(av.data.max)} · ${eur(av.data.ppm)}/m²</span>`;
+    // Opportunities
+    const op=await (await fetch(base+'/api/opportunities')).json();
+    $('#opps').innerHTML=op.data.slice(0,6).map(o=>`<div class="row"><span style="display:flex;align-items:center;gap:10px"><span class="sc" style="background:${scColor(o.score)}">${o.score}</span><span><b>${o.owner}</b><br><span class="muted">${o.barrio} · ${o.m2} m² · ${o.estN}</span></span></span><span class="val">${eur(o.val)}</span></div>`).join('')+`<div class="hint">${op.data.length} oportunidades · fuente: ${op.source}</div>`;
+    // Leads
+    const ld=await (await fetch(base+'/api/leads')).json();
+    $('#leads').innerHTML=ld.data.slice(0,6).map(l=>`<div class="row"><span style="display:flex;align-items:center;gap:10px"><span class="sc" style="background:${tierC(l.tier)}">${l.tier}</span><span><b>${l.name}</b><br><span class="muted">${l.inm?.ref||''} · ${l.inm?.b||''} · vía ${l.canal}</span></span></span><span class="${l.responded?'':'err'}">${l.responded?'Respondido':'Pendiente · '+l.minsAgo+' min'}</span></div>`).join('')+`<div class="hint">${ld.data.length} leads · fuente: ${ld.source}</div>`;
+  }catch(e){
+    $('#dot').className='dot err'; $('#statusText').textContent='No se pudo conectar al proxy';
+    $('#avm').innerHTML=$('#opps').innerHTML=$('#leads').innerHTML='';
+    $('#opps').innerHTML='<div class="err">Arranca el servidor: <span class="mono">npm install &amp;&amp; npm start</span> en 06_Integracion-API, y recarga.</div>';
+  }
+}
+$('#apiBase').addEventListener('change',load);
+load();
+</script>
+</body>
+</html>

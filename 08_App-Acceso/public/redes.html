@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mobia · Redes</title>
+<link rel="icon" type="image/svg+xml" href="/mobia-icono.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+:root{--navy:#1c2b36;--navy2:#24394a;--teal:#0b78a8;--teal-soft:#2a9cc9;--gold:#0f8a8f;--gold-soft:#c9d9e3;--cream:#ecdcc2;--sand:#e7eff4;--paper:#f5f8fa;--ink:#1c2b36;--muted:#66808f;--line:#d6e2ea;--good:#3a8f5b;--warn:#c98a2b;--bad:#bb4d3e;--card:#fff;--head:'Roboto','Helvetica Neue',Helvetica,Arial,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--head);background:var(--paper);color:var(--ink);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
+h1,h2,h3{letter-spacing:-.01em}.mono{font-family:'JetBrains Mono',monospace}
+.app{display:grid;grid-template-columns:230px 1fr;min-height:100vh}
+.side{background:var(--navy);color:#dde9ef;padding:22px 16px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh}
+.brand{display:flex;flex-direction:column;gap:3px;padding:2px 6px 16px;border-bottom:1px solid rgba(255,255,255,.12);margin-bottom:12px}
+.brand .logobox{display:flex;align-items:center;margin-bottom:4px}.brand .logo-sub{display:block;font-size:11px;color:#a9c3d1;letter-spacing:.04em;margin-bottom:6px}
+.brand .logo-img{max-width:100%;max-height:42px;display:block}
+.brand .logo{font-weight:700;font-size:15px;color:#fff;letter-spacing:.14em;text-transform:uppercase;display:none}
+.brand .tagline{display:flex;align-items:center;gap:6px;font-size:10.5px;color:var(--gold-soft);letter-spacing:.1em;text-transform:uppercase}
+.brand .tagline:before{content:"";width:16px;height:1px;background:var(--gold-soft)}
+.nav{display:flex;flex-direction:column;gap:3px;margin-top:6px}
+.nav button{all:unset;cursor:pointer;display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:9px;color:#c3d5df;font-weight:500;font-size:13.5px;width:100%;transition:.15s}
+.nav button:hover{background:rgba(255,255,255,.06);color:#fff}.nav button.on{background:var(--teal);color:#fff;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.nav .ico{width:18px;height:18px;flex:none}.nav a{text-decoration:none;display:block}
+.side .spacer{flex:1}
+.agent{display:flex;align-items:center;gap:10px;padding:10px;border-radius:10px;background:rgba(255,255,255,.05)}
+.avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--teal));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:600;font-size:13px;flex:none}
+.agent .nm{font-size:13px;color:#fff;font-weight:600}.agent .rl{font-size:11px;color:#a9c3d1}
+.main{padding:26px 32px 60px;max-width:1500px}
+.top{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:18px;flex-wrap:wrap;gap:12px}
+.top h1{font-size:34px;font-weight:600;color:var(--navy);line-height:1.1}.top .sub{color:var(--muted);font-size:13.5px;margin-top:2px;max-width:64ch}
+.btn{all:unset;cursor:pointer;font-size:13px;font-weight:600;padding:8px 14px;border-radius:9px;background:var(--teal);color:#fff;transition:.15s;white-space:nowrap}
+.btn:hover{background:var(--teal-soft)}.btn.sec{background:#fff;color:var(--ink);border:1px solid var(--line)}.btn.sec:hover{border-color:var(--teal);color:var(--teal)}
+.btn.sm{padding:5px 10px;font-size:12px}.btn:disabled{opacity:.5;cursor:default}
+.btn:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.barra{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
+select,input[type=text],input[type=date],textarea{font-family:var(--head);font-size:13px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:9px;padding:7px 11px}
+textarea{width:100%;min-height:90px;resize:vertical}
+.fuentes{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.fuente{display:inline-flex;align-items:center;gap:7px;font-size:12px;padding:5px 11px;border-radius:18px;background:#fff;border:1px solid var(--line);color:var(--muted)}
+.fuente .d{width:7px;height:7px;border-radius:50%;background:var(--warn)}.fuente.ok .d{background:var(--good)}.fuente.ko .d{background:var(--bad)}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:18px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 15px;position:relative;overflow:hidden}
+.kpi:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--gold)}
+.kpi .lab{font-size:11px;color:var(--muted);font-weight:500;text-transform:uppercase;letter-spacing:.5px}.kpi .val{font-size:26px;font-weight:700;color:var(--navy);margin-top:3px;line-height:1}.kpi .delta{font-size:11.5px;margin-top:4px;color:var(--muted)}
+.nota{display:flex;gap:10px;padding:11px 14px;border-radius:12px;background:rgba(201,138,43,.1);border-left:3px solid var(--warn);margin-bottom:14px;font-size:13px}
+.nota.info{background:rgba(6,144,195,.07);border-left-color:var(--teal)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{all:unset;cursor:pointer;font-size:12px;padding:5px 11px;border-radius:16px;border:1px solid var(--line);color:var(--muted);background:#fff}
+.chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}.chip:hover{border-color:var(--teal)}
+.campo{margin-bottom:12px}.campo label{display:block;font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:4px;font-weight:600}
+.rejilla{display:grid;grid-template-columns:380px 1fr;gap:18px;align-items:start}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.card h2{font-size:16px;color:var(--navy);margin-bottom:10px}
+.dos{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}.dos input{width:100%}
+.lista{max-height:260px;overflow:auto;border:1px solid var(--line);border-radius:10px}
+.fila{padding:8px 11px;border-bottom:1px solid var(--line);cursor:pointer;font-size:13px}.fila:hover{background:var(--sand)}.fila.on{background:var(--navy);color:#fff}
+.fila .m{font-size:11.5px;opacity:.75}
+.piezas{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+.pieza{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.pieza .red{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--gold);font-weight:700}
+.pieza pre{white-space:pre-wrap;font-family:var(--head);font-size:13.5px;line-height:1.55;background:var(--paper);border-radius:10px;padding:10px 12px;margin:0}
+.pieza .tags{font-size:12.5px;color:var(--teal)}
+.vacio{color:var(--muted);text-align:center;padding:60px 20px}
+@media(max-width:1000px){.app{grid-template-columns:1fr}.side{position:static;height:auto}.rejilla{grid-template-columns:1fr}}
+</style>
+<script src="/dentro.js"></script>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="brand">
+      <div class="logobox"><img class="logo-img" src="/mobia-logo-blanco.svg" alt="Mobia"></div>
+      <span class="tagline">Redes</span>
+    </div>
+    <nav class="nav">
+      <button class="on"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>Fichas para redes</button>
+      <a href="/campanas.html"><button><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 20V9M15 20V9"/></svg>Campañas ↗</button></a>
+      <a href="/"><button><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 12l5-3"/></svg>Workspace ↗</button></a>
+      <a href="/scouting.html"><button><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>Scouting ↗</button></a>
+      <a id="navSeg" href="/seguridad.html" style="display:none"><button><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg>Seguridad y RGPD ↗</button></a>
+      <a id="navPanel" href="/direccion.html" style="display:none"><button><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 14l3-4 3 3 4-6"/></svg>Panel dirección ↗</button></a>
+    </nav>
+    <div class="spacer"></div>
+    <div class="agent"><div class="avatar" id="uAv">·</div><div style="flex:1"><div class="nm" id="uName">—</div><div class="rl" id="uRole">—</div></div><span title="Salir" onclick="logout()" style="cursor:pointer;color:#a9c3d1;font-size:18px">⏻</span></div>
+  </aside>
+  <main class="main">
+    <div class="top">
+      <div><h1>Fichas para redes</h1><div class="sub">Elige un inmueble de la cartera y la IA te prepara el texto para Instagram, Facebook, TikTok y el estado de WhatsApp. Aquí no se publica nada: revisa, copia y publícalo tú.</div></div>
+    </div>
+    <div id="nota" class="nota info" style="display:none"></div>
+    <div class="rejilla">
+      <div class="card">
+        <h2>1 · Inmueble</h2>
+        <input type="text" id="q" placeholder="buscar referencia, barrio o tipo" oninput="pintaLista()" style="width:100%;margin-bottom:8px">
+        <div class="lista" id="lista"><div class="vacio" style="padding:20px">Cargando cartera…</div></div>
+        <h2 style="margin-top:16px">2 · Lo que la cartera no dice</h2>
+        <div class="campo"><label>Operación</label><div class="chips" id="op"><button class="chip on" data-v="venta">Venta</button><button class="chip" data-v="alquiler">Alquiler</button></div></div>
+        <div class="campo dos"><div><label>Habitaciones</label><input id="hab" type="text" inputmode="numeric"></div><div><label>Baños</label><input id="banos" type="text" inputmode="numeric"></div><div><label>m² (cartera)</label><input id="m2" type="text" disabled></div></div>
+        <div class="campo"><label>Lo que tiene</label><div class="chips" id="rasgos"></div></div>
+        <div class="campo"><label>Notas (opcional)</label><textarea id="notas" placeholder="p. ej. orientación sur, finca rehabilitada" style="min-height:60px"></textarea></div>
+        <h2>3 · Redes</h2>
+        <div class="chips" id="redes" style="margin-bottom:14px"></div>
+        <button class="btn" id="bGen" onclick="generar()" disabled>Preparar textos</button>
+      </div>
+      <div id="salida"><div class="card vacio">Elige un inmueble y pulsa «Preparar textos».</div></div>
+    </div>
+  </main>
+</div>
+<script>
+const esc = s => String(s??'').replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function logout(){ fetch('/api/logout',{method:'POST'}).finally(()=>location.href='/login.html') }
+const RASGOS = ['Terraza','Reformado','Piscina','Garaje','Vistas al mar','Luminoso','Ascensor','Aire acondicionado','Obra nueva','Trastero','Primera línea de playa','Céntrico'];
+let cartera = [], elegido = null, REDES = {};
+const eur = n => Number(n)>0 ? Math.round(n).toLocaleString('es-ES')+' €' : '';
+function chips(id, items, multi, on){
+  const el = document.getElementById(id);
+  el.innerHTML = items.map(([v,t]) => `<button class="chip${on.includes(v)?' on':''}" data-v="${esc(v)}">${esc(t)}</button>`).join('');
+  el.onclick = e => { const b = e.target.closest('.chip'); if(!b) return; if(!multi) el.querySelectorAll('.chip').forEach(x=>x.classList.remove('on')); b.classList.toggle('on', multi ? !b.classList.contains('on') : true); };
+}
+const valores = id => [...document.querySelectorAll('#'+id+' .chip.on')].map(b=>b.dataset.v);
+function pintaLista(){
+  const q = document.getElementById('q').value.toLowerCase();
+  const fil = cartera.filter(p => !q || [p.ref,p.barrio,p.tipo].join(' ').toLowerCase().includes(q));
+  document.getElementById('lista').innerHTML = fil.length ? fil.map(p => `<div class="fila${elegido&&elegido.ref===p.ref?' on':''}" onclick="elegir('${esc(p.ref)}')"><b>${esc(p.ref)}</b> · ${esc(p.tipo)} en ${esc(p.barrio)}<div class="m">${p.m2||'—'} m² · ${eur(p.price)||'sin precio'}</div></div>`).join('') : '<div class="vacio" style="padding:20px">Nada con ese filtro.</div>';
+}
+function elegir(ref){ elegido = cartera.find(p=>p.ref===ref); document.getElementById('m2').value = elegido.m2||''; document.getElementById('bGen').disabled = false; pintaLista(); }
+async function generar(){
+  if(!elegido) return;
+  const b = document.getElementById('bGen'); b.disabled = true; b.textContent = 'Redactando…';
+  document.getElementById('salida').innerHTML = '<div class="card vacio">Redactando los textos…</div>';
+  try {
+    const r = await fetch('/api/redes/generar', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ ref: elegido.ref, redes: valores('redes'), extras: { operacion: valores('op')[0], habitaciones: document.getElementById('hab').value, banos: document.getElementById('banos').value, rasgos: valores('rasgos'), notas: document.getElementById('notas').value } }) });
+    const j = await r.json(); if(!r.ok) throw new Error(j.error||r.status);
+    const cab = `<div class="nota${j.aviso?'':' info'}">${j.aviso ? esc(j.aviso) : (j.modo==='claude' ? 'Textos redactados por la IA. Revísalos antes de publicar.' : 'Textos de plantilla (la IA no está activada en este servidor). Revísalos antes de publicar.')}</div>`;
+    document.getElementById('salida').innerHTML = cab + '<div class="piezas">' + Object.entries(j.piezas).map(([red,p]) => {
+      const tags = (p.hashtags||[]).join(' ');
+      return `<div class="pieza"><div class="red">${esc((REDES[red]||{}).nombre||red)}</div><b>${esc(p.titulo)}</b><pre>${esc(p.texto)}</pre>${tags?`<div class="tags">${esc(tags)}</div>`:''}<div><button class="btn sm sec" data-copia="${esc(p.texto + (tags?'\n\n'+tags:''))}" onclick="copiar(this)">Copiar</button></div></div>`;
+    }).join('') + '</div>';
+  } catch(e) { document.getElementById('salida').innerHTML = `<div class="nota">No se pudieron preparar los textos: ${esc(e.message)}</div>`; }
+  b.disabled = false; b.textContent = 'Preparar textos';
+}
+function copiar(btn){ navigator.clipboard.writeText(btn.dataset.copia).then(()=>{ btn.textContent='Copiado ✓'; setTimeout(()=>btn.textContent='Copiar',1500); }); }
+(async () => {
+  const meR = await fetch('/api/me'); if(!meR.ok){ location.href='/login.html'; return; }
+  const { user } = await meR.json();
+  document.getElementById('uName').textContent = user.name; document.getElementById('uRole').textContent = user.role === 'direccion' ? 'Dirección' : 'Agente';
+  document.getElementById('uAv').textContent = (user.name||'·').split(' ').map(x=>x[0]).join('').slice(0,2);
+  if (user.role === 'direccion') { document.getElementById('navSeg').style.display=''; document.getElementById('navPanel').style.display=''; }
+  chips('op', [['venta','Venta'],['alquiler','Alquiler']], false, ['venta']);
+  chips('rasgos', RASGOS.map(x=>[x,x]), true, []);
+  const [est, car] = await Promise.all([fetch('/api/redes/estado').then(r=>r.json()), fetch('/api/properties').then(r=>r.json())]);
+  REDES = est.redes || {};
+  chips('redes', Object.entries(REDES).map(([k,v])=>[k,v.nombre]), true, Object.keys(REDES));
+  if (est.ia !== 'claude') { const n = document.getElementById('nota'); n.style.display=''; n.textContent = 'La IA no está activada en este servidor: los textos salen de una plantilla fija. Para que los redacte la IA hay que poner la clave ANTHROPIC_API_KEY en el servicio.'; }
+  cartera = car.data || []; pintaLista();
+})();
+</script>
+</body>
+</html>

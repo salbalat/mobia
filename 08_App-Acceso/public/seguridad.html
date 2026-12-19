@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mobia · Seguridad y RGPD</title>
+<link rel="icon" type="image/svg+xml" href="/mobia-icono.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --navy:#1c2b36;--navy2:#24394a;--teal:#0b78a8;--teal-soft:#2a9cc9;
+  --gold:#0f8a8f;--gold-soft:#c9d9e3;--cream:#ecdcc2;--sand:#e7eff4;--paper:#f5f8fa;
+  --ink:#1c2b36;--muted:#66808f;--line:#d6e2ea;--good:#3a8f5b;--warn:#c98a2b;--bad:#bb4d3e;
+  --card:#fff;--head:'Roboto','Helvetica Neue',Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--head);background:var(--paper);color:var(--ink);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
+h1,h2,h3{letter-spacing:-.01em}.mono{font-family:'JetBrains Mono',monospace}
+.app{display:grid;grid-template-columns:230px 1fr;min-height:100vh}
+.side{background:var(--navy);color:#dde9ef;padding:22px 16px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh}
+.brand{display:flex;flex-direction:column;gap:3px;padding:2px 6px 16px;border-bottom:1px solid rgba(255,255,255,.12);margin-bottom:12px}
+.brand .logobox{display:flex;align-items:center;margin-bottom:4px}.brand .logo-sub{display:block;font-size:11px;color:#a9c3d1;letter-spacing:.04em;margin-bottom:6px}
+.brand .logo-img{max-width:100%;max-height:42px;height:auto;display:block}
+.brand .logo{font-weight:700;font-size:15px;color:#fff;letter-spacing:.14em;text-transform:uppercase;line-height:1.25}
+.brand .tagline{display:flex;align-items:center;gap:6px;font-size:10.5px;color:var(--gold-soft);letter-spacing:.1em;text-transform:uppercase}
+.brand .tagline:before{content:"";width:16px;height:1px;background:var(--gold-soft);display:inline-block}
+.nav{display:flex;flex-direction:column;gap:3px;margin-top:6px}
+.nav button{all:unset;cursor:pointer;display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:9px;color:#c3d5df;font-weight:500;font-size:13.5px;transition:.15s;width:100%}
+.nav button:hover{background:rgba(255,255,255,.06);color:#fff}
+.nav button.on{background:var(--teal);color:#fff;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.nav .ico{width:18px;height:18px;flex:none}
+.nav a{text-decoration:none;display:block}
+.side .spacer{flex:1}
+.agent{display:flex;align-items:center;gap:10px;padding:10px;border-radius:10px;background:rgba(255,255,255,.05)}
+.avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--teal));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:600;font-size:13px;flex:none}
+.agent .nm{font-size:13px;color:#fff;font-weight:600}.agent .rl{font-size:11px;color:#a9c3d1}
+.main{padding:26px 32px 60px;max-width:1180px}
+.top{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:22px;flex-wrap:wrap;gap:12px}
+.top h1{font-size:34px;font-weight:600;color:var(--navy);line-height:1.1}
+.top .sub{color:var(--muted);font-size:13.5px;margin-top:2px;max-width:60ch}
+.top .date{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted);text-align:right}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:20px}
+.pill.live{background:rgba(47,143,91,.12);color:var(--good)}
+.pill.old{background:rgba(201,138,43,.14);color:var(--warn)}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--good)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 17px;position:relative;overflow:hidden}
+.kpi:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--gold)}
+.kpi .lab{font-size:11.5px;color:var(--muted);font-weight:500;text-transform:uppercase;letter-spacing:.5px}
+.kpi .val{font-size:30px;font-weight:700;color:var(--navy);margin-top:4px;line-height:1;letter-spacing:-.02em}
+.kpi .delta{font-size:12px;margin-top:5px;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin-bottom:18px}
+.nota{display:flex;gap:10px;padding:13px 16px;border-radius:12px;background:rgba(187,77,62,.07);border-left:3px solid var(--bad);margin-bottom:18px;font-size:13.5px}
+.nota.info{background:rgba(6,144,195,.07);border-left-color:var(--teal)}
+.nota b{color:var(--bad)}
+.nota.warn{background:rgba(201,138,43,.1);border-left-color:var(--warn)}.nota.warn b{color:var(--warn)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.chip{all:unset;cursor:pointer;font-size:12.5px;padding:6px 12px;border-radius:18px;border:1px solid var(--line);color:var(--muted);background:#fff;transition:.15s}
+.chip:hover{border-color:var(--teal);color:var(--teal)}
+.chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.chip:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+select{font-family:var(--head);font-size:12.5px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:18px;padding:6px 12px;cursor:pointer}
+.cuenta{margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted)}
+.lista{display:flex;flex-direction:column;gap:9px}
+.opp{display:grid;grid-template-columns:76px 1fr auto;gap:16px;align-items:start;background:var(--card);
+  border:1px solid var(--line);border-left-width:3px;border-radius:12px;padding:14px 16px}
+.opp[data-c="revisar_ya"]{border-left-color:var(--bad)}
+.opp[data-c="oportunidad"]{border-left-color:var(--good)}
+.opp[data-c="a_vigilar"]{border-left-color:var(--warn)}
+.opp[data-c="captable"]{border-left-color:var(--teal)}
+.opp[data-c="captable"] .dif{color:var(--teal)}
+.dif{font-family:'JetBrains Mono',monospace;font-size:24px;font-weight:500;line-height:1.1;font-variant-numeric:tabular-nums}
+.opp[data-c="revisar_ya"] .dif{color:var(--bad)}
+.opp[data-c="oportunidad"] .dif{color:var(--good)}
+.opp[data-c="a_vigilar"] .dif{color:var(--warn)}
+.difl{font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-top:3px}
+.dir{font-weight:600;color:var(--navy)}
+.zona{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--teal);margin-top:1px}
+.fuente-tag{color:var(--muted);font-weight:600;letter-spacing:.05em}
+.cifras{display:flex;flex-wrap:wrap;gap:14px;margin-top:8px;font-family:'JetBrains Mono',monospace;font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.cifras b{color:var(--ink);font-weight:500}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.tag{font-size:11px;padding:2px 9px;border-radius:14px;background:var(--sand);color:var(--muted)}
+.tag.g{background:rgba(58,143,91,.12);color:var(--good)}
+.tag.w{background:rgba(201,138,43,.14);color:var(--warn)}
+.tag.b{background:rgba(187,77,62,.1);color:var(--bad)}
+.der{text-align:right;display:flex;flex-direction:column;gap:8px;align-items:flex-end}
+.ahorro{font-family:'JetBrains Mono',monospace;font-size:17px;font-weight:500;color:var(--navy);font-variant-numeric:tabular-nums}
+.ahorrol{font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+a.ver{font-size:12.5px;color:var(--teal);text-decoration:none;border:1px solid var(--line);border-radius:16px;padding:5px 12px;white-space:nowrap}
+a.ver:hover{border-color:var(--teal);background:rgba(6,144,195,.06)}
+.pie{margin-top:26px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px;max-width:78ch}
+.pie code{font-family:'JetBrains Mono',monospace;font-size:11.5px;background:var(--sand);padding:1px 5px;border-radius:4px}
+@media(max-width:900px){.app{grid-template-columns:1fr}.side{position:static;height:auto}.kpis{grid-template-columns:repeat(2,1fr)}
+  .opp{grid-template-columns:66px 1fr}.der{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:10px}}
+.sem{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-bottom:26px}
+.ck{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;border-left:4px solid var(--line)}
+.ck.ok{border-left-color:var(--good)}.ck.aviso{border-left-color:var(--warn)}.ck.mal{border-left-color:var(--bad)}.ck.info{border-left-color:var(--teal)}
+.ck .t{font-weight:600;font-size:14px;display:flex;align-items:center;gap:8px}.ck .d{color:var(--muted);font-size:12.5px;margin-top:4px}
+.punto{width:10px;height:10px;border-radius:50%;background:var(--line);flex:none}.ok .punto{background:var(--good)}.aviso .punto{background:var(--warn)}.mal .punto{background:var(--bad)}.info .punto{background:var(--teal)}
+h2.sec{font-size:19px;color:var(--navy);margin:0 0 4px}.secsub{color:var(--muted);font-size:13px;margin-bottom:12px}
+table.rg{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:13px}
+table.rg th{text-align:left;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--sand);padding:9px 10px}
+table.rg td{padding:10px;border-top:1px solid var(--line);vertical-align:top}table.rg td.ob{font-weight:600;width:22%}
+table.rg select{font:inherit;font-size:12.5px;padding:4px 6px;border-radius:8px;border:1px solid var(--line)}
+.est-cumple{background:rgba(58,143,91,.12)}.est-en_parte{background:rgba(201,138,43,.14)}.est-falta{background:rgba(187,77,62,.12)}.est-a_valorar{background:rgba(6,144,195,.1)}
+.quien{color:var(--muted);font-size:11.5px;margin-top:3px}
+.resumen{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.resumen span{padding:4px 10px;border-radius:999px;font-size:12.5px;font-weight:500}
+@media (max-width:820px){table.rg td.ob{width:auto} table.rg th:nth-child(4),table.rg td:nth-child(4){display:none}}
+</style>
+<script src="/dentro.js"></script>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="brand">
+      <div class="logobox"><img class="logo-img" src="/mobia-logo-blanco.svg" alt="Mobia"></div>
+      <span class="tagline">Seguridad</span>
+    </div>
+    <nav class="nav">
+      <button class="on"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Seguridad y RGPD</button>
+      <a href="/"><button><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 12l5-3"/></svg>Workspace ↗</button></a>
+      <a href="/campanas.html"><button><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 20V9M15 20V9"/></svg>Campañas ↗</button></a>
+      <a href="/scouting.html"><button><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>Scouting ↗</button></a>
+      <a href="/direccion.html"><button><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 14l3-4 3 3 4-6"/></svg>Panel dirección ↗</button></a>
+    </nav>
+    <div class="spacer"></div>
+    <div class="agent"><div class="avatar" id="uAv">·</div><div style="flex:1"><div class="nm" id="uName">—</div><div class="rl" id="uRole">—</div></div><span title="Salir" onclick="logout()" style="cursor:pointer;color:#a9c3d1;font-size:18px">⏻</span></div>
+  </aside>
+  <main class="main">
+    <div class="top">
+      <div>
+        <h1>Seguridad y RGPD</h1>
+        <div class="sub">Cómo está hoy la seguridad de Mobia y el cumplimiento del Reglamento de Protección de Datos. Solo lo ve la dirección.</div>
+      </div>
+      <div class="date"><span id="cuando"></span></div>
+    </div>
+    <h2 class="sec">Comprobaciones en vivo</h2>
+    <div class="secsub">Se calculan ahora mismo, con lo que hay de verdad en el servidor.</div>
+    <div class="sem" id="sem"></div>
+    <h2 class="sec">Obligaciones del RGPD</h2>
+    <div class="secsub">Punto de partida: informe del 7-10-2026. Cambia el estado cuando se avance; queda apuntado quién y cuándo. La interpretación legal la confirma la asesoría (Business Adapter).</div>
+    <div class="resumen" id="resumen"></div>
+    <table class="rg"><thead><tr><th>Obligación</th><th>Estado</th><th>Situación</th><th>Qué falta</th></tr></thead><tbody id="tabla"></tbody></table>
+  </main>
+</div>
+<script>
+const esc = s => String(s??'').replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const NOMBRE = {cumple:'Cumple', en_parte:'En parte', falta:'Falta', a_valorar:'A valorar'};
+let S = null;
+function logout(){ fetch('/api/logout',{method:'POST'}).finally(()=>location.href='/login.html') }
+function pinta(){
+  document.getElementById('cuando').textContent = 'Comprobado: ' + new Date(S.comprobado_en).toLocaleString('es-ES',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+  document.getElementById('sem').innerHTML = S.comprobaciones.map(c => `<div class="ck ${c.nivel}"><div class="t"><span class="punto"></span>${esc(c.titulo)}</div><div class="d">${esc(c.detalle)}</div></div>`).join('');
+  const cuenta = {}; S.obligaciones.forEach(o => cuenta[o.estado] = (cuenta[o.estado]||0)+1);
+  document.getElementById('resumen').innerHTML = S.estados.map(e => `<span class="est-${e}">${NOMBRE[e]}: ${cuenta[e]||0}</span>`).join('');
+  document.getElementById('tabla').innerHTML = S.obligaciones.map(o => `<tr>
+    <td class="ob">${esc(o.ob)}<div class="quien">${esc(o.quien)}</div></td>
+    <td class="est-${o.estado}"><select data-id="${o.id}" aria-label="Estado de ${esc(o.ob)}">${S.estados.map(e=>`<option value="${e}" ${e===o.estado?'selected':''}>${NOMBRE[e]}</option>`).join('')}</select>${o.cambiado_por?`<div class="quien">${esc(o.cambiado_por)} · ${new Date(o.cambiado_en).toLocaleDateString('es-ES')}</div>`:''}</td>
+    <td>${esc(o.situacion)}</td><td>${esc(o.falta)}</td></tr>`).join('');
+  document.querySelectorAll('#tabla select').forEach(s => s.addEventListener('change', async () => {
+    const r = await fetch('/api/seguridad/rgpd/'+s.dataset.id, {method:'PATCH', headers:{'Content-Type':'application/json'}, body: JSON.stringify({estado:s.value})});
+    if (!r.ok) { alert('No se ha guardado: ' + ((await r.json().catch(()=>({}))).error || r.status)); }
+    await cargar();
+  }));
+}
+async function cargar(){
+  const r = await fetch('/api/seguridad');
+  if (r.status === 403) { document.querySelector('main').innerHTML = '<div class="nota warn"><span>⚠</span><span>Esta página solo la ve la dirección.</span></div>'; return; }
+  S = await r.json(); pinta();
+}
+(async () => {
+  const meR = await fetch('/api/me');
+  if (!meR.ok) { location.href = '/login.html'; return; }
+  const { user } = await meR.json();
+  document.getElementById('uName').textContent = user.name;
+  document.getElementById('uRole').textContent = user.role === 'direccion' ? 'Dirección' : 'Agente';
+  document.getElementById('uAv').textContent = (user.name || '·').charAt(0).toUpperCase();
+  await cargar();
+})();
+</script>
+</body>
+</html>

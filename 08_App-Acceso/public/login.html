@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Acceso · Mobia</title>
+<link rel="icon" type="image/svg+xml" href="/mobia-icono.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet" />
+<style>
+:root{--navy:#1c2b36;--navy2:#24394a;--teal:#0b78a8;--teal2:#2a9cc9;--gold:#0f8a8f;--gold-soft:#c9d9e3;--paper:#f5f8fa;--line:#d6e2ea;--muted:#66808f;--bad:#bb4d3e}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Roboto','Helvetica Neue',Helvetica,Arial,sans-serif;background:var(--navy);color:#fff;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;position:relative;overflow:hidden}
+body:after{content:"";position:absolute;right:-120px;top:-120px;width:360px;height:360px;border-radius:50%;background:var(--teal);opacity:.13}
+body:before{content:"";position:absolute;left:-100px;bottom:-100px;width:300px;height:300px;border-radius:50%;background:var(--gold);opacity:.10}
+.box{background:var(--paper);color:var(--navy);border-radius:18px;width:380px;max-width:94vw;padding:34px 30px;box-shadow:0 24px 70px rgba(0,0,0,.45);position:relative;z-index:1}
+.logo{display:flex;justify-content:center;margin-bottom:6px}
+.logo img{height:52px}
+.logo .fb{font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:16px}
+.ey{text-align:center;color:var(--gold);font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;margin-top:8px}
+h1{text-align:center;font-size:23px;font-weight:600;margin:2px 0 20px}
+label{display:block;font-size:12.5px;font-weight:600;color:var(--muted);margin-bottom:5px}
+input{width:100%;font-size:15px;padding:11px 13px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--navy);margin-bottom:14px}
+input:focus{outline:none;border-color:var(--teal)}
+button{width:100%;background:var(--teal);color:#fff;border:none;font-size:15px;font-weight:600;padding:12px;border-radius:10px;cursor:pointer;transition:.15s}
+button:hover{background:var(--teal2)}button:disabled{opacity:.6;cursor:default}
+.err{background:rgba(187,77,62,.12);color:var(--bad);font-size:13px;padding:9px 12px;border-radius:9px;margin-bottom:14px;display:none}
+.foot{text-align:center;font-size:11.5px;color:var(--muted);margin-top:16px}
+.who{text-align:center;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin-bottom:16px}
+.chip{border:1px solid var(--line);background:#fff;color:var(--navy);font-size:12.5px;font-weight:600;padding:7px 12px;border-radius:18px;cursor:pointer;transition:.15s}
+.chip:hover{border-color:var(--teal);color:var(--teal)}
+.chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.chip.dir{border-color:var(--gold);color:var(--gold)}.chip.dir.on{background:var(--gold);color:#fff;border-color:var(--gold)}
+</style>
+<script>if(window.self!==window.top)window.top.location.href="/login.html"</script>
+</head>
+<body>
+  <div class="box">
+    <div class="logo"><img src="/mobia-logo.svg" alt="Mobia"></div>
+    <h1>Acceso a la plataforma</h1>
+    <div class="err" id="err"></div>
+    <div class="who">¿Quién entra?</div>
+    <div class="chips">
+      <button type="button" class="chip dir" data-u="direccion">Dirección</button>
+      <button type="button" class="chip" data-u="ana">Ana M.</button>
+      <button type="button" class="chip" data-u="vicent">Vicent R.</button>
+      <button type="button" class="chip" data-u="lucia">Lucía S.</button>
+      <button type="button" class="chip" data-u="marta">Marta B.</button>
+    </div>
+    <form id="f">
+      <label>Usuario</label>
+      <input id="u" autocomplete="username" autocapitalize="off" autofocus placeholder="elige arriba o escribe">
+      <label>Contraseña</label>
+      <input id="p" type="password" autocomplete="current-password" placeholder="••••••••">
+      <button id="btn" type="submit">Entrar</button>
+    </form>
+    <div class="foot">Mobia · Valencia</div>
+  </div>
+<script>
+const $=s=>document.querySelector(s);
+document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{
+  document.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));c.classList.add('on');
+  $('#u').value=c.dataset.u;$('#p').value='';$('#p').focus();
+});
+$('#f').onsubmit=async e=>{
+  e.preventDefault();
+  const btn=$('#btn');btn.disabled=true;btn.textContent='Entrando…';$('#err').style.display='none';
+  try{
+    const r=await fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:$('#u').value,password:$('#p').value})});
+    const j=await r.json();
+    if(!r.ok){throw new Error(j.error||'Error de acceso')}
+    location.href = j.user.role==='direccion' ? '/direccion.html' : '/';
+  }catch(err){$('#err').textContent=err.message;$('#err').style.display='block';btn.disabled=false;btn.textContent='Entrar'}
+};
+// Si ya hay sesión, entra directo.
+fetch('/api/me').then(r=>r.ok?r.json():null).then(j=>{if(j&&j.user)location.href=j.user.role==='direccion'?'/direccion.html':'/'}).catch(()=>{});
+</script>
+</body>
+</html>

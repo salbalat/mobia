@@ -1,0 +1,92 @@
+{
+  "_aviso": "LOTE DE PRUEBA. Las direcciones son reales y se consultan de verdad contra el Catastro, pero los precios, m², histórico y tipo de anunciante son INVENTADOS para ejercitar el motor. No son datos de mercado ni ofertas reales.",
+
+  "oportunidades": [
+    {
+      "id": "demo:sevilla-5-1-1",
+      "origen": "alerta_email",
+      "portal": "idealista",
+      "direccion": "Calle Sevilla 5, 1º-1, Valencia",
+      "direccion_estructurada": {
+        "provincia": "VALENCIA", "municipio": "VALENCIA",
+        "sigla": "CL", "calle": "SEVILLA", "numero": 5,
+        "planta": "01", "puerta": "01"
+      },
+      "municipio": "VALENCIA",
+      "barrio": "Russafa",
+      "precio_pedido": 295000,
+      "m2": 121,
+      "habitaciones": 3,
+      "anunciante": "particular",
+      "estado": "A reformar",
+      "planta": "Intermedia",
+      "publicado_en": "2026-03-02T09:00:00.000Z",
+      "visto_en": "2026-09-20T08:00:00.000Z"
+    },
+    {
+      "id": "demo:murta-5",
+      "origen": "alerta_email",
+      "portal": "fotocasa",
+      "direccion": "Calle Murta 5, Valencia",
+      "direccion_estructurada": {
+        "provincia": "VALENCIA", "municipio": "VALENCIA",
+        "sigla": "CL", "calle": "MURTA", "numero": 5
+      },
+      "municipio": "VALENCIA",
+      "barrio": "Campanar",
+      "precio_pedido": 520000,
+      "m2": 240,
+      "habitaciones": 4,
+      "anunciante": "agencia",
+      "estado": "Buen estado",
+      "planta": "Bajo",
+      "visto_en": "2026-09-20T08:00:00.000Z"
+    },
+    {
+      "id": "demo:colon-1",
+      "origen": "alerta_email",
+      "portal": "idealista",
+      "direccion": "Calle Colón 1, 6º-2, Valencia",
+      "direccion_estructurada": {
+        "provincia": "VALENCIA", "municipio": "VALENCIA",
+        "sigla": "CL", "calle": "COLON", "numero": 1,
+        "planta": "06", "puerta": "02"
+      },
+      "municipio": "VALENCIA",
+      "barrio": "L'Eixample",
+      "precio_pedido": 420000,
+      "m2": 140,
+      "habitaciones": 3,
+      "anunciante": "particular",
+      "estado": "Buen estado",
+      "planta": "Intermedia",
+      "visto_en": "2026-09-20T08:00:00.000Z"
+    },
+    {
+      "id": "demo:sin-datos",
+      "origen": "manual",
+      "direccion": "Piso en Benimaclet (ficha incompleta)",
+      "municipio": "VALENCIA",
+      "barrio": "Benimaclet",
+      "anunciante": "desconocido",
+      "visto_en": "2026-09-20T08:00:00.000Z"
+    },
+    {
+      "id": "demo:fuente-prohibida",
+      "origen": "scraping_portal",
+      "direccion": "Piso extraído de un portal (debe quedar BLOQUEADO)",
+      "municipio": "VALENCIA",
+      "barrio": "Russafa",
+      "precio_pedido": 250000,
+      "m2": 85,
+      "anunciante": "particular",
+      "visto_en": "2026-09-20T08:00:00.000Z"
+    }
+  ],
+
+  "historico": [
+    { "id": "demo:sevilla-5-1-1", "precio_pedido": 340000, "visto_en": "2026-03-02T09:00:00.000Z" },
+    { "id": "demo:sevilla-5-1-1", "precio_pedido": 315000, "visto_en": "2026-06-14T09:00:00.000Z" },
+    { "id": "demo:sevilla-5-1-1", "precio_pedido": 295000, "visto_en": "2026-09-01T09:00:00.000Z", "republicado": true }
+  ]
+}

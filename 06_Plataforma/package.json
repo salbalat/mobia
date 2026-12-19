@@ -1,0 +1,13 @@
+{
+  "name": "mediterra-ia-plataforma",
+  "version": "1.0.0",
+  "description": "Plataforma de optimización inmobiliaria con IA para Casas del Mediterráneo — frontend del agente + panel de dirección + backend (Inmovilla, scoring, AVM, leads <5 min). Sin dependencias externas.",
+  "main": "server.js",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node server.js",
+    "reset": "rm -f data/mediterra.db data/mediterra.db-wal data/mediterra.db-shm && echo 'Base de datos reiniciada'"
+  },
+  "license": "UNLICENSED",
+  "private": true
+}

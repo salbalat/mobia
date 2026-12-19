@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mobia · Campañas</title>
+<link rel="icon" type="image/svg+xml" href="/mobia-icono.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+:root{--navy:#1c2b36;--navy2:#24394a;--teal:#0b78a8;--teal-soft:#2a9cc9;--gold:#0f8a8f;--gold-soft:#c9d9e3;--cream:#ecdcc2;--sand:#e7eff4;--paper:#f5f8fa;--ink:#1c2b36;--muted:#66808f;--line:#d6e2ea;--good:#3a8f5b;--warn:#c98a2b;--bad:#bb4d3e;--card:#fff;--head:'Roboto','Helvetica Neue',Helvetica,Arial,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--head);background:var(--paper);color:var(--ink);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
+h1,h2,h3{letter-spacing:-.01em}.mono{font-family:'JetBrains Mono',monospace}
+.app{display:grid;grid-template-columns:230px 1fr;min-height:100vh}
+.side{background:var(--navy);color:#dde9ef;padding:22px 16px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh}
+.brand{display:flex;flex-direction:column;gap:3px;padding:2px 6px 16px;border-bottom:1px solid rgba(255,255,255,.12);margin-bottom:12px}
+.brand .logobox{display:flex;align-items:center;margin-bottom:4px}.brand .logo-sub{display:block;font-size:11px;color:#a9c3d1;letter-spacing:.04em;margin-bottom:6px}
+.brand .logo-img{max-width:100%;max-height:42px;display:block}
+.brand .logo{font-weight:700;font-size:15px;color:#fff;letter-spacing:.14em;text-transform:uppercase;display:none}
+.brand .tagline{display:flex;align-items:center;gap:6px;font-size:10.5px;color:var(--gold-soft);letter-spacing:.1em;text-transform:uppercase}
+.brand .tagline:before{content:"";width:16px;height:1px;background:var(--gold-soft)}
+.nav{display:flex;flex-direction:column;gap:3px;margin-top:6px}
+.nav button{all:unset;cursor:pointer;display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:9px;color:#c3d5df;font-weight:500;font-size:13.5px;width:100%;transition:.15s}
+.nav button:hover{background:rgba(255,255,255,.06);color:#fff}.nav button.on{background:var(--teal);color:#fff;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.nav .ico{width:18px;height:18px;flex:none}.nav a{text-decoration:none;display:block}
+.side .spacer{flex:1}
+.agent{display:flex;align-items:center;gap:10px;padding:10px;border-radius:10px;background:rgba(255,255,255,.05)}
+.avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--teal));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:600;font-size:13px;flex:none}
+.agent .nm{font-size:13px;color:#fff;font-weight:600}.agent .rl{font-size:11px;color:#a9c3d1}
+.main{padding:26px 32px 60px;max-width:1500px}
+.top{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:18px;flex-wrap:wrap;gap:12px}
+.top h1{font-size:34px;font-weight:600;color:var(--navy);line-height:1.1}.top .sub{color:var(--muted);font-size:13.5px;margin-top:2px;max-width:64ch}
+.btn{all:unset;cursor:pointer;font-size:13px;font-weight:600;padding:8px 14px;border-radius:9px;background:var(--teal);color:#fff;transition:.15s;white-space:nowrap}
+.btn:hover{background:var(--teal-soft)}.btn.sec{background:#fff;color:var(--ink);border:1px solid var(--line)}.btn.sec:hover{border-color:var(--teal);color:var(--teal)}
+.btn.sm{padding:5px 10px;font-size:12px}.btn:disabled{opacity:.5;cursor:default}
+.btn:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.barra{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
+select,input[type=text],input[type=date],textarea{font-family:var(--head);font-size:13px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:9px;padding:7px 11px}
+textarea{width:100%;min-height:90px;resize:vertical}
+.fuentes{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.fuente{display:inline-flex;align-items:center;gap:7px;font-size:12px;padding:5px 11px;border-radius:18px;background:#fff;border:1px solid var(--line);color:var(--muted)}
+.fuente .d{width:7px;height:7px;border-radius:50%;background:var(--warn)}.fuente.ok .d{background:var(--good)}.fuente.ko .d{background:var(--bad)}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:18px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 15px;position:relative;overflow:hidden}
+.kpi:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--gold)}
+.kpi .lab{font-size:11px;color:var(--muted);font-weight:500;text-transform:uppercase;letter-spacing:.5px}.kpi .val{font-size:26px;font-weight:700;color:var(--navy);margin-top:3px;line-height:1}.kpi .delta{font-size:11.5px;margin-top:4px;color:var(--muted)}
+.nota{display:flex;gap:10px;padding:11px 14px;border-radius:12px;background:rgba(201,138,43,.1);border-left:3px solid var(--warn);margin-bottom:14px;font-size:13px}
+.nota.info{background:rgba(6,144,195,.07);border-left-color:var(--teal)}
+.canvas{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(230px,1fr);gap:12px;overflow-x:auto;padding-bottom:10px;align-items:start}
+.col{background:var(--sand);border-radius:14px;padding:10px;min-height:220px;border:2px solid transparent}
+.col.over{border-color:var(--teal);background:#eef6fa}
+.col h3{font-size:12.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);display:flex;justify-content:space-between;align-items:center;padding:4px 6px 10px}
+.col h3 b{font-family:'JetBrains Mono',monospace;background:#fff;border-radius:10px;padding:1px 8px;color:var(--navy)}
+.col[data-e=interesado] h3{color:var(--good)}.col[data-e=no_interesado] h3{color:var(--bad)}.col[data-e=sin_respuesta] h3{color:var(--warn)}
+.tarj{background:#fff;border:1px solid var(--line);border-radius:11px;padding:10px 11px;margin-bottom:8px;cursor:grab;transition:.12s}
+.tarj:hover{border-color:var(--teal);box-shadow:0 2px 10px rgba(0,0,0,.06)}.tarj.drag{opacity:.5}
+.tarj .n{font-weight:600;color:var(--navy);font-size:13.5px}.tarj .c{font-size:12px;color:var(--muted);margin-top:1px;word-break:break-all}
+.tarj .f{display:flex;gap:5px;flex-wrap:wrap;margin-top:7px;align-items:center}
+.pb{font-size:10.5px;padding:2px 8px;border-radius:12px;background:var(--sand);color:var(--muted);font-weight:600}
+.pb.muy_alta,.pb.alta{background:rgba(58,143,91,.14);color:var(--good)}.pb.media{background:rgba(201,138,43,.16);color:var(--warn)}.pb.baja,.pb.nula{background:rgba(187,77,62,.12);color:var(--bad)}
+.og{font-size:10.5px;color:var(--muted)}
+.drawer{position:fixed;top:0;right:-460px;width:440px;max-width:100vw;height:100vh;background:#fff;box-shadow:-8px 0 30px rgba(0,0,0,.14);padding:22px 22px 40px;overflow-y:auto;transition:right .2s;z-index:20}
+.drawer.on{right:0}.drawer h2{font-size:20px;color:var(--navy);margin-bottom:2px}.drawer .sub{color:var(--muted);font-size:12.5px;margin-bottom:14px}
+.campo{margin-bottom:12px}.campo label{display:block;font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:4px;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{all:unset;cursor:pointer;font-size:12px;padding:5px 11px;border-radius:16px;border:1px solid var(--line);color:var(--muted);background:#fff}
+.chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}.chip:hover{border-color:var(--teal)}
+.acc{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.acc a,.acc button{all:unset;cursor:pointer;text-align:center;font-size:12.5px;font-weight:600;padding:9px 10px;border-radius:9px;border:1px solid var(--line);color:var(--ink);background:#fff}
+.acc a:hover,.acc button:hover{border-color:var(--teal);color:var(--teal)}
+.hist{font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px;margin-top:10px}.hist div{padding:4px 0;border-bottom:1px dashed var(--line)}.hist .t{font-family:'JetBrains Mono',monospace;font-size:10.5px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.35);display:none;align-items:center;justify-content:center;z-index:30}.modal.on{display:flex}
+.modal .box{background:#fff;border-radius:14px;padding:22px;width:560px;max-width:94vw;max-height:90vh;overflow:auto}.modal h2{font-size:20px;margin-bottom:12px;color:var(--navy)}
+.x{all:unset;cursor:pointer;float:right;font-size:18px;color:var(--muted)}
+.vacio{color:var(--muted);text-align:center;padding:60px 20px}
+@media(max-width:900px){.app{grid-template-columns:1fr}.side{position:static;height:auto}.kpis{grid-template-columns:repeat(2,1fr)}.canvas{grid-auto-columns:80vw}}
+</style>
+<script src="/dentro.js"></script>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="brand">
+      <div class="logobox"><img class="logo-img" src="/mobia-logo-blanco.svg" alt="Mobia"></div>
+      <span class="tagline">Campañas</span>
+    </div>
+    <nav class="nav">
+      <button class="on"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 20V9M15 20V9"/></svg>Campañas</button>
+      <a href="/"><button><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 12l5-3"/></svg>Workspace ↗</button></a>
+      <a href="/scouting.html"><button><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>Scouting ↗</button></a>
+      <a id="navSeg" href="/seguridad.html" style="display:none"><button><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg>Seguridad y RGPD ↗</button></a>
+      <a id="navPanel" href="/direccion.html" style="display:none"><button><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 14l3-4 3 3 4-6"/></svg>Panel dirección ↗</button></a>
+    </nav>
+    <div class="spacer"></div>
+    <div class="agent"><div class="avatar" id="uAv">·</div><div style="flex:1"><div class="nm" id="uName">—</div><div class="rl" id="uRole">—</div></div><span title="Salir" onclick="logout()" style="cursor:pointer;color:#a9c3d1;font-size:18px">⏻</span></div>
+  </aside>
+
+  <main class="main">
+    <div class="top">
+      <div><h1>Canvas de clientes</h1><div class="sub">Quién ha recibido la promoción, quién ha contestado y en qué punto está cada uno. La posibilidad de compra la pone el agente.</div></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sec" onclick="abrirModal('mCamp')">+ Nueva campaña</button><button class="btn sec" id="bImport" onclick="abrirModal('mImport')">Importar contactos</button><button class="btn sec" id="bLeads" onclick="importarLeads()" title="Mete en la campaña los leads de la bandeja de la app (los tuyos si eres agente)">Importar leads de la app</button><button class="btn" id="bSync" onclick="sincronizar()">Sincronizar correo + Inmovilla</button></div>
+    </div>
+
+    <div class="barra">
+      <select id="selCamp" onchange="cambiarCampana()"></select>
+      <input type="text" id="q" placeholder="buscar nombre, email, teléfono" oninput="pinta()" style="min-width:240px">
+      <select id="fProb" onchange="pinta()"><option value="">Toda posibilidad</option></select><select id="fAg" onchange="cargarContactos()" style="display:none"><option value="">Todos los agentes</option></select>
+      <span id="infoCamp" style="color:var(--muted);font-size:12.5px"></span>
+    </div>
+
+    <div class="fuentes" id="fuentes"></div>
+    <div id="avisos"></div>
+    <div class="kpis" id="kpis"></div>
+    <div class="canvas" id="canvas"></div>
+  </main>
+</div>
+
+<div class="drawer" id="drawer">
+  <button class="x" onclick="cerrarDrawer()">✕</button>
+  <h2 id="dNombre">—</h2><div class="sub" id="dSub"></div>
+  <div id="dAnuncio" style="display:none;margin:-6px 0 12px;font-size:12.5px"></div>
+  <div class="campo"><label>Etapa</label><select id="dEtapa" onchange="guardar({etapa:this.value})"></select></div>
+  <div class="campo"><label>Posibilidad de compra</label><div class="chips" id="dProb"></div></div>
+  <div class="campo"><label>Agente responsable</label><select id="dAg" onchange="guardar({agente_id:this.value||null})" style="width:100%"><option value="">Sin asignar</option></select></div>
+  <div class="campo"><label>Contacto</label>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px"><input type="text" id="dEmail" placeholder="email" onchange="guardar({email:this.value})"><input type="text" id="dTel" placeholder="teléfono" onchange="guardar({telefono:this.value})"></div></div>
+  <div class="campo"><label>Aviso de preventa — lo envía la persona con un clic</label>
+    <div class="acc"><a id="aMail" target="_blank" rel="noopener">✉ Correo</a><a id="aWa" target="_blank" rel="noopener">WhatsApp</a>
+      <button onclick="accion('email','Correo de preventa enviado')">He enviado el correo</button><button onclick="accion('whatsapp','WhatsApp de preventa enviado')">He enviado el WhatsApp</button>
+      <button id="bPortal" onclick="abrirEnvio()" style="grid-column:1/-1;background:var(--teal);color:#fff;border-color:var(--teal)">✉ Enviar desde el portal</button></div>
+    <div id="dPortalNota" style="color:var(--muted);font-size:12px"></div></div>
+  <div class="campo"><label>Nota del agente</label><textarea id="dNota" onchange="guardar({nota:this.value})"></textarea></div>
+  <div class="hist" id="dHist"></div>
+  <div style="margin-top:14px"><button class="btn sec sm" onclick="borrar()">Quitar de la campaña</button></div>
+</div>
+
+<div class="modal" id="mCamp"><div class="box"><button class="x" onclick="cerrarModal('mCamp')">✕</button><h2>Nueva campaña</h2>
+  <div class="campo"><label>Nombre</label><input type="text" id="cNombre" style="width:100%" placeholder="p. ej. Promoción Malilla septiembre"></div>
+  <div class="campo"><label>Promoción / inmueble</label><input type="text" id="cPromo" style="width:100%"></div>
+  <div class="campo"><label>Asunto del correo enviado (para reconocer las respuestas)</label><input type="text" id="cAsunto" style="width:100%"></div>
+  <div class="campo"><label>Fecha de envío</label><input type="date" id="cFecha"></div>
+  <div class="campo"><label>Texto del aviso de preventa (correo y WhatsApp)</label><textarea id="cTexto">Hola {nombre}, soy {agente} de Mobia. Gracias por tu interés en {promocion}: está en preventa y en los próximos días te enviaré más información. ¿Te llamo o prefieres que te lo mande por aquí?</textarea></div>
+  <button class="btn" onclick="crearCampana()">Crear</button></div></div>
+
+<div class="modal" id="mImport"><div class="box"><button class="x" onclick="cerrarModal('mImport')">✕</button><h2>Importar contactos</h2>
+  <p style="color:var(--muted);font-size:13px;margin-bottom:10px">Pega la lista exportada del mailing de Inmovilla o de Outlook. Vale con cabecera (<span class="mono">nombre;email;telefono;enviado</span>) o sin ella. Los que ya estén no se duplican. Si trae fecha de envío, entran como «Enviado».</p>
+  <textarea id="iCsv" style="min-height:180px" placeholder="nombre;email;telefono;enviado&#10;Ana Pérez;ana@ejemplo.com;600111222;2026-09-18"></textarea>
+  <div style="margin-top:10px;display:flex;gap:8px;align-items:center"><button class="btn" onclick="importar()">Importar</button><span id="iRes" style="color:var(--muted);font-size:13px"></span></div></div></div>
+
+<div class="modal" id="mEnviar"><div class="box"><button class="x" onclick="cerrarModal('mEnviar')">✕</button><h2>Enviar desde el portal</h2>
+  <p style="color:var(--muted);font-size:13px;margin-bottom:10px">Sale desde el buzón de la agencia (<span id="eDesde" class="mono"></span>) a <b id="ePara"></b>. Revisa el texto antes de enviar.</p>
+  <div class="campo"><label>Asunto</label><input type="text" id="eAsunto" style="width:100%"></div>
+  <div class="campo"><label>Texto</label><textarea id="eTexto" style="min-height:170px"></textarea></div>
+  <div style="margin-top:10px;display:flex;gap:8px;align-items:center"><button class="btn" id="eBtn" onclick="enviarPortal()">Enviar</button><span id="eRes" style="color:var(--muted);font-size:13px"></span></div></div></div>
+
+<script>
+const api = (p, o={}) => fetch('/api'+p, { headers:{'Content-Type':'application/json'}, ...o, body:o.body?JSON.stringify(o.body):undefined }).then(async r=>{ const j=await r.json().catch(()=>({})); if(!r.ok) throw new Error(j.error||r.status); return j; });
+let USER=null, CAT=null, CAMPS=[], CAMP=null, CONTS=[], SEL=null, FUENTES=null, AGENTES=[];
+const agIni = (id)=>{ const a=AGENTES.find(x=>x.id===Number(id)); return a ? (a.iniciales || a.name) : null; };
+const ETQ = (id)=> (CAT.etapas.find(e=>e.id===id)||{}).es || id;
+const PROB = (id)=> (CAT.probabilidades.find(p=>p.id===id)||{}).es || id;
+const esc = s => String(s??'').replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function logout(){ fetch('/api/logout',{method:'POST'}).finally(()=>location.href='/login.html') }
+function abrirModal(id){ document.getElementById(id).classList.add('on') } function cerrarModal(id){ document.getElementById(id).classList.remove('on') }
+function cerrarDrawer(){ document.getElementById('drawer').classList.remove('on'); SEL=null }
+
+async function cargarCampanas(){
+  CAMPS = (await api('/campanas')).data;
+  const s = document.getElementById('selCamp'); s.innerHTML = CAMPS.length ? CAMPS.map(c=>`<option value="${c.id}">${esc(c.nombre)} — ${c.resumen.total} contactos</option>`).join('') : '<option value="">Sin campañas todavía</option>';
+  if (CAMP && CAMPS.some(c=>c.id===CAMP.id)) s.value = CAMP.id;
+  CAMP = CAMPS.find(c=>String(c.id)===s.value) || null;
+  await cargarContactos();
+}
+async function cambiarCampana(){ CAMP = CAMPS.find(c=>String(c.id)===document.getElementById('selCamp').value)||null; await cargarContactos(); }
+async function cargarContactos(){
+  document.getElementById('bImport').disabled = document.getElementById('bSync').disabled = document.getElementById('bLeads').disabled = !CAMP;
+  if(!CAMP){ CONTS=[]; document.getElementById('infoCamp').textContent=''; pinta(); return; }
+  const ag = document.getElementById('fAg').value;
+  CONTS = (await api(`/campanas/${CAMP.id}/contactos${ag?'?agente_id='+ag:''}`)).data;
+  document.getElementById('infoCamp').textContent = [CAMP.promocion, CAMP.fecha_envio ? 'enviada el '+CAMP.fecha_envio : null].filter(Boolean).join(' · ');
+  pinta();
+}
+function pinta(){
+  const q = document.getElementById('q').value.toLowerCase(), fp = document.getElementById('fProb').value;
+  const v = CONTS.filter(c => (!q || [c.nombre,c.email,c.telefono].some(x=>(x||'').toLowerCase().includes(q))) && (!fp || c.probabilidad===fp));
+  const r = CAMP ? CAMP.resumen : {total:0,enviados:0,contestados:0,tasa_respuesta:null,interesados:0,por_etapa:{}};
+  document.getElementById('kpis').innerHTML = `
+    <div class="kpi"><div class="lab">Contactos</div><div class="val">${r.total}</div><div class="delta">en la campaña</div></div>
+    <div class="kpi"><div class="lab">Enviados</div><div class="val">${r.enviados}</div><div class="delta">${(r.por_etapa.pendiente_envio||0)} pendientes</div></div>
+    <div class="kpi"><div class="lab">Han contestado</div><div class="val">${r.contestados}</div><div class="delta">${r.tasa_respuesta==null?'—':r.tasa_respuesta+'% de respuesta'}</div></div>
+    <div class="kpi"><div class="lab">Interesados</div><div class="val">${r.interesados||0}</div><div class="delta">${(r.por_etapa.no_interesado||0)} no interesados</div></div>
+    <div class="kpi"><div class="lab">Sin valorar</div><div class="val">${CONTS.filter(c=>c.probabilidad==='sin_valorar').length}</div><div class="delta">posibilidad de compra pendiente</div></div>`;
+  const canvas = document.getElementById('canvas');
+  // Sin campaña se pintan igualmente las 7 columnas vacías: el kanban tiene que verse
+  // desde el primer momento, no solo cuando ya hay datos (22-sep: «no veo el kanban»).
+  if(!CAMP){
+    canvas.innerHTML = CAT.etapas.map(e => `<div class="col" data-e="${e.id}"><h3>${esc(e.es)} <b>0</b></h3><div style="color:var(--muted);font-size:12px;padding:8px 6px">—</div></div>`).join('');
+    document.getElementById('avisos').innerHTML = '<div class="nota info"><span>↗</span><span><b>Todavía no hay ninguna campaña.</b> Pulsa «+ Nueva campaña», ponle el nombre de la promoción y la fecha del envío, y después «Importar contactos» con la lista del mailing.</span></div>' + document.getElementById('avisos').innerHTML;
+    return;
+  }
+  canvas.innerHTML = CAT.etapas.map(e => {
+    const l = v.filter(c=>c.etapa===e.id);
+    return `<div class="col" data-e="${e.id}" ondragover="dOver(event)" ondragleave="this.classList.remove('over')" ondrop="dDrop(event,'${e.id}')">
+      <h3>${esc(e.es)} <b>${l.length}</b></h3>
+      ${l.map(c => `<div class="tarj" draggable="true" ondragstart="dStart(event,${c.id})" ondragend="this.classList.remove('drag')" onclick="abrir(${c.id})">
+        <div class="n">${esc(c.nombre||c.email||c.telefono||'—')}</div>
+        <div class="c">${esc([c.email,c.telefono].filter(Boolean).join(' · '))}</div>
+        <div class="f"><span class="pb ${c.probabilidad}">${esc(PROB(c.probabilidad))}</span>${agIni(c.agente_id)?`<span class="pb" title="agente">${esc(agIni(c.agente_id))}</span>`:''}<span class="og">${esc(c.origen)}${c.portal?' · '+esc(c.portal):''}</span></div>
+      </div>`).join('') || '<div style="color:var(--muted);font-size:12px;padding:8px 6px">—</div>'}
+    </div>`;
+  }).join('');
+}
+let DRAG=null;
+function dStart(ev,id){ DRAG=id; ev.currentTarget.classList.add('drag'); ev.dataTransfer.effectAllowed='move'; }
+function dOver(ev){ ev.preventDefault(); ev.currentTarget.classList.add('over'); }
+async function dDrop(ev,etapa){ ev.preventDefault(); ev.currentTarget.classList.remove('over'); if(DRAG==null) return; const c=CONTS.find(x=>x.id===DRAG); DRAG=null; if(!c||c.etapa===etapa) return; await api(`/campanas/${CAMP.id}/contactos/${c.id}`,{method:'PATCH',body:{etapa}}); await cargarCampanas(); }
+
+function abrir(id){
+  SEL = CONTS.find(c=>c.id===id); if(!SEL) return;
+  document.getElementById('dNombre').textContent = SEL.nombre || SEL.email || SEL.telefono;
+  document.getElementById('dSub').textContent = `${SEL.origen}${SEL.portal?' · '+SEL.portal:''} · alta ${(SEL.creado_en||'').slice(0,10)}${SEL.contestado_en?' · contestó '+SEL.contestado_en.slice(0,10):''}`;
+  const da = document.getElementById('dAnuncio');
+  if (SEL.anuncio && SEL.anuncio.url) { da.style.display = ''; da.innerHTML = `Anuncio de particular en ${esc(SEL.anuncio.portal||'portal')} · <a href="${esc(SEL.anuncio.url)}" target="_blank" rel="noopener">Ver anuncio →</a>`; }
+  else { da.style.display = 'none'; da.innerHTML = ''; }
+  const e = document.getElementById('dEtapa'); e.innerHTML = CAT.etapas.map(x=>`<option value="${x.id}" ${x.id===SEL.etapa?'selected':''}>${esc(x.es)}</option>`).join('');
+  document.getElementById('dProb').innerHTML = CAT.probabilidades.map(p=>`<button class="chip ${p.id===SEL.probabilidad?'on':''}" onclick="guardar({probabilidad:'${p.id}'})">${esc(p.es)}</button>`).join('');
+  const dag = document.getElementById('dAg'); dag.innerHTML = '<option value="">Sin asignar</option>' + AGENTES.map(a=>`<option value="${a.id}" ${a.id===SEL.agente_id?'selected':''}>${esc(a.name)}</option>`).join('');
+  document.getElementById('dEmail').value = SEL.email||''; document.getElementById('dTel').value = SEL.telefono||''; document.getElementById('dNota').value = SEL.nota||'';
+  const txt = (CAMP.texto_preventa || 'Hola {nombre}, soy {agente} de Mobia. Gracias por tu interés en {promocion}: está en preventa y en los próximos días te enviaré más información.')
+    .replace('{nombre}', (SEL.nombre||'').split(' ')[0]).replace('{agente}', (USER.name||'').split(' ')[0]).replace('{promocion}', CAMP.promocion||CAMP.nombre);
+  const am = document.getElementById('aMail'); am.href = SEL.email ? `mailto:${SEL.email}?subject=${encodeURIComponent('Preventa · '+(CAMP.promocion||CAMP.nombre))}&body=${encodeURIComponent(txt)}` : '#'; am.style.opacity = SEL.email?1:.4;
+  const env = (FUENTES||{}).envio||{}; const bp = document.getElementById('bPortal');
+  const puede = env.ok && !!SEL.email; bp.disabled = !puede; bp.style.opacity = puede?1:.4;
+  document.getElementById('dPortalNota').textContent = !env.ok ? 'Falta configurar el correo de la agencia para enviar desde el portal.' : (!SEL.email ? 'Este contacto no tiene correo.' : '');
+  SEL._txt = txt;
+  const aw = document.getElementById('aWa'); const tel = (SEL.telefono||'').replace(/^\+/,'').replace(/^(?!34)/, '34'); aw.href = SEL.telefono ? `https://wa.me/${tel}?text=${encodeURIComponent(txt)}` : '#'; aw.style.opacity = SEL.telefono?1:.4;
+  document.getElementById('dHist').innerHTML = (SEL.historial||[]).slice().reverse().map(h=>`<div><span class="t">${esc((h.en||'').replace('T',' ').slice(0,16))}</span> · <b>${esc(h.tipo)}</b> ${esc(h.detalle||'')}${h.por?' <span class="t">('+esc(h.por)+')</span>':''}</div>`).join('') || '<div>Sin historial</div>';
+  document.getElementById('drawer').classList.add('on');
+}
+async function guardar(b){ if(!SEL) return; const r = await api(`/campanas/${CAMP.id}/contactos/${SEL.id}`,{method:'PATCH',body:b}); await cargarCampanas(); abrir(r.data.id); }
+async function accion(tipo,detalle){ if(!SEL) return; const r = await api(`/campanas/${CAMP.id}/contactos/${SEL.id}/accion`,{method:'POST',body:{tipo,detalle}}); await cargarCampanas(); abrir(r.data.id); }
+function abrirEnvio(){
+  if(!SEL || !SEL.email || !((FUENTES||{}).envio||{}).ok) return;
+  document.getElementById('eDesde').textContent = FUENTES.envio.desde||'';
+  document.getElementById('ePara').textContent = (SEL.nombre? SEL.nombre+' · ' : '') + SEL.email;
+  document.getElementById('eAsunto').value = 'Preventa · '+(CAMP.promocion||CAMP.nombre);
+  document.getElementById('eTexto').value = SEL._txt||'';
+  document.getElementById('eRes').textContent = ''; document.getElementById('eBtn').disabled = false;
+  abrirModal('mEnviar');
+}
+async function enviarPortal(){
+  if(!SEL) return; const b = document.getElementById('eBtn'); b.disabled = true; document.getElementById('eRes').textContent = 'Enviando…';
+  try {
+    const r = await api(`/campanas/${CAMP.id}/contactos/${SEL.id}/enviar`,{method:'POST',body:{asunto:document.getElementById('eAsunto').value, texto:document.getElementById('eTexto').value}});
+    document.getElementById('eRes').textContent = 'Enviado' + (r.copia_enviados ? ` · copia en «${r.copia_enviados}»` : (r.aviso ? ' · sin copia en Enviados: '+r.aviso : ''));
+    await cargarCampanas(); abrir(r.data.id); setTimeout(()=>cerrarModal('mEnviar'), 1800);
+  } catch(e){ document.getElementById('eRes').textContent = 'No se ha enviado: '+e.message; b.disabled = false; }
+}
+async function borrar(){ if(!SEL || !confirm('¿Quitar este contacto de la campaña?')) return; await api(`/campanas/${CAMP.id}/contactos/${SEL.id}`,{method:'DELETE'}); cerrarDrawer(); await cargarCampanas(); }
+async function crearCampana(){
+  const b = { nombre: document.getElementById('cNombre').value, promocion: document.getElementById('cPromo').value, asunto_email: document.getElementById('cAsunto').value, fecha_envio: document.getElementById('cFecha').value, texto_preventa: document.getElementById('cTexto').value };
+  try { const r = await api('/campanas',{method:'POST',body:b}); cerrarModal('mCamp'); CAMP = r.data; await cargarCampanas(); } catch(e){ alert(e.message); }
+}
+async function importarLeads(){
+  if(!CAMP) return;
+  try { const r = await api(`/campanas/${CAMP.id}/contactos/desde-leads`,{method:'POST'}); document.getElementById('avisos').innerHTML = `<div class="nota info"><span>↗</span><span><b>Leads de la app importados:</b> ${r.nuevos} nuevos · ${r.repetidos} ya estaban.</span></div>` + document.getElementById('avisos').innerHTML; await cargarCampanas(); } catch(e){ alert(e.message); }
+}
+async function importar(){
+  const csv = document.getElementById('iCsv').value; if(!csv.trim()) return;
+  try { const r = await api(`/campanas/${CAMP.id}/contactos`,{method:'POST',body:{csv}}); document.getElementById('iRes').textContent = `${r.nuevos} nuevos · ${r.repetidos} ya estaban · ${r.invalidos} sin datos`; await cargarCampanas(); } catch(e){ alert(e.message); }
+}
+async function sincronizar(){
+  const b = document.getElementById('bSync'); b.disabled = true; b.textContent = 'Sincronizando…';
+  try { const r = await api(`/campanas/${CAMP.id}/sync`,{method:'POST'});
+    document.getElementById('avisos').innerHTML = `<div class="nota info"><span>↻</span><span><b>Sincronizado.</b> ${r.altas} altas, ${r.subidas} subidas de etapa. ` + r.fuentes.map(f=>`<b>${f.fuente}</b>: ${f.status}${f.nota?' — '+esc(f.nota):''}`).join(' · ') + `</span></div>`;
+    await cargarCampanas();
+  } catch(e){ alert(e.message); } finally { b.disabled=false; b.textContent='Sincronizar correo + Inmovilla'; }
+}
+function pintaFuentes(){
+  const f = FUENTES||{}; const it = (k,lab) => { const x=f[k]||{}; return `<span class="fuente ${x.ok?'ok':(x.motivo==='no_configurada'?'':'ko')}" title="${esc(x.nota||x.motivo||'')}"><span class="d"></span>${lab}: ${x.ok?'conectado':(x.motivo==='no_configurada'?'sin configurar':'error')}</span>`; };
+  document.getElementById('fuentes').innerHTML = it('correo','Correo (IMAP)') + it('envio','Envío desde el portal') + it('inmovilla','Inmovilla') + it('whatsapp','WhatsApp') + `<span class="fuente"><span class="d" style="background:var(--good)"></span>Manual y CSV: listos</span>`;
+  const sin = ['correo','inmovilla'].filter(k=>!(f[k]||{}).ok);
+  if (sin.length) document.getElementById('avisos').innerHTML = `<div class="nota"><span>⚠</span><span><b>Sin conectar: ${sin.join(' e ')}.</b> Mientras tanto el canvas se alimenta importando la lista de enviados y marcando a mano quién contesta. Para el correo hacen falta el buzón y su contraseña (IMAP); para Inmovilla, el token.</span></div>`;
+}
+(async () => {
+  const meR = await fetch('/api/me'); if(!meR.ok){ location.href='/login.html'; return; }
+  USER = (await meR.json()).user;
+  document.getElementById('uName').textContent = USER.name; document.getElementById('uRole').textContent = USER.role==='direccion'?'Dirección':'Agente'; document.getElementById('uAv').textContent = (USER.name||'·').charAt(0).toUpperCase();
+  if (USER.role==='direccion') { document.getElementById('navPanel').style.display='block'; document.getElementById('navSeg').style.display='block'; }
+  CAT = await api('/campanas/catalogo');
+  try { AGENTES = (await api('/agents')).data || []; } catch {}
+  if (USER.role==='direccion') { const fa = document.getElementById('fAg'); fa.style.display=''; fa.innerHTML += AGENTES.map(a=>`<option value="${a.id}">${esc(a.name)}</option>`).join(''); }
+  document.getElementById('fProb').innerHTML += CAT.probabilidades.map(p=>`<option value="${p.id}">${esc(p.es)}</option>`).join('');
+  api('/campanas/fuentes').then(f=>{ FUENTES=f; pintaFuentes(); }).catch(()=>{});
+  await cargarCampanas();
+})();
+</script>
+</body>
+</html>

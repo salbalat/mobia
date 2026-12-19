@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mobia · Compradores</title>
+<link rel="icon" type="image/svg+xml" href="/mobia-icono.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+:root{--navy:#1c2b36;--navy2:#24394a;--teal:#0b78a8;--teal-soft:#2a9cc9;--gold:#0f8a8f;--gold-soft:#c9d9e3;--cream:#ecdcc2;--sand:#e7eff4;--paper:#f5f8fa;--ink:#1c2b36;--muted:#66808f;--line:#d6e2ea;--good:#3a8f5b;--warn:#c98a2b;--bad:#bb4d3e;--card:#fff;--head:'Roboto','Helvetica Neue',Helvetica,Arial,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--head);background:var(--paper);color:var(--ink);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
+h1,h2,h3{letter-spacing:-.01em}.mono{font-family:'JetBrains Mono',monospace}
+.app{display:grid;grid-template-columns:230px 1fr;min-height:100vh}
+.side{background:var(--navy);color:#dde9ef;padding:22px 16px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh}
+.brand{display:flex;flex-direction:column;gap:3px;padding:2px 6px 16px;border-bottom:1px solid rgba(255,255,255,.12);margin-bottom:12px}
+.brand .logobox{display:flex;align-items:center;margin-bottom:4px}.brand .logo-sub{display:block;font-size:11px;color:#a9c3d1;letter-spacing:.04em;margin-bottom:6px}
+.brand .logo-img{max-width:100%;max-height:42px;display:block}
+.brand .logo{font-weight:700;font-size:15px;color:#fff;letter-spacing:.14em;text-transform:uppercase;display:none}
+.brand .tagline{display:flex;align-items:center;gap:6px;font-size:10.5px;color:var(--gold-soft);letter-spacing:.1em;text-transform:uppercase}
+.brand .tagline:before{content:"";width:16px;height:1px;background:var(--gold-soft)}
+.nav{display:flex;flex-direction:column;gap:3px;margin-top:6px}
+.nav button{all:unset;cursor:pointer;display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:9px;color:#c3d5df;font-weight:500;font-size:13.5px;width:100%;transition:.15s}
+.nav button:hover{background:rgba(255,255,255,.06);color:#fff}.nav button.on{background:var(--teal);color:#fff;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.nav .ico{width:18px;height:18px;flex:none}.nav a{text-decoration:none;display:block}
+.side .spacer{flex:1}
+.agent{display:flex;align-items:center;gap:10px;padding:10px;border-radius:10px;background:rgba(255,255,255,.05)}
+.avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--teal));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:600;font-size:13px;flex:none}
+.agent .nm{font-size:13px;color:#fff;font-weight:600}.agent .rl{font-size:11px;color:#a9c3d1}
+.main{padding:26px 32px 60px;max-width:1500px}
+.top{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:18px;flex-wrap:wrap;gap:12px}
+.top h1{font-size:34px;font-weight:600;color:var(--navy);line-height:1.1}.top .sub{color:var(--muted);font-size:13.5px;margin-top:2px;max-width:64ch}
+.btn{all:unset;cursor:pointer;font-size:13px;font-weight:600;padding:8px 14px;border-radius:9px;background:var(--teal);color:#fff;transition:.15s;white-space:nowrap}
+.btn:hover{background:var(--teal-soft)}.btn.sec{background:#fff;color:var(--ink);border:1px solid var(--line)}.btn.sec:hover{border-color:var(--teal);color:var(--teal)}
+.btn.sm{padding:5px 10px;font-size:12px}.btn:disabled{opacity:.5;cursor:default}
+.btn:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.barra{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
+select,input[type=text],input[type=date],textarea{font-family:var(--head);font-size:13px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:9px;padding:7px 11px}
+textarea{width:100%;min-height:90px;resize:vertical}
+.nota{display:flex;gap:10px;padding:11px 14px;border-radius:12px;background:rgba(6,144,195,.07);border-left:3px solid var(--teal);margin-bottom:14px;font-size:13px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 15px;position:relative;overflow:hidden}
+.kpi:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--gold)}
+.kpi .lab{font-size:11px;color:var(--muted);font-weight:500;text-transform:uppercase;letter-spacing:.5px}.kpi .val{font-size:26px;font-weight:700;color:var(--navy);margin-top:3px;line-height:1}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);font-size:13px;vertical-align:top}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);background:var(--sand)}
+td .m{font-size:12px;color:var(--muted)}
+.si{color:var(--good);font-weight:600}.no{color:var(--muted)}
+.vacio{color:var(--muted);text-align:center;padding:60px 20px}
+@media(max-width:1000px){.app{grid-template-columns:1fr}.side{position:static;height:auto}}
+</style>
+<script src="/dentro.js"></script>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="brand">
+      <div class="logobox"><img class="logo-img" src="/mobia-logo-blanco.svg" alt="Mobia"></div>
+      <span class="tagline">Compradores</span>
+    </div>
+    <nav class="nav">
+      <button class="on"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Compradores</button>
+      <a href="/"><button><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 12l5-3"/></svg>Workspace ↗</button></a>
+      <a href="/redes.html"><button><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg>Fichas para redes ↗</button></a>
+      <a id="navPanel" href="/direccion.html" style="display:none"><button><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 14l3-4 3 3 4-6"/></svg>Panel dirección ↗</button></a>
+    </nav>
+    <div class="spacer"></div>
+    <div class="agent"><div class="avatar" id="uAv">·</div><div style="flex:1"><div class="nm" id="uName">—</div><div class="rl" id="uRole">—</div></div><span title="Salir" onclick="logout()" style="cursor:pointer;color:#a9c3d1;font-size:18px">⏻</span></div>
+  </aside>
+  <main class="main">
+    <div class="top">
+      <div><h1>Compradores del portal</h1><div class="sub">Personas que se han registrado en la página pública «Busco casa», lo que buscan y qué inmuebles de la cartera les encajan. Cuando pulsan «Me interesa» entra un lead para el agente del inmueble. Desde aquí no se envía nada: si quieren avisos, lo pone la columna «Avisos».</div></div>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><div class="lab">Registrados</div><div class="val" id="kTotal">—</div></div>
+      <div class="kpi"><div class="lab">Quieren avisos</div><div class="val" id="kAvisos">—</div></div>
+      <div class="kpi"><div class="lab">Últimos 7 días</div><div class="val" id="kSemana">—</div></div>
+    </div>
+    <div id="tabla"><div class="vacio">Cargando…</div></div>
+  </main>
+</div>
+<script>
+const esc = s => String(s??'').replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function logout(){ fetch('/api/logout',{method:'POST'}).finally(()=>location.href='/login.html') }
+const fecha = s => s ? new Date(s).toLocaleDateString('es-ES', { day:'2-digit', month:'short', year:'numeric' }) : '—';
+(async () => {
+  const meR = await fetch('/api/me'); if(!meR.ok){ location.href='/login.html'; return; }
+  const { user } = await meR.json();
+  document.getElementById('uName').textContent = user.name; document.getElementById('uRole').textContent = user.role === 'direccion' ? 'Dirección' : 'Agente';
+  document.getElementById('uAv').textContent = (user.name||'·').split(' ').map(x=>x[0]).join('').slice(0,2);
+  if (user.role === 'direccion') document.getElementById('navPanel').style.display='';
+  const { data = [] } = await fetch('/api/compradores').then(r=>r.json());
+  const semana = Date.now() - 7*864e5;
+  document.getElementById('kTotal').textContent = data.length;
+  document.getElementById('kAvisos').textContent = data.filter(c=>c.avisos).length;
+  document.getElementById('kSemana').textContent = data.filter(c=>Date.parse(c.created_at) > semana).length;
+  document.getElementById('tabla').innerHTML = data.length ? `<table><thead><tr><th>Comprador</th><th>Contacto</th><th>Qué busca</th><th>Le encajan</th><th>Pidió información</th><th>Avisos</th><th>Alta</th></tr></thead><tbody>${data.map(c => `<tr>
+    <td><b>${esc(c.nombre)}</b></td>
+    <td>${esc(c.email)}<div class="m">${esc(c.telefono||'sin teléfono')}</div></td>
+    <td>${esc(c.resumen)}${c.perfil&&c.perfil.notas?`<div class="m">${esc(c.perfil.notas)}</div>`:''}</td>
+    <td>${(c.encajan||[]).length ? c.encajan.map(x=>`<b>${esc(x.ref)}</b> <span class="m">${x.puntos}%</span>`).join('<br>') : '<span class="no">Ninguno</span>'}</td>
+    <td>${(c.intereses||[]).length ? c.intereses.map(x=>esc(x.ref)).join(', ') : '<span class="no">—</span>'}</td>
+    <td class="${c.avisos?'si':'no'}">${c.avisos?'Sí':'No'}</td>
+    <td>${fecha(c.created_at)}</td></tr>`).join('')}</tbody></table>` : '<div class="vacio">Todavía no se ha registrado nadie en el portal.</div>';
+})();
+</script>
+</body>
+</html>

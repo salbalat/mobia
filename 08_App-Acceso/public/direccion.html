@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mobia · Panel de Dirección</title>
+<link rel="icon" type="image/svg+xml" href="/mobia-icono.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+:root{--navy:#1c2b36;--navy2:#24394a;--teal:#0b78a8;--teal-soft:#2a9cc9;--gold:#0f8a8f;--gold-soft:#c9d9e3;--cream:#ecdcc2;--sand:#e7eff4;--paper:#f5f8fa;--ink:#1c2b36;--muted:#66808f;--line:#d6e2ea;--good:#3a8f5b;--warn:#c98a2b;--bad:#bb4d3e;--card:#fff;--head:'Roboto','Helvetica Neue',Helvetica,Arial,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--head);background:var(--paper);color:var(--ink);font-size:14px;line-height:1.5}
+.mono{font-family:'JetBrains Mono',monospace}
+.topbar{background:var(--navy);color:#fff;padding:20px 34px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.topbar .ey{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-soft);font-weight:700}
+.topbar h1{font-size:26px;font-weight:600;margin-top:2px}
+.topbar a{color:#c3d5df;font-size:13px;text-decoration:none;border:1px solid rgba(255,255,255,.25);padding:8px 14px;border-radius:9px}
+.topbar a:hover{background:rgba(255,255,255,.08);color:#fff}
+.wrap{padding:26px 34px 60px;max-width:1240px;margin:0 auto}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:20px;background:rgba(47,143,91,.12);color:var(--good)}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--good)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;position:relative;overflow:hidden}
+.kpi:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--gold)}
+.kpi .lab{font-size:11.5px;color:var(--muted);font-weight:500;text-transform:uppercase;letter-spacing:.5px}
+.kpi .val{font-family:var(--head);font-size:32px;font-weight:700;color:var(--navy);margin-top:4px;line-height:1}
+.kpi .delta{font-size:12px;margin-top:5px;font-weight:600;color:var(--good)}
+.row{display:flex;gap:18px;flex-wrap:wrap}.row>.card{flex:1;min-width:300px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin-bottom:18px}
+.cap5{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:10px 0 16px}
+.cap5 .kpi{padding:14px}.cap5 .kpi .val{font-size:28px}
+.capcols{display:flex;gap:22px;flex-wrap:wrap}.capcols>div{flex:1;min-width:260px}
+.capbtn{display:inline-block;font-size:13px;font-weight:600;color:#fff;background:var(--teal);border-radius:9px;padding:8px 14px;text-decoration:none;margin-right:8px}
+.capbtn.sec{background:#fff;color:var(--teal);border:1px solid var(--teal)}
+.demo-nota{font-size:12.5px;color:var(--muted);margin:14px 0 -8px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}.demo-nota .demo{margin-left:0}
+.demo{font-size:11px;font-weight:600;color:var(--warn);background:rgba(201,138,43,.12);border-radius:999px;padding:2px 8px;margin-left:8px;vertical-align:middle}
+.serie{display:flex;align-items:flex-end;gap:8px;height:110px;margin-top:8px}.serie .b{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;color:var(--muted)}
+.serie .barra{width:100%;background:linear-gradient(180deg,var(--teal),var(--teal-soft));border-radius:5px 5px 0 0;min-height:2px}
+@media (max-width:900px){.cap5{grid-template-columns:repeat(2,1fr)}}
+.card h2{font-size:20px;color:var(--navy);font-weight:600;margin-bottom:3px}.card .cdesc{color:var(--muted);font-size:13px;margin-bottom:14px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);font-weight:600;padding:8px 10px;border-bottom:2px solid var(--line)}
+td{padding:10px;border-bottom:1px solid var(--line)}
+tr:hover td{background:var(--paper)}
+.st{font-size:11px;font-weight:600;padding:2px 8px;border-radius:6px;white-space:nowrap}
+#team tbody tr{cursor:pointer}
+.scrim{position:fixed;inset:0;background:rgba(20,40,50,.45);opacity:0;pointer-events:none;transition:.2s;z-index:40}.scrim.show{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;height:100vh;width:520px;max-width:96vw;background:var(--paper);box-shadow:-12px 0 40px rgba(0,0,0,.2);transform:translateX(100%);transition:.28s cubic-bezier(.4,0,.2,1);z-index:41;overflow-y:auto}.drawer.show{transform:none}
+.dhead{background:var(--navy);color:#fff;padding:20px 22px}.dhead .x{float:right;cursor:pointer;font-size:22px;color:#a9c3d1;line-height:1}.dhead h2{font-size:22px;font-weight:600;color:#fff}.dhead .ad{color:#c3d5df;font-size:13px;margin-top:2px}
+.dbody{padding:18px 22px}.sec-t{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--teal);margin:18px 0 7px}
+.mini{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:6px}.mcard{flex:1;min-width:90px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 11px}.mcard .v{font-size:20px;font-weight:700;color:var(--navy)}.mcard .l{font-size:10.5px;color:var(--muted)}
+.feed{max-height:300px;overflow-y:auto}.fitem{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px}
+.fdot{width:8px;height:8px;border-radius:50%;margin-top:5px;flex:none}.ftime{color:var(--muted);font-size:11px}
+@media(max-width:880px){.kpis{grid-template-columns:repeat(2,1fr)}}
+</style>
+<script src="/dentro.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div style="display:flex;align-items:center;gap:16px"><img src="/mobia-logo-blanco.svg" alt="Mobia" style="height:40px"><div><h1>Panel de Dirección</h1></div></div>
+  <div style="display:flex;gap:12px;align-items:center"><span class="pill"><span class="dot"></span><span id="mode">en vivo</span></span><a href="/campanas.html">📣 Campañas</a><a href="/scouting.html">🔎 Scouting</a><a href="/seguridad.html">🛡 Seguridad y RGPD</a><a href="/">← Workspace del agente</a><a href="#" onclick="fetch('/api/logout',{method:'POST'}).finally(()=>location.href='/login.html');return false">Salir ⏻</a></div>
+</div>
+<div class="wrap">
+  <div class="demo-nota"><span class="demo">datos de prueba</span> Cifras de demostración: escritas a mano en el programa o calculadas con los datos de prueba de la app.</div>
+  <div class="kpis" id="kpis"></div>
+  <div class="card" style="border:2px solid var(--teal)"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h2>🔎 Captación de particulares <span style="font-size:12px;font-weight:600;color:var(--good)">· datos reales</span></h2><span class="cdesc" id="capCuando"></span></div>
+    <div class="cdesc">Del barrido diario de portales a las campañas: qué se detecta, qué se trabaja y qué sale de ahí.</div>
+    <div class="cap5" id="capKpis"><div class="cdesc">Cargando…</div></div>
+    <div class="capcols">
+      <div><div style="font-weight:700;color:var(--navy);font-size:13px;margin-bottom:6px">Pasados a campañas, por etapa</div><div id="capEtapas"></div></div>
+      <div><div style="font-weight:700;color:var(--navy);font-size:13px;margin-bottom:6px">Por agente</div><div id="capAgentes"></div></div>
+      <div><div style="font-weight:700;color:var(--navy);font-size:13px;margin-bottom:6px">Particulares nuevos en cada barrido</div><div class="serie" id="capSerie"></div></div>
+    </div>
+    <div style="margin-top:14px"><a class="capbtn" href="/scouting.html?nuevos=1">Ver los nuevos en Scouting →</a><a class="capbtn sec" href="/campanas.html">Abrir Campañas →</a></div>
+  </div>
+  <div class="card" style="border:2px solid var(--teal)"><h2>👥 Control del equipo comercial<span class="demo">datos de prueba</span></h2><div class="cdesc">Actividad y tareas de cada agente · oportunidades por agente y en total. Los 4 agentes y sus cifras son de prueba.</div>
+    <div class="kpis" id="teamTotals" style="margin:6px 0 16px"></div>
+    <div class="cdesc" style="margin:-6px 0 8px">Haz clic en un agente para ver su detalle (sus leads, oportunidades y actividad).</div>
+    <div id="team"></div>
+  </div>
+  <div class="card" style="border:2px solid var(--gold)"><h2>🛒 Túnel de ventas<span class="demo">datos de prueba</span></h2><div class="cdesc">Pipeline del equipo: de la entrada del lead al cierre, y de la detección a la captación</div>
+    <div class="row">
+      <div style="flex:1;min-width:280px"><div style="font-weight:700;color:var(--navy);font-size:13px;margin-bottom:6px">Ventas — compradores</div><div id="funVentas"></div></div>
+      <div style="flex:1;min-width:280px"><div style="font-weight:700;color:var(--navy);font-size:13px;margin-bottom:6px">Captación — propietarios</div><div id="funCaptacion"></div></div>
+    </div>
+  </div>
+  <div class="row">
+    <div class="card"><h2>Embudo de captación<span class="demo">datos de prueba</span></h2><div class="cdesc">Del detectado por IA al encargo firmado (últimos 30 días)</div><div id="funnel"></div></div>
+    <div class="card"><h2>Precio medio por barrio (€/m²)</h2><div class="cdesc">Base del modelo de valoración · Valencia 2026</div><div id="barchart"></div></div>
+  </div>
+  <div class="row">
+    <div class="card" style="flex:1.3"><h2>Impacto de la automatización<span class="demo">datos de prueba</span></h2><div class="cdesc">Antes vs. con Mobia</div><div id="impact"></div>
+      <div style="margin-top:12px;font-size:12.5px;color:var(--muted)">ROI estimado año 1: <b style="color:var(--gold)" id="roi"></b> · payback <span id="payback"></span>.</div></div>
+    <div class="card"><h2>Mix de leads (A/B/C)<span class="demo">datos de prueba</span></h2><div class="cdesc">Distribución por tier de la bandeja viva</div><div id="tiers"></div></div>
+  </div>
+  <div class="row">
+    <div class="card" style="border:2px solid var(--teal);flex:1.1"><h2>📞 Telefonista IA · Recados</h2>
+      <div class="cdesc">Mensajes que toma la recepcionista IA cuando no hay nadie disponible para atender la llamada.</div>
+      <div class="feed" id="recadosFeed"><div class="cdesc">Cargando…</div></div>
+    </div>
+    <div class="card"><h2>🏠 Catastro</h2>
+      <div class="cdesc">Informe oficial de un inmueble (uso, superficie, año). Disponible también para los vendedores en su workspace.</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+        <input id="cat-prov" value="VALENCIA" title="Provincia" style="width:120px;padding:9px 11px;border:1px solid var(--line);border-radius:9px;font-size:13px" />
+        <input id="cat-mun" value="VALENCIA" title="Municipio" style="width:120px;padding:9px 11px;border:1px solid var(--line);border-radius:9px;font-size:13px" />
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+        <input id="cat-rc" placeholder="Referencia catastral" class="mono" style="flex:1;min-width:200px;padding:9px 11px;border:1px solid var(--line);border-radius:9px;font-size:13px" />
+        <button id="catBtn" style="padding:9px 16px;border:0;border-radius:9px;background:var(--teal);color:#fff;font-weight:600;cursor:pointer">Consultar</button>
+      </div>
+      <div id="cat-out" style="font-size:13px"><span class="cdesc">Ej.: 5719501YJ2751H0001RD</span></div>
+    </div>
+  </div>
+  <div class="card" style="border:2px solid var(--gold)"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h2>📣 Campañas (promociones)</h2><a href="/campanas.html" style="font-size:13px">Abrir el canvas →</a></div>
+    <div class="cdesc">Por cada promoción enviada: contactos, cuántos han contestado, interesados y no interesados</div>
+    <div id="campanasPanel" style="color:var(--muted);font-size:13px">Cargando…</div></div>
+
+  <div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h2>Actividad reciente</h2>
+    <select id="actFilter" style="padding:7px 11px;border:1px solid var(--line);border-radius:9px;font-size:13px;background:#fff;color:var(--navy)"><option value="">Todos los agentes</option></select></div>
+    <div class="cdesc">Quién hace qué y cuándo (captaciones, respuestas a leads, visitas, altas…)</div><div class="feed" id="feed"></div></div>
+</div>
+<div class="scrim" id="scrim" onclick="closeDrawer()"></div>
+<div class="drawer" id="drawer"></div>
+<div id="modal" style="position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:#fff;border-radius:12px;box-shadow:0 12px 40px rgba(0,0,0,.25);z-index:50;max-width:400px;min-width:280px;opacity:0;pointer-events:none;transition:.2s">
+  <div id="modalContent"></div>
+</div>
+<style>#modal.show{opacity:1;pointer-events:auto}</style>
+<script>
+const $=s=>document.querySelector(s);
+const api=(p,o={})=>fetch('/api'+p,{...o,headers:{...o.headers,'Content-Type':'application/json'}}).then(r=>r.json());
+const eur=n=>'€'+Math.round(n).toLocaleString('es-ES');const eurk=n=>'€'+Math.round(n/1000).toLocaleString('es-ES')+'k';
+function kpi(lab,val,delta){return `<div class="kpi"><div class="lab">${lab}</div><div class="val">${val}</div><div class="delta">${delta}</div></div>`}
+const actColor={captacion:'#3a8f5b',lead_respuesta:'#0b78a8',asignacion:'#0f8a8f',visita:'#2a9cc9',llamada:'#c98a2b',valoracion:'#66808f',recado:'#7d5bbb',login:'#8aa5b4',seed:'#8aa5b4'};
+
+async function loadCampanas(){
+  const el = document.getElementById('campanasPanel'); if (!el) return;
+  try {
+    const cs = (await api('/campanas')).data || [];
+    if (!cs.length) { el.innerHTML = 'Todavía no hay campañas. <a href="/campanas.html">Crear la primera →</a>'; return; }
+    el.innerHTML = '<table style="width:100%;border-collapse:collapse;font-size:13px"><tr style="color:var(--muted);text-align:left"><th>Campaña</th><th>Contactos</th><th>Enviados</th><th>Contestaron</th><th>Interesados</th><th>No interesados</th><th>Respuesta</th></tr>' +
+      cs.map(c => { const r = c.resumen || {}; const e = r.por_etapa || {}; return `<tr style="border-top:1px solid var(--line)"><td><a href="/campanas.html">${c.nombre}</a><div style="color:var(--muted);font-size:11.5px">${c.promocion||''}${c.fecha_envio?' · '+c.fecha_envio:''}</div></td><td>${r.total??0}</td><td>${r.enviados??0}</td><td>${r.contestados??0}</td><td style="color:var(--good);font-weight:600">${e.interesado??0}</td><td style="color:var(--bad)">${e.no_interesado??0}</td><td>${r.tasa_respuesta==null?'—':r.tasa_respuesta+'%'}</td></tr>`; }).join('') + '</table>';
+  } catch (e) { el.textContent = 'No se pudo cargar: ' + e.message; }
+}
+async function load(){
+  const d=await api('/dashboard');const k=d.kpis;
+  $('#mode').textContent=d.mode==='inmovilla'?'Inmovilla conectado':'en vivo (simulado)';
+  $('#kpis').innerHTML=[
+    kpi('Captaciones / mes',k.captacionesMes,'▲ desde '+k.captacionesAntes+' sin IA'),
+    kpi('Tiempo respuesta lead',k.tiempoRespuesta,'▼ desde '+k.tiempoAntes),
+    kpi('Leads respondidos <5 min',k.pctResp+'%','objetivo > 85%'),
+    kpi('ROI estimado año 1',k.roi,'payback '+k.payback),
+  ].join('');
+  $('#roi').textContent=k.roi;$('#payback').textContent=k.payback;
+  const fmax=d.funnel[0][1];
+  $('#funnel').innerHTML=d.funnel.map(f=>`<div style="margin:9px 0"><div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:4px"><span>${f[0]}</span><span class="mono" style="color:var(--navy);font-weight:600">${f[1]}</span></div><div style="height:22px;border-radius:6px;background:var(--sand);overflow:hidden"><div style="height:100%;width:${Math.round(f[1]/fmax*100)}%;background:linear-gradient(90deg,var(--teal),var(--gold));border-radius:6px"></div></div></div>`).join('');
+  const bmax=d.barrios[0].ppm;
+  $('#barchart').innerHTML=d.barrios.map(b=>`<div style="display:flex;align-items:center;gap:9px;margin:5px 0;font-size:12px"><span style="width:150px;color:var(--muted)">${b.name}</span><div style="flex:1;height:14px;background:var(--sand);border-radius:4px;overflow:hidden"><div style="height:100%;width:${Math.round(b.ppm/bmax*100)}%;background:var(--teal);border-radius:4px"></div></div><span class="mono" style="width:60px;text-align:right;color:var(--navy)">${b.ppm}€</span></div>`).join('');
+  $('#impact').innerHTML='<table><thead><tr><th>Métrica</th><th>Antes</th><th>Con Mobia</th><th>Mejora</th></tr></thead><tbody>'+d.impacto.map(r=>`<tr><td>${r[0]}</td><td style="color:var(--muted)">${r[1]}</td><td style="font-weight:700;color:var(--navy)">${r[2]}</td><td style="color:var(--good);font-weight:600">▲</td></tr>`).join('')+'</tbody></table>';
+  const tt=d.tiers,tot=(tt.A||0)+(tt.B||0)+(tt.C||0)||1;const tc={A:'#bb4d3e',B:'#0b78a8',C:'#66808f'};
+  $('#tiers').innerHTML=['A','B','C'].map(t=>`<div style="margin:10px 0"><div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px"><span><b>Tier ${t}</b> · ${t==='A'?'caliente':t==='B'?'templado':'frío'}</span><span class="mono">${tt[t]||0}</span></div><div style="height:16px;border-radius:5px;background:var(--sand);overflow:hidden"><div style="height:100%;width:${Math.round((tt[t]||0)/tot*100)}%;background:${tc[t]};border-radius:5px"></div></div></div>`).join('');
+  ALLACTS=d.actividad||[];renderFeed();
+  await loadTeam();
+  await loadCaptacion();
+  await loadPipeline();
+  loadRecados();loadCampanas();
+}
+async function loadRecados(){
+  try{
+    const {data}=await api('/recados');
+    $('#recadosFeed').innerHTML=(data&&data.length)?data.map(a=>`<div class="fitem"><span class="fdot" style="background:#7d5bbb"></span><div style="flex:1"><div>${a.message}</div><div class="ftime mono">${a.created_at||''}</div></div></div>`).join(''):'<div class="cdesc">Sin recados todavía.</div>';
+  }catch{}
+}
+async function buscarCatastro(){
+  const rc=$('#cat-rc').value.trim(),out=$('#cat-out');
+  if(!rc){out.innerHTML='<span class="cdesc">Escribe una referencia catastral.</span>';return;}
+  const provincia=$('#cat-prov').value.trim(),municipio=$('#cat-mun').value.trim();
+  out.innerHTML='<span class="cdesc">Consultando el Catastro…</span>';
+  try{
+    const r=await api('/catastro/por-referencia',{method:'POST',body:JSON.stringify({provincia,municipio,rc})});
+    if(!r.ok){out.innerHTML=`<span style="color:var(--bad)">No encontrado: ${r.error||'sin datos'}</span>`;return;}
+    if(r.informe.tipo==='inmueble'){const i=r.informe;
+      out.innerHTML=`<div style="background:var(--sand);border-radius:10px;padding:14px"><div style="font-weight:600;color:var(--navy)">${i.localizacion||''}</div><div style="margin-top:8px;display:flex;gap:22px;flex-wrap:wrap"><span>Uso: <b>${i.uso||'—'}</b></span><span>Superficie: <b>${i.superficieConstruidaM2||'—'} m²</b></span><span>Año: <b>${i.antiguedad||'—'}</b></span></div><div class="mono" style="margin-top:8px;color:var(--muted);font-size:11.5px">RC ${i.referenciaCatastral} · fuente: Catastro</div></div>`;
+    }else{
+      out.innerHTML=`<div style="background:var(--sand);border-radius:10px;padding:14px">Es una finca con <b>${r.informe.numInmuebles}</b> inmuebles:${r.informe.unidades.slice(0,10).map(u=>`<div class="mono" style="font-size:11.5px;margin-top:5px">${u.referenciaCatastral} · ${u.direccion}</div>`).join('')}</div>`;
+    }
+  }catch{out.innerHTML='<span style="color:var(--bad)">Error de conexión.</span>';}
+}
+$('#catBtn').onclick=buscarCatastro;
+$('#cat-rc').addEventListener('keydown',e=>{if(e.key==='Enter')buscarCatastro();});
+let ALLACTS=[],AGMAP={};
+function renderFeed(){
+  const f=$('#actFilter').value;
+  const list=f?ALLACTS.filter(a=>String(a.agent_id)===f):ALLACTS;
+  $('#feed').innerHTML=list.map(a=>{const who=a.agent_id&&AGMAP[a.agent_id]?AGMAP[a.agent_id]:'Dirección';
+    return `<div class="fitem"><span class="fdot" style="background:${actColor[a.type]||'#8aa5b4'}"></span><div style="flex:1"><div>${a.message}</div><div class="ftime mono">${a.created_at} · ${a.type} · ${who}</div></div></div>`}).join('')||'<div class="cdesc">Sin actividad para ese filtro.</div>';
+}
+async function loadTeam(){
+  const r=await api('/agents-report');const t=r.totales;
+  AGMAP={};r.agentes.forEach(a=>AGMAP[a.id]=a.name);
+  // opciones del filtro de actividad (una vez)
+  const sel=$('#actFilter');if(sel.options.length<=1){r.agentes.forEach(a=>{const o=document.createElement('option');o.value=a.id;o.textContent=a.name;sel.appendChild(o)});sel.onchange=renderFeed}
+  $('#teamTotals').innerHTML=[
+    kpi('Agentes',r.agentes.length,'equipo comercial'),
+    kpi('Oportunidades',t.opps,t.oppsCaptadas+' captadas · '+t.oppsSinAsignar+' sin asignar'),
+    kpi('Leads del equipo',t.leads,t.leadsResp+' respondidos'),
+    kpi('Tareas pendientes',t.tareasPendientes,t.tareasPendientes===0?'todo al día':'requieren atención'),
+  ].join('');
+  const estado=e=>e==='al_dia'?'<span class="st" style="background:rgba(58,143,91,.14);color:#3a8f5b">Al día</span>':'<span class="st" style="background:rgba(201,138,43,.16);color:#c98a2b">Atención</span>';
+  $('#team').innerHTML='<table><thead><tr><th>Agente comercial</th><th>Leads (resp/total)</th><th>SLA</th><th>Oportunidades (capt/asign)</th><th>Acciones</th><th>Última actividad</th><th>Tareas pend.</th><th>Estado</th></tr></thead><tbody>'+
+    r.agentes.map(a=>`<tr onclick="openAgent(${a.id})"><td><b style="color:var(--teal)">${a.name} ›</b></td>
+      <td>${a.leadsResp}/${a.leads}</td>
+      <td><b style="color:${a.pctSLA>=85?'var(--good)':a.pctSLA>=50?'var(--warn)':'var(--bad)'}">${a.pctSLA}%</b></td>
+      <td>${a.oppsCaptadas}/${a.opps}</td>
+      <td class="mono">${a.acciones}</td>
+      <td class="mono" style="color:var(--muted)">${a.ultima?a.ultima.replace('T',' ').slice(0,16):'—'}</td>
+      <td class="mono"><b style="color:${a.tareasPendientes?'var(--warn)':'var(--good)'}">${a.tareasPendientes}</b></td>
+      <td>${estado(a.estado)}</td></tr>`).join('')+'</tbody></table>';
+}
+function renderFunnel(el,stages){const top=stages[0][1]||1;el.innerHTML=stages.map((s,i)=>{const pct=Math.round(s[1]/top*100);const conv=i>0&&stages[i-1][1]?Math.round(s[1]/stages[i-1][1]*100):100;return `<div style="margin:7px 0"><div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:3px"><span>${s[0]}</span><span class="mono"><b>${s[1]}</b>${i>0?' · '+conv+'%':''}</span></div><div style="height:18px;border-radius:5px;background:var(--sand);overflow:hidden"><div style="height:100%;width:${pct}%;background:linear-gradient(90deg,var(--teal),var(--gold));border-radius:5px"></div></div></div>`}).join('')}
+async function loadCaptacion(){
+  try {
+    const c = await api('/captacion'); if (!c || !c.barrido) return;
+    const b = c.barrido, k = c.campanas, num = v => v == null ? '—' : v.toLocaleString('es-ES');
+    $('#capCuando').textContent = b.generado ? 'Último barrido: ' + new Date(b.generado).toLocaleString('es-ES',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}) : 'Sin barrido';
+    const t = (lab, val, sub) => `<div class="kpi"><div class="lab">${lab}</div><div class="val">${val}</div><div class="delta" style="color:var(--muted);font-weight:500">${sub}</div></div>`;
+    $('#capKpis').innerHTML = t('Particulares', num(b.particulares), 'en el último barrido') + t('Nuevos', num(b.nuevos), 'respecto al anterior')
+      + t('Han bajado', num(b.bajan), 'de precio, según nuestros barridos') + t('En campañas', num(k.pasados), 'pasados desde Scouting')
+      + t('Interesados', num(k.interesados), k.no_interesados + ' no interesados');
+    const maxE = Math.max(1, ...k.por_etapa.map(e => e.n));
+    $('#capEtapas').innerHTML = k.pasados ? k.por_etapa.map(e => `<div style="margin:6px 0"><div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:3px"><span>${e.es}</span><b class="mono">${e.n}</b></div><div style="height:14px;border-radius:5px;background:var(--sand);overflow:hidden"><div style="height:100%;width:${Math.round(e.n/maxE*100)}%;background:${e.id==='no_interesado'?'var(--bad)':e.id==='interesado'?'var(--good)':'var(--teal)'};border-radius:5px"></div></div></div>`).join('')
+      : '<div class="cdesc">Todavía no se ha pasado ningún particular a una campaña. Se hace desde Scouting con «＋ A campaña».</div>';
+    $('#capAgentes').innerHTML = k.por_agente.length ? '<table style="width:100%;font-size:13px;border-collapse:collapse">' + k.por_agente.map(a => `<tr style="border-top:1px solid var(--line)"><td style="padding:6px 0">${a.nombre}</td><td class="mono" style="text-align:right">${a.total} <span style="color:var(--muted)">asignados</span></td><td class="mono" style="text-align:right;color:var(--good)">${a.interesados} <span style="color:var(--muted)">interesados</span></td></tr>`).join('') + '</table>'
+      : '<div class="cdesc">Sin particulares asignados todavía.</div>';
+    const s = c.serie.filter(x => x.nuevos != null), maxS = Math.max(1, ...s.map(x => x.nuevos));
+    $('#capSerie').innerHTML = s.length ? s.map(x => `<div class="b"><b style="color:var(--navy)">${x.nuevos}</b><div class="barra" style="height:${Math.round(x.nuevos/maxS*80)}px"></div><span>${new Date(x.fecha).toLocaleDateString('es-ES',{day:'numeric',month:'short'})}</span></div>`).join('')
+      : '<div class="cdesc">Hacen falta al menos dos barridos.</div>';
+  } catch (e) { $('#capKpis').innerHTML = '<div class="cdesc">No se pudo cargar el resumen de captación.</div>'; }
+}
+async function loadPipeline(){const p=await api('/pipeline');renderFunnel($('#funVentas'),p.global.ventas);renderFunnel($('#funCaptacion'),p.global.captacion)}
+function closeDrawer(){$('#drawer').classList.remove('show');$('#scrim').classList.remove('show')}
+async function reasignarDesde(agentActual,tipo,id){
+  const options=AGENTS.filter(a=>a.id!==agentActual).map(a=>`<option value="${a.id}">${a.name}</option>`).join('');
+  const html=`<div style="padding:16px"><h3>Reasignar ${tipo}</h3><select id="newAgent" style="width:100%;padding:8px;margin:12px 0">${options}</select><div style="display:flex;gap:8px"><button class="btn" onclick="confirmarReasignar('${tipo}',${id},document.getElementById('newAgent').value)">Asignar</button><button class="btn ghost" onclick="closeModal()">Cancelar</button></div></div>`;
+  $('#modal').innerHTML=html;$('#modal').classList.add('show');
+}
+function closeModal(){$('#modal').classList.remove('show');$('#modal').innerHTML=''}
+async function confirmarReasignar(tipo,id,newAgent){
+  const url=tipo==='lead'?'/api/leads/'+id+'/assign':'/api/opportunities/'+id+'/assign';
+  await api(url,{method:'POST',body:JSON.stringify({agent_id:newAgent})});
+  closeModal();location.reload();
+}
+const LST={nuevo:['Nuevo','#bb4d3e'],respondido:['Respondido','#3a8f5b'],asignado:['Asignado','#0b78a8'],visita:['Visita','#2a9cc9'],cerrado:['Cerrado','#0f8a8f']};
+const OST={nueva:['Nueva','#66808f'],contactada:['Contactada','#c98a2b'],captada:['Captada','#3a8f5b']};
+function chip(map,key){const x=map[key]||[key,'#66808f'];return `<span class="st" style="background:${x[1]}22;color:${x[1]}">${x[0]}</span>`}
+async function openAgent(id){
+  const d=await api('/agent/'+id);const k=d.kpis;
+  $('#drawer').innerHTML=`<div class="dhead"><span class="x" onclick="closeDrawer()">×</span><h2>${d.agent.name}</h2><div class="ad">Workspace de ${d.agent.name}</div></div>
+  <div class="dbody">
+    <div class="mini">
+      <div class="mcard"><div class="v">${k.leadsResp}/${k.leads}</div><div class="l">Leads resp/total</div></div>
+      <div class="mcard"><div class="v" style="color:${k.pctSLA>=85?'var(--good)':k.pctSLA>=50?'var(--warn)':'var(--bad)'}">${k.pctSLA}%</div><div class="l">SLA</div></div>
+      <div class="mcard"><div class="v">${k.oppsCaptadas}/${k.opps}</div><div class="l">Opp. capt/asign</div></div>
+      <div class="mcard"><div class="v" style="color:${k.tareasPendientes?'var(--warn)':'var(--good)'}">${k.tareasPendientes}</div><div class="l">Tareas pend.</div></div>
+    </div>
+    <div class="sec-t">Túnel de ventas del agente</div><div id="dFun"></div>
+    <div class="sec-t">Sus leads (${d.leads.length})</div>
+    <div style="font-size:12.5px">${d.leads.map(l=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)"><div><b>${l.name}</b><br><span style="color:var(--muted);font-size:11px">${l.property_ref} · ${l.canal}</span></div><div style="display:flex;gap:6px;align-items:center">${chip(LST,l.status)}<button class="btn sm ghost" onclick="reasignarDesde(${d.agent.id},'lead',${l.id})">↔</button></div></div>`).join('')||'<div class="cdesc">Sin leads asignados.</div>'}</div>
+    <div class="sec-t">Sus oportunidades (${d.opps.length})</div>
+    <div style="font-size:12.5px">${d.opps.map(o=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)"><div><b>${o.owner}</b><br><span style="color:var(--muted);font-size:11px">${o.barrio} · índice ${o.score}</span></div><div style="display:flex;gap:6px;align-items:center">${chip(OST,o.status)}<button class="btn sm ghost" onclick="reasignarDesde(${d.agent.id},'opp',${o.id})">↔</button></div></div>`).join('')||'<div class="cdesc">Sin oportunidades asignadas.</div>'}</div>
+    <div class="sec-t">Su actividad reciente</div>
+    <div class="feed" style="max-height:none">${d.actividad.map(a=>`<div class="fitem"><span class="fdot" style="background:${actColor[a.type]||'#8aa5b4'}"></span><div style="flex:1"><div style="font-size:12.5px">${a.message}</div><div class="ftime mono">${a.created_at} · ${a.type}</div></div></div>`).join('')||'<div class="cdesc">Sin actividad registrada todavía.</div>'}</div>
+  </div>`;
+  renderFunnel($('#dFun'),d.funnels.ventas);
+  $('#drawer').classList.add('show');$('#scrim').classList.add('show');
+}
+(async function(){
+  const meR=await fetch('/api/me');
+  if(!meR.ok){location.href='/login.html';return}
+  const me=(await meR.json()).user;
+  if(me.role!=='direccion'){location.href='/';return}  // los vendedores no acceden al panel
+  load();setInterval(load,60000) /* antes 8000: cada vuelta lee 4 colecciones de Firestore y agotaba la cuota diaria (429, 21-sep) */;
+})();
+</script>
+</body>
+</html>

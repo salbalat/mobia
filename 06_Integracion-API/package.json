@@ -1,0 +1,12 @@
+{
+  "name": "mediterra-ia-proxy",
+  "version": "1.0.0",
+  "description": "Proxy de datos entre Inmovilla (CRM) y el prototipo Mediterra IA",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}

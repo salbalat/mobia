@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mediterra IA · Panel de Dirección — Casas del Mediterráneo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+:root{--navy:#232323;--navy2:#2e2e2c;--teal:#0690C3;--teal-soft:#34a8d6;--gold:#b2964f;--gold-soft:#dfccaf;--cream:#e6dac5;--sand:#f1e9da;--paper:#fbf7ef;--ink:#232323;--muted:#867f70;--line:#e7ddc9;--good:#3a8f5b;--warn:#c98a2b;--bad:#bb4d3e;--card:#fff;--head:'Roboto','Helvetica Neue',Helvetica,Arial,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--head);background:var(--paper);color:var(--ink);font-size:14px;line-height:1.5}
+.mono{font-family:'JetBrains Mono',monospace}
+.topbar{background:var(--navy);color:#fff;padding:20px 34px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.topbar .ey{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-soft);font-weight:700}
+.topbar h1{font-size:26px;font-weight:600;margin-top:2px}
+.topbar a{color:#bcccd0;font-size:13px;text-decoration:none;border:1px solid rgba(255,255,255,.25);padding:8px 14px;border-radius:9px}
+.topbar a:hover{background:rgba(255,255,255,.08);color:#fff}
+.wrap{padding:26px 34px 60px;max-width:1240px;margin:0 auto}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:20px;background:rgba(47,143,91,.12);color:var(--good)}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--good)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;position:relative;overflow:hidden}
+.kpi:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--gold)}
+.kpi .lab{font-size:11.5px;color:var(--muted);font-weight:500;text-transform:uppercase;letter-spacing:.5px}
+.kpi .val{font-family:var(--head);font-size:32px;font-weight:700;color:var(--navy);margin-top:4px;line-height:1}
+.kpi .delta{font-size:12px;margin-top:5px;font-weight:600;color:var(--good)}
+.row{display:flex;gap:18px;flex-wrap:wrap}.row>.card{flex:1;min-width:300px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin-bottom:18px}
+.card h2{font-size:20px;color:var(--navy);font-weight:600;margin-bottom:3px}.card .cdesc{color:var(--muted);font-size:13px;margin-bottom:14px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);font-weight:600;padding:8px 10px;border-bottom:2px solid var(--line)}
+td{padding:10px;border-bottom:1px solid var(--line)}
+.feed{max-height:300px;overflow-y:auto}.fitem{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px}
+.fdot{width:8px;height:8px;border-radius:50%;margin-top:5px;flex:none}.ftime{color:var(--muted);font-size:11px}
+@media(max-width:880px){.kpis{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div><div class="ey">Casas del Mediterráneo · Mediterra IA</div><h1>Panel de Dirección</h1></div>
+  <div style="display:flex;gap:12px;align-items:center"><span class="pill"><span class="dot"></span><span id="mode">en vivo</span></span><a href="/">← Workspace del agente</a></div>
+</div>
+<div class="wrap">
+  <div class="kpis" id="kpis"></div>
+  <div class="row">
+    <div class="card"><h2>Embudo de captación</h2><div class="cdesc">Del detectado por IA al encargo firmado (últimos 30 días)</div><div id="funnel"></div></div>
+    <div class="card"><h2>Precio medio por barrio (€/m²)</h2><div class="cdesc">Base del modelo de valoración · Valencia 2026</div><div id="barchart"></div></div>
+  </div>
+  <div class="row">
+    <div class="card" style="flex:1.3"><h2>Impacto de la automatización</h2><div class="cdesc">Antes vs. con Mediterra IA</div><div id="impact"></div>
+      <div style="margin-top:12px;font-size:12.5px;color:var(--muted)">ROI estimado año 1: <b style="color:var(--gold)" id="roi"></b> · payback <span id="payback"></span>.</div></div>
+    <div class="card"><h2>Mix de leads (A/B/C)</h2><div class="cdesc">Distribución por tier de la bandeja viva</div><div id="tiers"></div></div>
+  </div>
+  <div class="row">
+    <div class="card" style="flex:1.25"><h2>Telefonista IA · Catastro</h2><div class="cdesc">La recepcionista IA localiza un inmueble y saca su informe oficial del Catastro (uso, superficie, año).</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+        <input id="cat-prov" value="VALENCIA" title="Provincia" style="width:130px;padding:10px 12px;border:1px solid var(--line);border-radius:9px;font-size:13px" />
+        <input id="cat-mun" value="VALENCIA" title="Municipio" style="width:130px;padding:10px 12px;border:1px solid var(--line);border-radius:9px;font-size:13px" />
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
+        <input id="cat-rc" placeholder="Referencia catastral (14 o 20 dígitos)" class="mono" style="flex:1;min-width:230px;padding:10px 12px;border:1px solid var(--line);border-radius:9px;font-size:13px" />
+        <button id="cat-btn" style="padding:10px 18px;border:0;border-radius:9px;background:var(--teal);color:#fff;font-weight:600;cursor:pointer">Consultar</button>
+      </div>
+      <div id="cat-out" style="font-size:13px"><span class="cdesc">Ejemplo: 5719501YJ2751H0001RD</span></div>
+    </div>
+    <div class="card"><h2>Recados de llamadas</h2><div class="cdesc">Mensajes que toma la telefonista IA cuando no hay nadie disponible.</div><div class="feed" id="recados"></div></div>
+  </div>
+  <div class="card"><h2>Actividad reciente</h2><div class="cdesc">Acciones registradas por la plataforma (captaciones, respuestas a leads, asignaciones…)</div><div class="feed" id="feed"></div></div>
+</div>
+<script>
+const $=s=>document.querySelector(s);
+const api=p=>fetch('/api'+p).then(r=>r.json());
+const eur=n=>'€'+Math.round(n).toLocaleString('es-ES');const eurk=n=>'€'+Math.round(n/1000).toLocaleString('es-ES')+'k';
+function kpi(lab,val,delta){return `<div class="kpi"><div class="lab">${lab}</div><div class="val">${val}</div><div class="delta">${delta}</div></div>`}
+const actColor={captacion:'#3a8f5b',lead_respuesta:'#0690C3',asignacion:'#b2964f',visita:'#34a8d6',llamada:'#c98a2b',valoracion:'#867f70',recado:'#7d5bbb',seed:'#8aa0a6'};
+async function load(){
+  const d=await api('/dashboard');const k=d.kpis;
+  $('#mode').textContent=d.mode==='inmovilla'?'Inmovilla conectado':'en vivo (simulado)';
+  $('#kpis').innerHTML=[
+    kpi('Captaciones / mes',k.captacionesMes,'▲ desde '+k.captacionesAntes+' sin IA'),
+    kpi('Tiempo respuesta lead',k.tiempoRespuesta,'▼ desde '+k.tiempoAntes),
+    kpi('Leads respondidos <5 min',k.pctResp+'%','objetivo > 85%'),
+    kpi('ROI estimado año 1',k.roi,'payback '+k.payback),
+  ].join('');
+  $('#roi').textContent=k.roi;$('#payback').textContent=k.payback;
+  const fmax=d.funnel[0][1];
+  $('#funnel').innerHTML=d.funnel.map(f=>`<div style="margin:9px 0"><div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:4px"><span>${f[0]}</span><span class="mono" style="color:var(--navy);font-weight:600">${f[1]}</span></div><div style="height:22px;border-radius:6px;background:var(--sand);overflow:hidden"><div style="height:100%;width:${Math.round(f[1]/fmax*100)}%;background:linear-gradient(90deg,var(--teal),var(--gold));border-radius:6px"></div></div></div>`).join('');
+  const bmax=d.barrios[0].ppm;
+  $('#barchart').innerHTML=d.barrios.map(b=>`<div style="display:flex;align-items:center;gap:9px;margin:5px 0;font-size:12px"><span style="width:150px;color:var(--muted)">${b.name}</span><div style="flex:1;height:14px;background:var(--sand);border-radius:4px;overflow:hidden"><div style="height:100%;width:${Math.round(b.ppm/bmax*100)}%;background:var(--teal);border-radius:4px"></div></div><span class="mono" style="width:60px;text-align:right;color:var(--navy)">${b.ppm}€</span></div>`).join('');
+  $('#impact').innerHTML='<table><thead><tr><th>Métrica</th><th>Antes</th><th>Con Mediterra IA</th><th>Mejora</th></tr></thead><tbody>'+d.impacto.map(r=>`<tr><td>${r[0]}</td><td style="color:var(--muted)">${r[1]}</td><td style="font-weight:700;color:var(--navy)">${r[2]}</td><td style="color:var(--good);font-weight:600">▲</td></tr>`).join('')+'</tbody></table>';
+  const tt=d.tiers,tot=(tt.A||0)+(tt.B||0)+(tt.C||0)||1;const tc={A:'#bb4d3e',B:'#0690C3',C:'#867f70'};
+  $('#tiers').innerHTML=['A','B','C'].map(t=>`<div style="margin:10px 0"><div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px"><span><b>Tier ${t}</b> · ${t==='A'?'caliente':t==='B'?'templado':'frío'}</span><span class="mono">${tt[t]||0}</span></div><div style="height:16px;border-radius:5px;background:var(--sand);overflow:hidden"><div style="height:100%;width:${Math.round((tt[t]||0)/tot*100)}%;background:${tc[t]};border-radius:5px"></div></div></div>`).join('');
+  $('#feed').innerHTML=d.actividad.map(a=>`<div class="fitem"><span class="fdot" style="background:${actColor[a.type]||'#8aa0a6'}"></span><div style="flex:1"><div>${a.message}</div><div class="ftime mono">${a.created_at} · ${a.type}</div></div></div>`).join('')||'<div class="cdesc">Sin actividad.</div>';
+  loadRecados();
+}
+async function loadRecados(){
+  try{
+    const {data}=await api('/recados');
+    $('#recados').innerHTML=(data&&data.length)?data.map(a=>`<div class="fitem"><span class="fdot" style="background:#7d5bbb"></span><div style="flex:1"><div>${a.message}</div><div class="ftime mono">${a.created_at||''}</div></div></div>`).join(''):'<div class="cdesc">Sin recados todavía.</div>';
+  }catch{}
+}
+async function buscarCatastro(){
+  const rc=$('#cat-rc').value.trim(),out=$('#cat-out');
+  if(!rc){out.innerHTML='<span class="cdesc">Escribe una referencia catastral.</span>';return;}
+  out.innerHTML='<span class="cdesc">Consultando el Catastro…</span>';
+  try{
+    const provincia=$('#cat-prov').value.trim(),municipio=$('#cat-mun').value.trim();
+    const r=await fetch('/api/catastro/por-referencia',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({provincia,municipio,rc})}).then(r=>r.json());
+    if(!r.ok){out.innerHTML=`<span style="color:var(--bad)">No encontrado: ${r.error||'sin datos'}</span>`;return;}
+    if(r.informe.tipo==='inmueble'){const i=r.informe;
+      out.innerHTML=`<div style="background:var(--sand);border-radius:10px;padding:14px"><div style="font-weight:600;color:var(--navy)">${i.localizacion||''}</div><div style="margin-top:8px;display:flex;gap:22px;flex-wrap:wrap"><span>Uso: <b>${i.uso||'—'}</b></span><span>Superficie: <b>${i.superficieConstruidaM2||'—'} m²</b></span><span>Año: <b>${i.antiguedad||'—'}</b></span></div><div class="mono" style="margin-top:8px;color:var(--muted);font-size:11.5px">RC ${i.referenciaCatastral} · fuente: Catastro</div></div>`;
+    }else{
+      out.innerHTML=`<div style="background:var(--sand);border-radius:10px;padding:14px">Es una finca con <b>${r.informe.numInmuebles}</b> inmuebles:${r.informe.unidades.slice(0,8).map(u=>`<div class="mono" style="font-size:11.5px;margin-top:5px">${u.referenciaCatastral} · ${u.direccion}</div>`).join('')}</div>`;
+    }
+  }catch{out.innerHTML='<span style="color:var(--bad)">Error de conexión.</span>';}
+}
+$('#cat-btn').onclick=buscarCatastro;
+$('#cat-rc').addEventListener('keydown',e=>{if(e.key==='Enter')buscarCatastro();});
+load();setInterval(load,8000);
+</script>
+</body>
+</html>

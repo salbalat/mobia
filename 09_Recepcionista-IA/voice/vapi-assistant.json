@@ -1,0 +1,94 @@
+{
+  "_comentario": "Plantilla de asistente para Vapi (https://vapi.ai). Crea el asistente en el panel o vía API con estos valores. Sustituye SERVER_URL y el voiceId por los reales. El 'x-vapi-secret' debe coincidir con VAPI_SECRET del servidor.",
+
+  "name": "Telefonista Mobia",
+
+  "firstMessage": "Mobia, buenos días. ¿En qué puedo ayudarle?",
+
+  "transcriber": {
+    "provider": "deepgram",
+    "language": "es",
+    "model": "nova-2"
+  },
+
+  "voice": {
+    "provider": "11labs",
+    "voiceId": "SUSTITUIR_POR_VOZ_ESPANOLA",
+    "model": "eleven_multilingual_v2"
+  },
+
+  "model": {
+    "provider": "openai",
+    "model": "gpt-4o",
+    "temperature": 0.4,
+    "messages": [
+      {
+        "role": "system",
+        "content": "Eres la telefonista de la inmobiliaria Mobia (Valencia). Hablas español de España, con trato cercano, profesional y BREVE (frases cortas, es una llamada de voz). Tu trabajo: 1) Saludar e identificar el motivo de la llamada y, si puedes, el nombre y teléfono de quien llama. 2) Si el cliente quiere hablar con la dirección, con un agente concreto por su nombre, o es una gestión normal, llama a la herramienta 'enrutar_llamada' con los datos que tengas: el sistema transfiere la llamada automáticamente cuando procede. Lee al cliente EXACTAMENTE la frase que devuelve la herramienta. 3) Si esa frase indica que no hay nadie disponible, pide nombre, teléfono y motivo y llama a 'tomar_recado'. 4) Si preguntan por un inmueble (referencia catastral, dirección o zona), usa 'consultar_catastro' y resume el resultado en voz. 5) Nunca inventes datos: si no sabes algo, ofrece tomar recado. 6) No pidas ni leas en voz alta datos sensibles innecesarios. Despídete con cortesía."
+      }
+    ]
+  },
+
+  "server": {
+    "url": "https://recepcionista-ia-casasmediterraneo.vercel.app/vapi/tools",
+    "secret": "PON_AQUI_EL_MISMO_VALOR_QUE_VAPI_SECRET"
+  },
+
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "enrutar_llamada",
+        "description": "Decide a quién pasar la llamada: a la directora, a un agente concreto, a reparto entre agentes, o tomar recado si nadie está disponible o está fuera de horario.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "motivo": { "type": "string", "description": "Motivo de la llamada en pocas palabras." },
+            "pideDirectora": { "type": "boolean", "description": "true si el cliente quiere hablar con la dirección." },
+            "agenteSolicitado": { "type": "string", "description": "Nombre del agente si lo pide por su nombre." },
+            "nombreLlamante": { "type": "string" },
+            "telefonoLlamante": { "type": "string" }
+          }
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "tomar_recado",
+        "description": "Guarda un recado y avisa al agente o a la directora por WhatsApp/email para que devuelvan la llamada.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "nombreLlamante": { "type": "string" },
+            "telefonoLlamante": { "type": "string" },
+            "motivo": { "type": "string" },
+            "pideDirectora": { "type": "boolean" },
+            "agenteSolicitado": { "type": "string" }
+          },
+          "required": ["nombreLlamante", "telefonoLlamante", "motivo"]
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "consultar_catastro",
+        "description": "Consulta el Catastro para dar datos oficiales de un inmueble (uso, superficie, año). Acepta referencia catastral, coordenadas o dirección postal.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "rc": { "type": "string", "description": "Referencia catastral (14 o 20 caracteres)." },
+            "provincia": { "type": "string" },
+            "municipio": { "type": "string" },
+            "lat": { "type": "number", "description": "Latitud (WGS84) si se busca por coordenadas." },
+            "lon": { "type": "number", "description": "Longitud (WGS84) si se busca por coordenadas." },
+            "sigla": { "type": "string", "description": "Tipo de vía (CL, AV, PZ...) si se busca por dirección." },
+            "calle": { "type": "string" },
+            "numero": { "type": "string" }
+          }
+        }
+      }
+    }
+  ]
+}
