@@ -1,0 +1,47 @@
+{
+  "_comentario": "Copia este archivo a agentes.json y pon los datos REALES. agentes.json está en .gitignore para no exponer los teléfonos del personal en el repositorio.",
+  "agencia": {
+    "nombre": "Casas del Mediterráneo",
+    "zonaHoraria": "Europe/Madrid",
+    "horario": {
+      "lunes":     [["09:30", "14:00"], ["16:30", "20:00"]],
+      "martes":    [["09:30", "14:00"], ["16:30", "20:00"]],
+      "miercoles": [["09:30", "14:00"], ["16:30", "20:00"]],
+      "jueves":    [["09:30", "14:00"], ["16:30", "20:00"]],
+      "viernes":   [["09:30", "14:00"], ["16:30", "19:00"]],
+      "sabado":    [["10:00", "13:30"]],
+      "domingo":   []
+    }
+  },
+  "directora": {
+    "nombre": "Directora",
+    "telefono": "+34600000000",
+    "email": "direccion@casasdelmediterraneo.es"
+  },
+  "agentes": [
+    {
+      "id": "agente1",
+      "nombre": "Agente 1",
+      "telefono": "+34600000001",
+      "email": "agente1@casasdelmediterraneo.es",
+      "activo": true,
+      "especialidades": ["venta", "obra nueva"],
+      "zonas": ["Valencia capital"]
+    },
+    {
+      "id": "agente2",
+      "nombre": "Agente 2",
+      "telefono": "+34600000002",
+      "email": "agente2@casasdelmediterraneo.es",
+      "activo": true,
+      "especialidades": ["alquiler", "segunda mano"],
+      "zonas": ["l'Horta", "Sagunto"]
+    }
+  ],
+  "reglas": {
+    "transferirADirectoraSiLoPide": true,
+    "transferirAlAgenteSolicitado": true,
+    "fueraDeHorario": "recado",
+    "sinAgentesDisponibles": "recado"
+  }
+}

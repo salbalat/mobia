@@ -1,0 +1,12 @@
+node_modules/
+.env
+.env.local
+.DS_Store
+~$*
+dist/
+build/
+.vercel/
+.next/
+# --- notas privadas de Claude Code en cada ordenador (aplicar-estructura) ---
+CLAUDE.local.md
+.claude/settings.local.json

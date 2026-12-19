@@ -1,0 +1,549 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mobia · Scouting</title>
+<link rel="icon" type="image/svg+xml" href="/mobia-icono.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --navy:#1c2b36;--navy2:#24394a;--teal:#0b78a8;--teal-soft:#2a9cc9;
+  --gold:#0f8a8f;--gold-soft:#c9d9e3;--cream:#ecdcc2;--sand:#e7eff4;--paper:#f5f8fa;
+  --ink:#1c2b36;--muted:#66808f;--line:#d6e2ea;--good:#3a8f5b;--warn:#c98a2b;--bad:#bb4d3e;
+  --card:#fff;--head:'Roboto','Helvetica Neue',Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--head);background:var(--paper);color:var(--ink);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
+h1,h2,h3{letter-spacing:-.01em}.mono{font-family:'JetBrains Mono',monospace}
+.app{display:grid;grid-template-columns:230px 1fr;min-height:100vh}
+.side{background:var(--navy);color:#dde9ef;padding:22px 16px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh}
+.brand{display:flex;flex-direction:column;gap:3px;padding:2px 6px 16px;border-bottom:1px solid rgba(255,255,255,.12);margin-bottom:12px}
+.brand .logobox{display:flex;align-items:center;margin-bottom:4px}.brand .logo-sub{display:block;font-size:11px;color:#a9c3d1;letter-spacing:.04em;margin-bottom:6px}
+.brand .logo-img{max-width:100%;max-height:42px;height:auto;display:block}
+.brand .logo{font-weight:700;font-size:15px;color:#fff;letter-spacing:.14em;text-transform:uppercase;line-height:1.25}
+.brand .tagline{display:flex;align-items:center;gap:6px;font-size:10.5px;color:var(--gold-soft);letter-spacing:.1em;text-transform:uppercase}
+.brand .tagline:before{content:"";width:16px;height:1px;background:var(--gold-soft);display:inline-block}
+.nav{display:flex;flex-direction:column;gap:3px;margin-top:6px}
+.nav button{all:unset;cursor:pointer;display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:9px;color:#c3d5df;font-weight:500;font-size:13.5px;transition:.15s;width:100%}
+.nav button:hover{background:rgba(255,255,255,.06);color:#fff}
+.nav button.on{background:var(--teal);color:#fff;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.nav .ico{width:18px;height:18px;flex:none}
+.nav a{text-decoration:none;display:block}
+.side .spacer{flex:1}
+.agent{display:flex;align-items:center;gap:10px;padding:10px;border-radius:10px;background:rgba(255,255,255,.05)}
+.avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--teal));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:600;font-size:13px;flex:none}
+.agent .nm{font-size:13px;color:#fff;font-weight:600}.agent .rl{font-size:11px;color:#a9c3d1}
+.main{padding:26px 32px 60px;max-width:1180px}
+.top{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:22px;flex-wrap:wrap;gap:12px}
+.top h1{font-size:34px;font-weight:600;color:var(--navy);line-height:1.1}
+.top .sub{color:var(--muted);font-size:13.5px;margin-top:2px;max-width:60ch}
+.top .date{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted);text-align:right}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:20px}
+.pill.live{background:rgba(47,143,91,.12);color:var(--good)}
+.pill.old{background:rgba(201,138,43,.14);color:var(--warn)}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--good)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 17px;position:relative;overflow:hidden}
+.kpi:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--gold)}
+.kpi .lab{font-size:11.5px;color:var(--muted);font-weight:500;text-transform:uppercase;letter-spacing:.5px}
+.kpi .val{font-size:30px;font-weight:700;color:var(--navy);margin-top:4px;line-height:1;letter-spacing:-.02em}
+.kpi .delta{font-size:12px;margin-top:5px;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin-bottom:18px}
+.nota{display:flex;gap:10px;padding:13px 16px;border-radius:12px;background:rgba(187,77,62,.07);border-left:3px solid var(--bad);margin-bottom:18px;font-size:13.5px}
+.nota.info{background:rgba(6,144,195,.07);border-left-color:var(--teal)}
+.nota b{color:var(--bad)}
+.nota.warn{background:rgba(201,138,43,.1);border-left-color:var(--warn)}.nota.warn b{color:var(--warn)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.chip{all:unset;cursor:pointer;font-size:12.5px;padding:6px 12px;border-radius:18px;border:1px solid var(--line);color:var(--muted);background:#fff;transition:.15s}
+.chip:hover{border-color:var(--teal);color:var(--teal)}
+.chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.chip:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+select{font-family:var(--head);font-size:12.5px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:18px;padding:6px 12px;cursor:pointer}
+.cuenta{margin-left:auto;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted)}
+.lista{display:flex;flex-direction:column;gap:9px}
+.opp{display:grid;grid-template-columns:76px 1fr auto;gap:16px;align-items:start;background:var(--card);
+  border:1px solid var(--line);border-left-width:3px;border-radius:12px;padding:14px 16px}
+.opp[data-c="revisar_ya"]{border-left-color:var(--bad)}
+.opp[data-c="oportunidad"]{border-left-color:var(--good)}
+.opp[data-c="a_vigilar"]{border-left-color:var(--warn)}
+.opp[data-c="captable"]{border-left-color:var(--teal)}
+.opp[data-c="captable"] .dif{color:var(--teal)}
+.dif{font-family:'JetBrains Mono',monospace;font-size:24px;font-weight:500;line-height:1.1;font-variant-numeric:tabular-nums}
+.opp[data-c="revisar_ya"] .dif{color:var(--bad)}
+.opp[data-c="oportunidad"] .dif{color:var(--good)}
+.opp[data-c="a_vigilar"] .dif{color:var(--warn)}
+.difl{font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-top:3px}
+.dir{font-weight:600;color:var(--navy)}
+.zona{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--teal);margin-top:1px}
+.fuente-tag{color:var(--muted);font-weight:600;letter-spacing:.05em}
+.cifras{display:flex;flex-wrap:wrap;gap:14px;margin-top:8px;font-family:'JetBrains Mono',monospace;font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.cifras b{color:var(--ink);font-weight:500}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.tag{font-size:11px;padding:2px 9px;border-radius:14px;background:var(--sand);color:var(--muted)}
+.tag.g{background:rgba(58,143,91,.12);color:var(--good)}
+.tag.w{background:rgba(201,138,43,.14);color:var(--warn)}
+.tag.b{background:rgba(187,77,62,.1);color:var(--bad)}
+.der{text-align:right;display:flex;flex-direction:column;gap:8px;align-items:flex-end}
+.ahorro{font-family:'JetBrains Mono',monospace;font-size:17px;font-weight:500;color:var(--navy);font-variant-numeric:tabular-nums}
+.ahorrol{font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+a.ver{font-size:12.5px;color:var(--teal);text-decoration:none;border:1px solid var(--line);border-radius:16px;padding:5px 12px;white-space:nowrap}
+a.ver:hover{border-color:var(--teal);background:rgba(6,144,195,.06)}
+button.acamp{font:inherit;font-size:12.5px;color:#fff;background:var(--teal);border:1px solid var(--teal);border-radius:16px;padding:5px 12px;white-space:nowrap;cursor:pointer}
+button.acamp:hover{background:#0577a1}
+.rep{font-size:11.5px;color:var(--muted);max-width:220px;text-align:right}.rep a{color:var(--teal)}
+.encamp{font-size:11.5px;color:var(--good);font-weight:500}
+.ciud{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 14px}
+.ciud .fila{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ciud .tit{font-family:var(--head);font-weight:600;font-size:13px;color:var(--navy);margin-right:4px}
+.ciud .cc{display:inline-flex;align-items:center;gap:6px;background:var(--sand);border-radius:16px;padding:5px 10px;font-size:12.5px}
+.ciud .cc button{border:0;background:none;cursor:pointer;color:var(--muted);font-size:13px;padding:0}
+.ciud .busca{position:relative}
+.ciud input{font:inherit;font-size:12.5px;border:1px solid var(--line);border-radius:16px;padding:6px 12px;width:220px}
+.ciud .sug{position:absolute;top:34px;left:0;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 6px 20px rgba(0,0,0,.08);z-index:20;min-width:260px;max-height:280px;overflow:auto;display:none}
+.ciud .sug.on{display:block}.ciud .sug div{padding:7px 12px;font-size:13px;cursor:pointer}.ciud .sug div:hover,.ciud .sug div.sel{background:var(--sand)}
+.ciud .sug small{color:var(--muted)}
+.ciud .guardar{font:inherit;font-weight:600;font-size:12.5px;background:var(--teal);color:#fff;border:0;border-radius:16px;padding:6px 14px;cursor:pointer}
+.ciud .guardar:disabled{opacity:.45;cursor:default}
+.ciud .nota2{font-size:12px;color:var(--muted);margin-top:8px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.35);display:none;align-items:center;justify-content:center;z-index:30;padding:16px}
+.modal.on{display:flex}.modal .box{background:#fff;border-radius:16px;padding:22px;width:440px;max-width:100%;position:relative}
+.modal h2{font-size:19px;color:var(--navy);margin-bottom:6px}.modal .x{position:absolute;top:12px;right:14px;border:0;background:none;font-size:18px;cursor:pointer;color:var(--muted)}
+.modal select{width:100%;font:inherit;padding:8px 10px;border-radius:10px;border:1px solid var(--line);margin:10px 0 14px}
+.modal .btn{font:inherit;font-weight:600;background:var(--teal);color:#fff;border:0;border-radius:10px;padding:9px 16px;cursor:pointer}
+.pie{margin-top:26px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px;max-width:78ch}
+.pie code{font-family:'JetBrains Mono',monospace;font-size:11.5px;background:var(--sand);padding:1px 5px;border-radius:4px}
+@media(max-width:900px){.app{grid-template-columns:1fr}.side{position:static;height:auto}.kpis{grid-template-columns:repeat(2,1fr)}
+  .opp{grid-template-columns:66px 1fr}.der{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:10px}}
+</style>
+<script src="/dentro.js"></script>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="brand">
+      <div class="logobox"><img class="logo-img" src="/mobia-logo-blanco.svg" alt="Mobia"></div>
+      <span class="tagline">Scouting</span>
+    </div>
+    <nav class="nav">
+      <button class="on"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/><path d="M8 11h6"/></svg>Scouting</button>
+      <a href="/"><button><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 12l5-3"/></svg>Workspace ↗</button></a>
+      <a id="navSeg" href="/seguridad.html" style="display:none"><button><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg>Seguridad y RGPD ↗</button></a>
+      <a id="navPanel" href="/direccion.html" style="display:none"><button><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 14l3-4 3 3 4-6"/></svg>Panel dirección ↗</button></a>
+    </nav>
+    <div class="spacer"></div>
+    <div class="agent"><div class="avatar" id="uAv">·</div><div style="flex:1"><div class="nm" id="uName">—</div><div class="rl" id="uRole">—</div></div><span title="Salir" onclick="logout()" style="cursor:pointer;color:#a9c3d1;font-size:18px">⏻</span></div>
+  </aside>
+
+  <main class="main">
+    <div class="top">
+      <div>
+        <h1>Scouting de oportunidades</h1>
+        <div class="sub" id="sub">Pisos en venta rastreados en los portales que lo permiten, con su precio frente a la mediana de su propio barrio.</div>
+      </div>
+      <div class="date"><span id="estado"></span><br><span id="cuando"></span></div>
+    </div>
+
+    <div class="ciud" id="ciud" style="display:none">
+      <div class="fila">
+        <span class="tit">📍 Ciudades del barrido</span>
+        <span id="ciudChips" class="fila"></span>
+        <span class="busca" id="ciudBusca" style="display:none"><input id="ciudIn" placeholder="Añadir ciudad o pueblo de España…" autocomplete="off" aria-label="Buscar ciudad"><div class="sug" id="ciudSug" role="listbox"></div></span>
+        <button class="guardar" id="ciudGuardar" style="display:none" disabled>Guardar</button>
+        <button class="guardar" id="barrerAhora" style="display:none;background:var(--navy)" title="El servidor empieza el barrido en menos de 2 minutos">🔄 Rastrear ahora</button>
+      </div>
+      <div class="nota2" id="ciudNota"></div>
+      <div class="nota2" id="barridoNota"></div>
+    </div>
+
+    <div id="kpis" class="kpis"></div>
+    <div id="avisos"></div>
+    <div id="notaModo" class="cuenta" style="margin:-4px 0 10px"></div>
+
+    <div class="filters">
+      <button class="chip on" data-c="todas">Todas</button>
+      <button class="chip" data-c="oportunidad">Oportunidad</button>
+      <button class="chip" data-c="revisar_ya">Revisar antes</button>
+      <button class="chip" data-c="a_vigilar">A vigilar</button>
+      <button class="chip" data-c="captable">Captables (particular)</button>
+      <button class="chip" data-c="precio_de_mercado" title="Piden lo que vale la zona">En mercado</button>
+      <button class="chip" data-c="caro" title="Piden por encima de la mediana de su barrio">Por encima</button>
+      <button class="chip" data-c="sin_referencia" title="Su barrio no tiene comparables suficientes: no se les pone precio de mercado">Sin comparables</button>
+      <span style="width:1px;height:22px;background:var(--line);margin:0 2px"></span>
+      <button class="chip on" data-an="particular" title="Anuncios publicados por el propietario: captables como encargo">Particulares</button>
+      <button class="chip" data-an="agencia" title="Anuncios de otras agencias">Agencias</button>
+      <button class="chip" data-an="todos">Todos</button>
+      <button class="chip" id="chNuevos" style="display:none" title="Particulares que no estaban en el barrido anterior">🔔 Nuevos</button>
+      <button class="chip" id="chBajan" style="display:none" title="Anuncios cuyo precio hemos visto bajar entre barridos">↓ Han bajado</button>
+      <button class="chip" id="chSinRep" style="display:none" title="Uno por grupo de posibles repetidos: primero el de particular, si no el más barato">Sin repetidos</button>
+      <select id="ciudad" style="display:none"><option value="">Todas las ciudades</option></select>
+      <select id="zona"><option value="">Todas las zonas</option></select>
+      <select id="orden">
+        <option value="dif">Mayor diferencia</option>
+        <option value="ahorro">Mayor ahorro</option>
+        <option value="precio">Menor precio</option>
+      </select>
+      <span class="cuenta" id="cuenta"></span>
+    </div>
+
+    <div id="avisoAn"></div>
+    <div class="lista" id="lista"></div>
+    <div class="pie" id="pie"></div>
+  </main>
+</div>
+
+<div class="modal" id="mACamp"><div class="box"><button class="x" onclick="cerrarACamp()" aria-label="Cerrar">✕</button><h2>Pasar a una campaña</h2>
+  <div style="color:var(--muted);font-size:13px" id="acAnuncio"></div>
+  <select id="acSel"></select>
+  <div style="display:flex;gap:10px;align-items:center"><button class="btn" id="acBtn" onclick="pasarACamp()">Añadir a la campaña</button><span id="acRes" style="font-size:13px;color:var(--muted)"></span></div>
+  <div style="color:var(--muted);font-size:12px;margin-top:12px">Entra sin datos de la persona: solo lo público del anuncio. Si el particular te da teléfono o correo, apúntalo en su ficha de Campañas.</div>
+</div></div>
+<script>
+const eur = n => n == null ? '—' : n.toLocaleString('es-ES') + ' €';
+const esc = s => String(s??'').replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const cap = s => s ? s.charAt(0).toUpperCase() + s.slice(1) : '';
+const ETIQ = {revisar_ya:'Revisar antes', oportunidad:'Oportunidad', a_vigilar:'A vigilar', captable:'Particular · captable', precio_de_mercado:'En precio de mercado', caro:'Por encima del mercado', sin_referencia:'Sin comparables en su barrio'};
+let D = null, filtro = 'todas', zona = '', orden = 'dif', ciudad = '';
+// Ciudades (18-12): cualquier municipio de España. Anuncios de barridos antiguos = Valencia.
+const ciudadDe = o => o.ciudad || (D.ciudades && D.ciudades.length === 1 ? D.ciudades[0].nombre : 'Valencia');
+// Alertas diarias (04-10): particulares que no estaban en el barrido anterior.
+let NUEVOS = new Set(), soloNuevos = false;
+// Del anuncio a la campaña (07-10): url → campañas en las que ya está.
+let EN_CAMP = {}, A_CAMP = null;
+// Historial de precio y posibles repetidos (07-10): lo visto en nuestros barridos.
+let HIST = {}, REP = {}, soloBajan = false, sinRepetidos = false; const OCULTOS = new Set();
+const fCorta = iso => new Date(iso).toLocaleDateString('es-ES',{day:'numeric',month:'short'});
+// Salvador (22-sep): particulares preferentemente; agencias como opción.
+let filtroAn = 'particular';
+
+function logout(){ fetch('/api/logout',{method:'POST'}).finally(()=>location.href='/login.html') }
+
+function tags(o){
+  const t = [];
+  if (o.clase === 'revisar_ya') t.push(['b','comprobar cargas y estado']);
+  if ((o.marcas||[]).includes('nuda_propiedad')) t.push(['b','nuda propiedad']);
+  if (o.dentro_del_rango) t.push(['','dentro del rango de la zona']);
+  const h = HIST[o.url];
+  if (h && h.cambio_eur < 0) t.push(['w', '↓ bajó ' + eur(-h.cambio_eur) + ' (' + h.cambio_pct.toLocaleString('es-ES') + ' %) desde el ' + fCorta(h.desde_precio)]);
+  else if (h && h.cambio_eur > 0) t.push(['', '↑ subió ' + eur(h.cambio_eur) + ' (+' + h.cambio_pct.toLocaleString('es-ES') + ' %) desde el ' + fCorta(h.desde_precio)]);
+  if (h && h.veces > 1) t.push(['', 'visto desde el ' + fCorta(h.primera_vez)]);
+  if (NUEVOS.has(o.url)) t.push(['g','🔔 nuevo']);
+  if (o.anunciante === 'particular') t.push(['g','particular']); else if (o.anunciante === 'agencia') t.push(['','agencia']);
+  if (o.ha_bajado) t.push(['w', o.precio_inicial ? 'bajó desde ' + eur(o.precio_inicial) : 'ha bajado']);
+  if (o.dias_en_mercado >= 120) t.push(['w', o.dias_en_mercado + ' días publicado']);
+  if (o.estado) t.push(['', o.estado.replace('_',' ')]);
+  if (o.habitaciones) t.push(['', o.habitaciones + ' hab']);
+  t.push(['', o.portal]);
+  t.push(['', o.comparables_zona + ' comparables']);
+  return t.map(([k,x]) => '<span class="tag ' + k + '">' + x + '</span>').join('');
+}
+
+function pinta(){
+  let v = D.data.filter(o => (filtro === 'todas' || o.clase === filtro) && (!zona || o.zona === zona) && (!ciudad || ciudadDe(o) === ciudad)
+    && (filtroAn === 'todos' || (filtroAn === 'particular' ? o.anunciante === 'particular' : o.anunciante !== 'particular'))
+    && (!soloNuevos || NUEVOS.has(o.url))
+    && (!soloBajan || (HIST[o.url] && HIST[o.url].cambio_eur < 0))
+    && (!sinRepetidos || !OCULTOS.has(o.url)));
+  v.sort((a,b) => orden === 'ahorro' ? b.ahorro_eur - a.ahorro_eur
+    : orden === 'precio' ? a.precio_pedido - b.precio_pedido
+    : (b.diferencia_pct ?? -999) - (a.diferencia_pct ?? -999));
+  // Viendo «Todos», los particulares van primero: son los captables.
+  if (filtroAn === 'todos') v.sort((a,b) => (b.anunciante === 'particular') - (a.anunciante === 'particular'));
+  const nPart = D.data.filter(o => o.anunciante === 'particular').length;
+  const nota = document.getElementById('notaModo');
+  if (nota) nota.textContent = D.modo === 'todos'
+    ? 'Radar completo: están todos los anuncios del barrido, también los que piden precio de mercado o más. A los de barrios sin comparables suficientes no se les pone precio de mercado.'
+    : '';
+  document.getElementById('cuenta').textContent = v.length + (v.length === 1 ? ' inmueble' : ' inmuebles') + ` · ${nPart} de particular en la tanda`;
+  const av = document.getElementById('avisoAn');
+  if (av) av.innerHTML = (filtroAn === 'particular' && !v.length)
+    ? '<div class="nota warn"><span>⚠</span><span><b>En esta tanda no hay anuncios de particular</b> que estén por debajo del mercado de su zona (los portales rastreados los marcan poco: fotocasa y pisos.com lo dicen; habitaclia no). Pulsa «Agencias» o «Todos» para ver el resto.</span></div>' : '';
+  document.getElementById('lista').innerHTML = v.map(o => `
+    <article class="opp" data-c="${o.clase}">
+      <div><div class="dif">${o.diferencia_pct==null?'—':o.diferencia_pct+'%'}</div><div class="difl">${ETIQ[o.clase]||o.clase}</div></div>
+      <div>
+        <div class="dir">${o.direccion || 'Sin dirección en el anuncio'}</div>
+        <div class="zona">${(D.ciudades||[]).length > 1 ? esc(ciudadDe(o)) + (o.zona ? ' · ' : '') : ''}${cap(o.zona)} <span class="fuente-tag" title="portal de donde viene el anuncio">· de ${esc(o.portal||"?")}${o.anunciante==="particular"?" · particular":o.anunciante==="agencia"?" · agencia":""}</span></div>
+        <div class="cifras">
+          <span>Piden <b>${eur(o.precio_pedido)}</b></span>
+          <span>Mercado <b>${o.precio_mercado==null?'sin comparables en su zona':eur(o.precio_mercado)}</b></span>
+          <span>${o.m2 == null ? "—" : o.m2} m²</span>
+          <span>${o.precio_m2!=null?o.precio_m2.toLocaleString('es-ES'):'—'}${o.mercado_m2!=null?' vs '+o.mercado_m2.toLocaleString('es-ES'):''} €/m²</span>
+        </div>
+        <div class="tags">${tags(o)}</div>
+      </div>
+      <div class="der">
+        <div><div class="ahorrol">Diferencia</div><div class="ahorro">${o.ahorro_eur==null?'—':eur(o.ahorro_eur)}</div></div>
+        ${o.url ? `<a class="ver" href="${o.url}" target="_blank" rel="noopener">Ver anuncio →</a>` : ''}
+        ${REP[o.url] ? `<span class="rep">posible repetido: también en ${REP[o.url].map(x => `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.portal||'otro')}</a>`).join(', ')}</span>` : ''}
+        ${o.anunciante === 'particular' && o.url ? (EN_CAMP[o.url] ? `<span class="encamp">✓ en campaña «${esc(EN_CAMP[o.url].join('», «'))}»</span>` : `<button class="acamp" data-url="${esc(o.url)}">＋ A campaña</button>`) : ''}
+      </div>
+    </article>`).join('') || '<div class="card" style="color:var(--muted)">Nada con esos filtros.</div>';
+}
+
+function cerrarACamp(){ document.getElementById('mACamp').classList.remove('on'); A_CAMP = null; }
+async function abrirACamp(url){
+  A_CAMP = D.data.find(o => o.url === url); if (!A_CAMP) return;
+  document.getElementById('acAnuncio').textContent = (A_CAMP.direccion || 'Sin dirección') + ' · ' + cap(A_CAMP.zona) + ' · ' + eur(A_CAMP.precio_pedido);
+  document.getElementById('acRes').textContent = ''; document.getElementById('acBtn').disabled = false;
+  const sel = document.getElementById('acSel'); sel.innerHTML = '<option value="nueva">＋ Nueva campaña de captación</option>';
+  try {
+    const cs = ((await (await fetch('/api/campanas')).json()).data || []).filter(c => c.estado !== 'cerrada');
+    sel.innerHTML += cs.map(c => `<option value="${c.id}">${esc(c.nombre)}</option>`).join('');
+    if (cs.length) sel.value = String(cs[0].id);
+  } catch {}
+  document.getElementById('mACamp').classList.add('on');
+}
+async function pasarACamp(){
+  if (!A_CAMP) return; const v = document.getElementById('acSel').value; const b = document.getElementById('acBtn'); b.disabled = true;
+  const r = await fetch('/api/scouting/a-campana', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(v === 'nueva' ? { url: A_CAMP.url, nueva: true } : { url: A_CAMP.url, campana_id: Number(v) }) });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) { document.getElementById('acRes').textContent = 'No se ha añadido: ' + (j.error || r.status); b.disabled = false; return; }
+  document.getElementById('acRes').textContent = (j.nuevo ? 'Añadido a «' : 'Ya estaba en «') + j.campana.nombre + '»';
+  (EN_CAMP[A_CAMP.url] ||= []).includes(j.campana.nombre) || EN_CAMP[A_CAMP.url].push(j.campana.nombre);
+  pinta(); setTimeout(cerrarACamp, 1400);
+}
+document.addEventListener('click', (e) => { const b = e.target.closest('button.acamp'); if (b) abrirACamp(b.dataset.url); });
+
+
+/* ---------- Ciudades del barrido (18-12): cualquier municipio de España ----------
+   Dirección elige; el resto ve cuáles son. El barrido corre en el servidor cada mañana:
+   una ciudad añadida hoy sale en la lista mañana. */
+async function iniciarCiudades(user){
+  const caja = document.getElementById('ciud');
+  let E;
+  try { const r = await fetch('/api/scouting/ciudades'); if (!r.ok) return; E = await r.json(); } catch { return; }
+  caja.style.display = '';
+  const puede = user.role === 'direccion';
+  let elegidas = E.ciudades.slice(), guardadas = E.ciudades.map(c => c.ine).join(',');
+  const enBarrido = new Set(((E.barrido && E.barrido.ciudades) || []).map(c => c.nombre));
+  const nombre = c => c.castellano || c.nombre;
+  const chips = document.getElementById('ciudChips'), inp = document.getElementById('ciudIn'),
+        sug = document.getElementById('ciudSug'), btn = document.getElementById('ciudGuardar'), nota = document.getElementById('ciudNota');
+  if (puede) { document.getElementById('ciudBusca').style.display = ''; btn.style.display = ''; }
+  const notaBase = () => {
+    const faltan = elegidas.filter(c => !enBarrido.has(nombre(c))).map(nombre);
+    return (faltan.length ? '🕖 ' + faltan.join(', ') + (faltan.length === 1 ? ' entrará' : ' entrarán') + ' en el próximo barrido (a las 7:00, o ya con «Rastrear ahora»). ' : '')
+      + (puede ? `Hasta ${E.max} ciudades; cada una alarga el barrido unos 10 minutos.` : 'Las elige dirección.');
+  };
+  const pintaC = () => {
+    chips.innerHTML = elegidas.map(c => `<span class="cc" title="${esc(c.provincia_castellano || c.provincia)}${c.capital ? ' · capital' : ''}">${esc(nombre(c))}${enBarrido.has(nombre(c)) ? '' : ' <small>· pendiente</small>'}${puede && elegidas.length > 1 ? ` <button data-q="${c.ine}" aria-label="Quitar ${esc(nombre(c))}">✕</button>` : ''}</span>`).join('');
+    btn.disabled = elegidas.map(c => c.ine).join(',') === guardadas;
+    inp.disabled = elegidas.length >= E.max;
+    inp.placeholder = elegidas.length >= E.max ? `Máximo ${E.max} ciudades` : 'Añadir ciudad o pueblo de España…';
+    nota.textContent = notaBase();
+  };
+  chips.addEventListener('click', e => { const q = e.target.dataset.q; if (!q) return; elegidas = elegidas.filter(c => c.ine !== q); pintaC(); });
+  let lista = [], marca = -1, t = null;
+  const pintaSug = () => {
+    sug.innerHTML = lista.length ? lista.map((c, i) => `<div role="option" data-i="${i}" class="${i === marca ? 'sel' : ''}">${esc(nombre(c))}${c.castellano && c.castellano !== c.nombre ? ' <small>(' + esc(c.nombre) + ')</small>' : ''} <small>· ${esc(c.provincia_castellano || c.provincia)}${c.capital ? ' · capital' : ''}</small></div>`).join('')
+      : '<div style="cursor:default;color:var(--muted)">Ningún municipio con ese nombre</div>';
+    sug.classList.add('on');
+  };
+  const elegir = c => {
+    if (c && !elegidas.some(x => x.ine === c.ine) && elegidas.length < E.max) elegidas.push(c);
+    inp.value = ''; lista = []; sug.classList.remove('on'); pintaC(); inp.focus();
+  };
+  inp.addEventListener('input', () => {
+    clearTimeout(t); const q = inp.value.trim();
+    if (q.length < 2) { sug.classList.remove('on'); return; }
+    t = setTimeout(async () => {
+      try { lista = (await (await fetch('/api/scouting/municipios?q=' + encodeURIComponent(q))).json()).data || []; } catch { lista = []; }
+      marca = lista.length ? 0 : -1; pintaSug();
+    }, 180);
+  });
+  inp.addEventListener('keydown', e => {
+    if (!sug.classList.contains('on')) return;
+    if (e.key === 'ArrowDown') { marca = Math.min(marca + 1, lista.length - 1); pintaSug(); e.preventDefault(); }
+    else if (e.key === 'ArrowUp') { marca = Math.max(marca - 1, 0); pintaSug(); e.preventDefault(); }
+    else if (e.key === 'Enter') { elegir(lista[marca]); e.preventDefault(); }
+    else if (e.key === 'Escape') sug.classList.remove('on');
+  });
+  sug.addEventListener('mousedown', e => { const d = e.target.closest('[data-i]'); if (d) { elegir(lista[+d.dataset.i]); e.preventDefault(); } });
+  inp.addEventListener('blur', () => setTimeout(() => sug.classList.remove('on'), 120));
+  btn.addEventListener('click', async () => {
+    btn.disabled = true; nota.textContent = 'Guardando…';
+    try {
+      const r = await fetch('/api/scouting/ciudades', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ciudades: elegidas.map(c => c.ine) }) });
+      const j = await r.json();
+      if (!r.ok) { nota.textContent = '⚠ ' + (j.error || 'No se pudo guardar.'); btn.disabled = false; return; }
+      elegidas = j.ciudades; guardadas = elegidas.map(c => c.ine).join(',');
+      pintaC(); nota.textContent = '✓ Guardado. ' + notaBase();
+    } catch { nota.textContent = '⚠ No se pudo guardar (sin conexión).'; btn.disabled = false; }
+  });
+  pintaC();
+}
+
+/* ---------- Rastrear ahora (18-12): el barrido cuando se quiera, no solo a las 7:00 ----------
+   La app solo deja la petición; el servidor de casa la recoge en menos de 2 minutos y barre al
+   ritmo de siempre (unos 10 minutos por ciudad). Al terminar, la lista se recarga sola. */
+async function iniciarBarrido(user){
+  const btn = document.getElementById('barrerAhora'), nota = document.getElementById('barridoNota');
+  const hora = iso => new Date(iso).toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
+  const dia = iso => { const d = new Date(iso), h = new Date(); return d.toDateString() === h.toDateString() ? 'hoy' : d.toLocaleDateString('es-ES', { day: 'numeric', month: 'short' }); };
+  let t = null, estabaActivo = false;
+  const pinta = e => {
+    const activo = e.pendiente || e.en_marcha;
+    btn.disabled = activo;
+    btn.textContent = e.en_marcha ? '⏳ Rastreando…' : e.pendiente ? '⏳ Pedido' : '🔄 Rastrear ahora';
+    const u = e.ultimo;
+    nota.textContent = e.en_marcha ? `Barrido en marcha desde las ${hora(e.desde)}. Tarda unos 10 minutos por ciudad; la lista se actualiza sola al terminar.`
+      : e.pendiente ? 'Barrido pedido. El servidor de casa lo empieza en menos de 2 minutos (tiene que estar encendido).'
+      : u ? `Último barrido: ${dia(u.terminado)} a las ${hora(u.terminado)}${u.ok ? '' : ' · ⚠ no terminó bien' + (u.nota ? ': ' + u.nota : '')}.` : '';
+    if (estabaActivo && !activo) location.reload();   // terminó: traer el barrido nuevo
+    estabaActivo = activo;
+    clearTimeout(t); if (activo) t = setTimeout(mirar, 20000);
+  };
+  const mirar = async () => { try { const r = await fetch('/api/scouting/barrido'); if (r.ok) pinta(await r.json()); } catch {} };
+  if (user.role === 'direccion') btn.style.display = '';
+  btn.addEventListener('click', async () => {
+    btn.disabled = true;
+    try {
+      const r = await fetch('/api/scouting/barrido', { method: 'POST' });
+      const j = await r.json();
+      if (!r.ok) { nota.textContent = '⚠ ' + (j.error || 'No se pudo pedir el barrido.'); btn.disabled = false; return; }
+      pinta(j);
+    } catch { nota.textContent = '⚠ No se pudo pedir el barrido (sin conexión).'; btn.disabled = false; }
+  });
+  mirar();
+}
+
+(async () => {
+  const meR = await fetch('/api/me');
+  if (!meR.ok) { location.href = '/login.html'; return; }
+  const { user } = await meR.json();
+  document.getElementById('uName').textContent = user.name;
+  document.getElementById('uRole').textContent = user.role === 'direccion' ? 'Dirección' : 'Agente';
+  document.getElementById('uAv').textContent = (user.name || '·').charAt(0).toUpperCase();
+  if (user.role === 'direccion') { document.getElementById('navPanel').style.display = 'block'; document.getElementById('navSeg').style.display = 'block'; }
+
+  iniciarCiudades(user);
+  iniciarBarrido(user);
+  D = await (await fetch('/api/scouting')).json();
+
+  if (D.status !== 'ok') {
+    document.getElementById('estado').innerHTML = '<span class="pill old">sin datos</span>';
+    document.getElementById('avisos').innerHTML =
+      '<div class="nota warn"><span>⚠</span><span><b>Todavía no hay ningún rastreo.</b> ' + D.nota + '</span></div>';
+    document.getElementById('lista').innerHTML = '';
+    return;
+  }
+
+  window.pintaKpis = () => {
+  const f = new Date(D.generado);
+  document.getElementById('estado').innerHTML = D.caducado
+    ? '<span class="pill old">datos de hace ' + D.antiguedad_dias + ' días</span>'
+    : '<span class="pill live"><span class="dot"></span>al día</span>';
+  document.getElementById('cuando').textContent =
+    f.toLocaleDateString('es-ES',{day:'numeric',month:'short'}) + ' · ' +
+    f.toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'});
+
+  // Subtítulo con los portales REALES de esta tanda, no una lista escrita a mano que se queda vieja.
+  const portales = [...new Set(D.data.map(o => o.portal).filter(Boolean))].sort();
+  const sub = document.getElementById('sub');
+  if (sub && portales.length) sub.textContent = (D.modo === 'todos'
+      ? 'Todos los pisos en venta del último barrido, con su precio frente a la mediana de su propio barrio.'
+      : 'Pisos publicados por debajo del precio mediano de su propio barrio.')
+    + ' Rastreado en ' + (portales.length > 1 ? portales.slice(0, -1).join(', ') + ' y ' + portales.at(-1) : portales[0]) + '.';
+
+  // Los KPIs siguen al filtro de anunciante: con «Particulares» (por defecto) cuentan solo particulares.
+  const kpiBase = D.data.filter(o => filtroAn === 'todos' || (filtroAn === 'particular' ? o.anunciante === 'particular' : o.anunciante !== 'particular'));
+  const ahorro = kpiBase.reduce((a,o) => a + (o.ahorro_eur||0), 0);
+  const nPartTotal = D.data.filter(o => o.anunciante==='particular').length;
+  const nOport = kpiBase.filter(o => o.clase === 'oportunidad').length;
+  const cs = D.ciudades || [];
+  const medC = ciudad ? (cs.find(c => c.nombre === ciudad) || { nombre: ciudad })
+    : cs.length > 1 ? { nombre: 'ciudad', mediana_m2: null, varias: true }
+    : { nombre: (cs[0] && cs[0].nombre) || 'ciudad', mediana_m2: D.mediana_m2 };
+  document.getElementById('kpis').innerHTML = `
+    <div class="kpi"><div class="lab">${filtroAn==='particular'?'Particulares':filtroAn==='agencia'?'De agencia':'Total'}</div><div class="val">${kpiBase.length}</div><div class="delta">de ${D.universo} anuncios revisados</div></div>
+    <div class="kpi"><div class="lab">Bajo mercado</div><div class="val">${kpiBase.filter(o=>o.diferencia_pct!=null && o.diferencia_pct>=7).length}</div><div class="delta">con comparables de su zona</div></div>
+    <div class="kpi"><div class="lab">Diferencia total</div><div class="val">${Math.round(ahorro/1000).toLocaleString('es-ES')}k €</div><div class="delta">frente al mercado de cada zona</div></div>
+    <div class="kpi"><div class="lab">Mediana ${esc(medC.nombre || 'ciudad')}</div><div class="val">${medC.mediana_m2 == null ? '—' : medC.mediana_m2.toLocaleString('es-ES')}</div><div class="delta">${medC.varias ? 'elige una ciudad para ver la suya' : '€/m²' + (D.prima_reformado ? ' · prima reformado ×' + D.prima_reformado : '')}</div></div>`;
+  };
+  window.pintaKpis();
+
+  const nRojas = D.data.filter(o => o.clase === 'revisar_ya').length;
+  document.getElementById('avisos').innerHTML =
+    (D.caducado ? '<div class="nota warn"><span>⚠</span><span><b>Datos de hace ' + D.antiguedad_dias +
+      ' días.</b> Vuelve a lanzar el rastreo antes de llamar a nadie: los anuncios cambian.</span></div>' : '') +
+    '<div class="nota"><span>⚠</span><span><b>Lo muy barato casi siempre tiene motivo.</b> ' +
+    nRojas + ' de estos inmuebles bajan más del 25 % de su zona y van marcados en rojo: ' +
+    'antes de llamar hay que comprobar cargas, ocupación, nuda propiedad y estado real.</span></div>';
+
+  try { EN_CAMP = await (await fetch('/api/scouting/en-campanas')).json(); } catch {}
+  try {
+    const H = await (await fetch('/api/scouting/historial')).json();
+    if (H.status === 'ok') {
+      HIST = H.por_url; REP = H.repetidos;
+      // «Sin repetidos»: de cada grupo se queda uno (particular primero; si no, el más barato).
+      const porUrl = Object.fromEntries(D.data.map(o => [o.url, o]));
+      const vistos = new Set();
+      for (const u of Object.keys(REP)) {
+        if (vistos.has(u)) continue;
+        const g = [u, ...REP[u].map(x => x.url)].filter(x => porUrl[x]); g.forEach(x => vistos.add(x));
+        g.sort((a, b) => (porUrl[b].anunciante === 'particular') - (porUrl[a].anunciante === 'particular') || porUrl[a].precio_pedido - porUrl[b].precio_pedido);
+        g.slice(1).forEach(x => OCULTOS.add(x));
+      }
+      const nB = Object.values(HIST).filter(x => x.cambio_eur < 0).length;
+      const cb = document.getElementById('chBajan'); cb.style.display = ''; cb.textContent = '↓ Han bajado (' + nB + ')';
+      cb.addEventListener('click', () => { soloBajan = !soloBajan; cb.classList.toggle('on', soloBajan); pinta(); });
+      const cr = document.getElementById('chSinRep'); cr.style.display = ''; cr.textContent = 'Sin repetidos (−' + OCULTOS.size + ')';
+      cr.addEventListener('click', () => { sinRepetidos = !sinRepetidos; cr.classList.toggle('on', sinRepetidos); pinta(); });
+    }
+  } catch {}
+  try {
+    const N = await (await fetch('/api/scouting/nuevos')).json();
+    if (N.status === 'ok') {
+      NUEVOS = new Set(N.urls);
+      const ch = document.getElementById('chNuevos');
+      ch.style.display = ''; ch.textContent = '🔔 Nuevos (' + N.n_nuevos + ')';
+      ch.addEventListener('click', () => { soloNuevos = !soloNuevos; ch.classList.toggle('on', soloNuevos); pinta(); });
+      // Desde el Panel de dirección: /scouting.html?nuevos=1 abre ya filtrado por los nuevos.
+      if (new URLSearchParams(location.search).get('nuevos') === '1') { soloNuevos = true; ch.classList.add('on'); }
+      const desde = N.anterior_generado ? new Date(N.anterior_generado).toLocaleDateString('es-ES',{day:'numeric',month:'short'}) : null;
+      document.getElementById('avisos').insertAdjacentHTML('afterbegin', N.n_nuevos
+        ? '<div class="nota info"><span>🔔</span><span><b>' + N.n_nuevos + (N.n_nuevos === 1 ? ' particular nuevo' : ' particulares nuevos') + '</b> desde el barrido' + (desde ? ' del ' + desde : ' anterior') + '. Pulsa «Nuevos» para ver solo esos.</span></div>'
+        : '<div class="nota info"><span>🔔</span><span>' + (N.nota || 'Sin particulares nuevos respecto al barrido anterior.') + '</span></div>');
+    }
+  } catch {}
+
+  const sel = document.getElementById('zona');
+  const pintaZonas = () => {
+    const zs = [...new Set(D.data.filter(o => !ciudad || ciudadDe(o) === ciudad).map(o => o.zona).filter(Boolean))].sort();
+    sel.innerHTML = '<option value="">Todas las zonas</option>' + zs.map(z => `<option value="${esc(z)}">${esc(cap(z))}</option>`).join('');
+    if (!zs.includes(zona)) zona = ''; sel.value = zona;
+  };
+  pintaZonas();
+  const selC = document.getElementById('ciudad');
+  const nombresC = [...new Set([...(D.ciudades || []).map(c => c.nombre), ...D.data.map(ciudadDe)])];
+  if (nombresC.length > 1) {
+    selC.style.display = '';
+    selC.innerHTML += nombresC.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
+    selC.addEventListener('change', e => { ciudad = e.target.value; pintaZonas(); window.pintaKpis(); pinta(); });
+  }
+
+  document.getElementById('pie').innerHTML = D.aviso +
+    ' Mínimo 3 comparables por barrio; sin muestra suficiente el inmueble no se evalúa. ' +
+    'El rastreo corre en el servidor cada mañana a las 7:00 (o cuando dirección pulsa «Rastrear ahora»), respetando el robots.txt de cada portal.';
+
+  document.querySelectorAll('.chip[data-an]').forEach(b => b.addEventListener('click', () => {
+    filtroAn = b.dataset.an;
+    document.querySelectorAll('.chip[data-an]').forEach(x => x.classList.toggle('on', x === b));
+    window.pintaKpis();   // los KPIs cuentan lo que se está mirando, no lo de la carga inicial
+    pinta();
+  }));
+  document.querySelectorAll('.chip[data-c]').forEach(b => b.addEventListener('click', () => {
+    filtro = b.dataset.c;
+    document.querySelectorAll('.chip[data-c]').forEach(x => x.classList.toggle('on', x === b));
+    pinta();
+  }));
+  sel.addEventListener('change', e => { zona = e.target.value; pinta(); });
+  document.getElementById('orden').addEventListener('change', e => { orden = e.target.value; pinta(); });
+  pinta();
+})();
+</script>
+</body>
+</html>

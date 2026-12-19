@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mobia · Vídeo Instagram</title>
+<link rel="icon" type="image/svg+xml" href="/mobia-icono.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+:root{--navy:#1c2b36;--navy2:#24394a;--teal:#0b78a8;--teal-soft:#2a9cc9;--gold:#0f8a8f;--gold-soft:#c9d9e3;--cream:#ecdcc2;--sand:#e7eff4;--paper:#f5f8fa;--ink:#1c2b36;--muted:#66808f;--line:#d6e2ea;--good:#3a8f5b;--warn:#c98a2b;--bad:#bb4d3e;--card:#fff;--head:'Roboto','Helvetica Neue',Helvetica,Arial,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--head);background:var(--paper);color:var(--ink);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
+h1,h2,h3{letter-spacing:-.01em}.mono{font-family:'JetBrains Mono',monospace}
+.app{display:grid;grid-template-columns:230px 1fr;min-height:100vh}
+.side{background:var(--navy);color:#dde9ef;padding:22px 16px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh}
+.brand{display:flex;flex-direction:column;gap:3px;padding:2px 6px 16px;border-bottom:1px solid rgba(255,255,255,.12);margin-bottom:12px}
+.brand .logobox{display:flex;align-items:center;margin-bottom:4px}.brand .logo-sub{display:block;font-size:11px;color:#a9c3d1;letter-spacing:.04em;margin-bottom:6px}
+.brand .logo-img{max-width:100%;max-height:42px;display:block}
+.brand .logo{font-weight:700;font-size:15px;color:#fff;letter-spacing:.14em;text-transform:uppercase;display:none}
+.brand .tagline{display:flex;align-items:center;gap:6px;font-size:10.5px;color:var(--gold-soft);letter-spacing:.1em;text-transform:uppercase}
+.brand .tagline:before{content:"";width:16px;height:1px;background:var(--gold-soft)}
+.nav{display:flex;flex-direction:column;gap:3px;margin-top:6px}
+.nav button{all:unset;cursor:pointer;display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:9px;color:#c3d5df;font-weight:500;font-size:13.5px;width:100%;transition:.15s}
+.nav button:hover{background:rgba(255,255,255,.06);color:#fff}.nav button.on{background:var(--teal);color:#fff;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.nav .ico{width:18px;height:18px;flex:none}.nav a{text-decoration:none;display:block}
+.side .spacer{flex:1}
+.agent{display:flex;align-items:center;gap:10px;padding:10px;border-radius:10px;background:rgba(255,255,255,.05)}
+.avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--teal));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:600;font-size:13px;flex:none}
+.agent .nm{font-size:13px;color:#fff;font-weight:600}.agent .rl{font-size:11px;color:#a9c3d1}
+.main{padding:26px 32px 60px;max-width:1500px}
+.top{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:18px;flex-wrap:wrap;gap:12px}
+.top h1{font-size:34px;font-weight:600;color:var(--navy);line-height:1.1}.top .sub{color:var(--muted);font-size:13.5px;margin-top:2px;max-width:64ch}
+.btn{all:unset;cursor:pointer;font-size:13px;font-weight:600;padding:8px 14px;border-radius:9px;background:var(--teal);color:#fff;transition:.15s;white-space:nowrap}
+.btn:hover{background:var(--teal-soft)}.btn.sec{background:#fff;color:var(--ink);border:1px solid var(--line)}.btn.sec:hover{border-color:var(--teal);color:var(--teal)}
+.btn.sm{padding:5px 10px;font-size:12px}.btn:disabled{opacity:.5;cursor:default}
+.btn:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.barra{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
+select,input[type=text],input[type=date],textarea{font-family:var(--head);font-size:13px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:9px;padding:7px 11px}
+textarea{width:100%;min-height:90px;resize:vertical}
+.fuentes{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.fuente{display:inline-flex;align-items:center;gap:7px;font-size:12px;padding:5px 11px;border-radius:18px;background:#fff;border:1px solid var(--line);color:var(--muted)}
+.fuente .d{width:7px;height:7px;border-radius:50%;background:var(--warn)}.fuente.ok .d{background:var(--good)}.fuente.ko .d{background:var(--bad)}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:18px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 15px;position:relative;overflow:hidden}
+.kpi:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--gold)}
+.kpi .lab{font-size:11px;color:var(--muted);font-weight:500;text-transform:uppercase;letter-spacing:.5px}.kpi .val{font-size:26px;font-weight:700;color:var(--navy);margin-top:3px;line-height:1}.kpi .delta{font-size:11.5px;margin-top:4px;color:var(--muted)}
+.nota{display:flex;gap:10px;padding:11px 14px;border-radius:12px;background:rgba(201,138,43,.1);border-left:3px solid var(--warn);margin-bottom:14px;font-size:13px}
+.nota.info{background:rgba(6,144,195,.07);border-left-color:var(--teal)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{all:unset;cursor:pointer;font-size:12px;padding:5px 11px;border-radius:16px;border:1px solid var(--line);color:var(--muted);background:#fff}
+.chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}.chip:hover{border-color:var(--teal)}
+.campo{margin-bottom:12px}.campo label{display:block;font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:4px;font-weight:600}
+.rejilla{display:grid;grid-template-columns:380px 1fr;gap:18px;align-items:start}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.card h2{font-size:16px;color:var(--navy);margin-bottom:10px}
+.dos{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}.dos input{width:100%}
+.lista{max-height:260px;overflow:auto;border:1px solid var(--line);border-radius:10px}
+.fila{padding:8px 11px;border-bottom:1px solid var(--line);cursor:pointer;font-size:13px}.fila:hover{background:var(--sand)}.fila.on{background:var(--navy);color:#fff}
+.fila .m{font-size:11.5px;opacity:.75}
+.piezas{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+.pieza{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.pieza .red{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--gold);font-weight:700}
+.pieza pre{white-space:pre-wrap;font-family:var(--head);font-size:13.5px;line-height:1.55;background:var(--paper);border-radius:10px;padding:10px 12px;margin:0}
+.pieza .tags{font-size:12.5px;color:var(--teal)}
+.vacio{color:var(--muted);text-align:center;padding:60px 20px}
+@media(max-width:1000px){.app{grid-template-columns:1fr}.side{position:static;height:auto}.rejilla{grid-template-columns:1fr}}
+.fotos{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+.fotos .f{position:relative;aspect-ratio:9/16;border-radius:8px;overflow:hidden;background:var(--sand);border:1px solid var(--line)}
+.fotos .f img{width:100%;height:100%;object-fit:cover;display:block}
+.fotos .f button{all:unset;cursor:pointer;position:absolute;top:3px;right:3px;background:rgba(0,0,0,.6);color:#fff;border-radius:50%;width:20px;height:20px;font-size:12px;text-align:center;line-height:20px}
+.fotos .f .n{position:absolute;left:4px;bottom:3px;color:#fff;font-size:11px;font-weight:700;text-shadow:0 1px 3px #000}
+.lienzo{display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap}
+.lienzo canvas,.lienzo video{width:300px;aspect-ratio:9/16;border-radius:14px;background:#111;display:block;box-shadow:0 6px 24px rgba(0,0,0,.18)}
+.barra-prog{height:6px;background:var(--line);border-radius:4px;overflow:hidden;margin:10px 0}.barra-prog div{height:100%;width:0;background:var(--teal);transition:width .2s}
+</style>
+<script src="/dentro.js"></script>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="brand">
+      <div class="logobox"><img class="logo-img" src="/mobia-logo-blanco.svg" alt="Mobia"></div>
+      <span class="tagline">Vídeo</span>
+    </div>
+    <nav class="nav">
+      <button class="on"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="M16 10l5-3v10l-5-3z"/></svg>Vídeo para Instagram</button>
+      <a href="/redes.html"><button><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>Fichas para redes ↗</button></a>
+      <a href="/"><button><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 12l5-3"/></svg>Workspace ↗</button></a>
+    </nav>
+    <div class="spacer"></div>
+    <div class="agent"><div class="avatar" id="uAv">·</div><div style="flex:1"><div class="nm" id="uName">—</div><div class="rl" id="uRole">—</div></div><span title="Salir" onclick="logout()" style="cursor:pointer;color:#a9c3d1;font-size:18px">⏻</span></div>
+  </aside>
+  <main class="main">
+    <div class="top">
+      <div><h1>Vídeo para Instagram</h1><div class="sub">Elige un inmueble, sube sus fotos y se monta un vídeo vertical (Reel, 1080×1920) con el precio, los datos y la referencia. Todo se hace en tu ordenador: las fotos no se suben a ningún sitio y aquí no se publica nada. Descárgalo, revísalo y súbelo tú.</div></div>
+    </div>
+    <div id="nota" class="nota info" style="display:none"></div>
+    <div class="rejilla">
+      <div class="card">
+        <h2>1 · Inmueble</h2>
+        <input type="text" id="q" placeholder="buscar referencia, barrio o tipo" oninput="pintaLista()" style="width:100%;margin-bottom:8px">
+        <div class="lista" id="lista"><div class="vacio" style="padding:20px">Cargando cartera…</div></div>
+        <h2 style="margin-top:16px">2 · Lo que la cartera no dice</h2>
+        <div class="campo"><label>Operación</label><div class="chips" id="op"></div></div>
+        <div class="campo dos"><div><label>Habitaciones</label><input id="hab" type="text" inputmode="numeric"></div><div><label>Baños</label><input id="banos" type="text" inputmode="numeric"></div><div><label>m² (cartera)</label><input id="m2" type="text" disabled></div></div>
+        <div class="campo"><label>Lo que tiene (sale una cosa en cada foto)</label><div class="chips" id="rasgos"></div></div>
+        <div class="campo"><label>Texto del final (opcional)</label><input id="contacto" type="text" placeholder="p. ej. el teléfono o la web de la agencia" style="width:100%"></div>
+        <h2>3 · Fotos</h2>
+        <div class="campo"><input id="archivos" type="file" accept="image/*" multiple onchange="anadirFotos(this.files)"><div class="fotos" id="fotos"></div><div class="sub" style="font-size:12px;color:var(--muted);margin-top:6px">Entre 3 y 12 fotos, en el orden en que salen. La primera es la portada.</div></div>
+        <div class="campo dos" style="grid-template-columns:1fr 1fr"><div><label>Segundos por foto</label><select id="seg"><option>2</option><option selected>3</option><option>4</option></select></div><div><label>Música (opcional)</label><input id="musica" type="file" accept="audio/*" style="width:100%;font-size:11px"></div></div>
+        <div class="sub" style="font-size:12px;color:var(--muted);margin-bottom:12px">La música la pones tú: usa una que tengas derecho a usar. Sin música, el vídeo sale mudo y en Instagram le puedes añadir una de su biblioteca.</div>
+        <button class="btn" id="bGen" onclick="montar()" disabled>Montar vídeo</button>
+      </div>
+      <div id="salida"><div class="card vacio">Elige un inmueble, añade al menos 3 fotos y pulsa «Montar vídeo».</div></div>
+    </div>
+  </main>
+</div>
+<script>
+const esc = s => String(s??'').replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function logout(){ fetch('/api/logout',{method:'POST'}).finally(()=>location.href='/login.html') }
+const RASGOS = ['Terraza','Reformado','Piscina','Garaje','Vistas al mar','Luminoso','Ascensor','Aire acondicionado','Obra nueva','Trastero','Primera línea de playa','Céntrico'];
+const W = 1080, H = 1920, FPS = 30, FIN = 3, FUNDIDO = 0.6, MAXF = 12;
+let cartera = [], elegido = null, fotos = [], montando = false, urlVideo = null;
+const eur = n => Number(n)>0 ? Math.round(n).toLocaleString('es-ES')+' €' : '';
+function chips(id, items, multi, on){
+  const el = document.getElementById(id);
+  el.innerHTML = items.map(([v,t]) => `<button class="chip${on.includes(v)?' on':''}" data-v="${esc(v)}">${esc(t)}</button>`).join('');
+  el.onclick = e => { const b = e.target.closest('.chip'); if(!b) return; if(!multi) el.querySelectorAll('.chip').forEach(x=>x.classList.remove('on')); b.classList.toggle('on', multi ? !b.classList.contains('on') : true); };
+}
+const valores = id => [...document.querySelectorAll('#'+id+' .chip.on')].map(b=>b.dataset.v);
+function pintaLista(){
+  const q = document.getElementById('q').value.toLowerCase();
+  const fil = cartera.filter(p => !q || [p.ref,p.barrio,p.tipo].join(' ').toLowerCase().includes(q));
+  document.getElementById('lista').innerHTML = fil.length ? fil.map(p => `<div class="fila${elegido&&elegido.ref===p.ref?' on':''}" onclick="elegir('${esc(p.ref)}')"><b>${esc(p.ref)}</b> · ${esc(p.tipo)} en ${esc(p.barrio)}<div class="m">${p.m2||'—'} m² · ${eur(p.price)||'sin precio'}</div></div>`).join('') : '<div class="vacio" style="padding:20px">Nada con ese filtro.</div>';
+}
+function listo(){ document.getElementById('bGen').disabled = montando || !elegido || fotos.length < 3; }
+function elegir(ref){ elegido = cartera.find(p=>p.ref===ref); document.getElementById('m2').value = elegido.m2||''; pintaLista(); listo(); }
+
+/* ---------- Fotos: se quedan en el navegador (URL local), no se envían ---------- */
+function cargaImg(file){ return new Promise((ok, ko) => { const url = URL.createObjectURL(file); const im = new Image(); im.onload = () => ok({ url, im }); im.onerror = () => { URL.revokeObjectURL(url); ko(new Error(file.name)); }; im.src = url; }); }
+async function anadirFotos(lista){
+  const malas = [];
+  for (const f of [...lista]) { if (fotos.length >= MAXF) break; try { fotos.push(await cargaImg(f)); } catch(e) { malas.push(e.message); } }
+  document.getElementById('archivos').value = '';
+  if (malas.length) aviso('No se pudieron abrir: ' + malas.join(', '));
+  pintaFotos(); listo();
+}
+function quitaFoto(i){ URL.revokeObjectURL(fotos[i].url); fotos.splice(i,1); pintaFotos(); listo(); }
+function mueve(i){ if(i<=0) return; [fotos[i-1],fotos[i]]=[fotos[i],fotos[i-1]]; pintaFotos(); }
+function pintaFotos(){
+  document.getElementById('fotos').innerHTML = fotos.map((f,i) => `<div class="f"><img src="${f.url}" alt="" ${i?`onclick="mueve(${i})" title="Pulsa para adelantarla" style="cursor:pointer"`:''}><button onclick="quitaFoto(${i})" title="Quitar">×</button><span class="n">${i+1}</span></div>`).join('');
+}
+function aviso(t){ const n = document.getElementById('nota'); n.style.display = t ? '' : 'none'; n.textContent = t || ''; }
+
+/* ---------- Guion: solo datos de la cartera y lo que marca el agente ---------- */
+function guion(){
+  const op = valores('op')[0] || 'venta';
+  const hab = document.getElementById('hab').value.trim(), banos = document.getElementById('banos').value.trim();
+  const datos = [hab && hab + ' hab.', banos && banos + (banos === '1' ? ' baño' : ' baños'), Number(elegido.m2) > 0 && elegido.m2 + ' m²'].filter(Boolean).join(' · ');
+  const precio = eur(elegido.price);
+  const titulo = `${elegido.tipo || 'Vivienda'} ${op === 'alquiler' ? 'en alquiler' : 'en venta'}`;
+  const textos = [...valores('rasgos')];
+  if (datos) textos.unshift(datos);
+  return { titulo, barrio: elegido.barrio || '', precio: precio ? (op === 'alquiler' ? precio + '/mes' : precio) : '', textos, ref: elegido.ref, contacto: document.getElementById('contacto').value.trim() };
+}
+
+/* ---------- Dibujo ---------- */
+const suave = t => t<0?0:t>1?1:t*t*(3-2*t);
+function cubre(ctx, im, z, dx, dy){
+  const s = Math.max(W/im.width, H/im.height) * z, w = im.width*s, h = im.height*s;
+  ctx.drawImage(im, (W-w)/2 + dx*(w-W)/2, (H-h)/2 + dy*(h-H)/2, w, h);
+}
+function texto(ctx, t, x, y, px, peso, color, max){
+  ctx.font = `${peso} ${px}px Roboto, Helvetica, Arial, sans-serif`;
+  while (max && ctx.measureText(t).width > max && px > 30) { px -= 4; ctx.font = `${peso} ${px}px Roboto, Helvetica, Arial, sans-serif`; }
+  ctx.fillStyle = color; ctx.fillText(t, x, y);
+}
+function rotulo(ctx, g, i, a){
+  ctx.save(); ctx.globalAlpha = a;
+  const grad = ctx.createLinearGradient(0, H*0.55, 0, H); grad.addColorStop(0,'rgba(0,0,0,0)'); grad.addColorStop(1,'rgba(0,0,0,.75)');
+  ctx.fillStyle = grad; ctx.fillRect(0, H*0.55, W, H*0.45);
+  ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+  const x = 80, sube = (1-a)*30;
+  if (i === 0) {
+    ctx.fillStyle = '#0f8a8f'; ctx.fillRect(x, H-470+sube, 90, 6);
+    texto(ctx, g.titulo, x, H-380+sube, 76, 700, '#fff', W-160);
+    if (g.barrio) texto(ctx, g.barrio, x, H-300+sube, 52, 400, '#c9d9e3', W-160);
+    if (g.precio) texto(ctx, g.precio, x, H-190+sube, 92, 900, '#fff', W-160);
+  } else {
+    const t = g.textos[(i-1) % Math.max(g.textos.length,1)];
+    if (t && i-1 < g.textos.length) { ctx.fillStyle = '#0f8a8f'; ctx.fillRect(x, H-300+sube, 90, 6); texto(ctx, t, x, H-200+sube, 72, 700, '#fff', W-160); }
+  }
+  ctx.font = '500 30px Roboto, Helvetica, Arial, sans-serif'; ctx.fillStyle = 'rgba(255,255,255,.85)'; ctx.textAlign = 'right';
+  ctx.fillText('MOBIA', W-60, 110);
+  ctx.restore();
+}
+function cierre(ctx, g, a){
+  ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = '#1c2b36'; ctx.fillRect(0,0,W,H);
+  ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+  ctx.fillStyle = '#0f8a8f'; ctx.fillRect(W/2-60, H/2-260, 120, 6);
+  texto(ctx, 'MOBIA', W/2, H/2-60, 110, 700, '#fff', W-120);
+  texto(ctx, 'Ref. ' + g.ref, W/2, H/2+90, 48, 400, '#c9d9e3');
+  if (g.precio) texto(ctx, g.precio, W/2, H/2+190, 64, 700, '#fff');
+  texto(ctx, g.contacto || 'Pide información', W/2, H/2+330, 46, 500, '#2a9cc9', W-120);
+  ctx.restore();
+}
+// Fotograma en el segundo t
+function pinta(ctx, g, t, seg){
+  const n = fotos.length, total = n*seg + FIN;
+  ctx.fillStyle = '#000'; ctx.fillRect(0,0,W,H);
+  const i = Math.min(n-1, Math.floor(t/seg));
+  const dibujaFoto = (k, alpha) => {
+    const loc = (t - k*seg) / seg, z = 1.06 + 0.10*Math.min(Math.max(loc,0),1.3);
+    const dir = k % 2 ? -1 : 1;
+    ctx.save(); ctx.globalAlpha = alpha; cubre(ctx, fotos[k].im, z, dir*0.5*(loc-0.5), 0); ctx.restore();
+    rotulo(ctx, g, k, alpha * suave((t - k*seg)/0.5));
+  };
+  dibujaFoto(i, 1);
+  const enFundido = (i+1)*seg - t;
+  if (i+1 < n && enFundido < FUNDIDO) dibujaFoto(i+1, suave(1 - enFundido/FUNDIDO));
+  if (t > n*seg - FUNDIDO) cierre(ctx, g, suave((t - (n*seg - FUNDIDO))/FUNDIDO));
+  return total;
+}
+
+/* ---------- Grabación (en tiempo real, en el navegador) ---------- */
+function formato(){
+  const tipos = ['video/mp4;codecs=avc1.42E01E,mp4a.40.2','video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'];
+  return tipos.find(x => window.MediaRecorder && MediaRecorder.isTypeSupported(x)) || '';
+}
+async function montar(){
+  if (montando || !elegido || fotos.length < 3) return;
+  const tipo = formato();
+  if (!window.MediaRecorder || !tipo) { aviso('Este navegador no puede grabar vídeo. Prueba con Chrome, Edge o Safari actualizados.'); return; }
+  montando = true; listo(); aviso('');
+  const b = document.getElementById('bGen'); b.textContent = 'Montando…';
+  const seg = Number(document.getElementById('seg').value) || 3, g = guion(), total = fotos.length*seg + FIN;
+  const salida = document.getElementById('salida');
+  salida.innerHTML = `<div class="card"><h2>Montando el vídeo…</h2><div class="sub" style="color:var(--muted);font-size:13px">Tarda lo mismo que dura el vídeo (${Math.round(total)} s). No cambies de pestaña mientras tanto.</div><div class="barra-prog"><div id="prog"></div></div><div class="lienzo"><canvas id="cv" width="${W}" height="${H}"></canvas></div></div>`;
+  try { await document.fonts.ready; } catch {}
+  const cv = document.getElementById('cv'), ctx = cv.getContext('2d');
+  pinta(ctx, g, 0, seg);
+  const stream = cv.captureStream(FPS);
+  let audio = null;
+  const mus = document.getElementById('musica').files[0];
+  if (mus) {
+    try {
+      const ac = new (window.AudioContext || window.webkitAudioContext)();
+      const buf = await ac.decodeAudioData(await mus.arrayBuffer());
+      const src = ac.createBufferSource(); src.buffer = buf; src.loop = true;
+      const gain = ac.createGain(), dest = ac.createMediaStreamDestination();
+      src.connect(gain).connect(dest);
+      gain.gain.setValueAtTime(1, ac.currentTime); gain.gain.setValueAtTime(1, ac.currentTime + total - 1.5); gain.gain.linearRampToValueAtTime(0, ac.currentTime + total);
+      dest.stream.getAudioTracks().forEach(tr => stream.addTrack(tr));
+      audio = { ac, src };
+    } catch (e) { aviso('No se pudo leer la música; el vídeo saldrá mudo.'); }
+  }
+  const trozos = [], rec = new MediaRecorder(stream, { mimeType: tipo, videoBitsPerSecond: 8_000_000 });
+  rec.ondataavailable = e => e.data.size && trozos.push(e.data);
+  const fin = new Promise(r => rec.onstop = r);
+  rec.start(500); if (audio) audio.src.start();
+  const t0 = performance.now();
+  await new Promise(hecho => {
+    const paso = () => {
+      const t = (performance.now() - t0) / 1000;
+      pinta(ctx, g, Math.min(t, total), seg);
+      document.getElementById('prog').style.width = Math.min(100, t/total*100) + '%';
+      if (t < total) requestAnimationFrame(paso); else hecho();
+    };
+    requestAnimationFrame(paso);
+  });
+  rec.stop(); await fin;
+  if (audio) { try { audio.src.stop(); audio.ac.close(); } catch {} }
+  stream.getTracks().forEach(tr => tr.stop());
+  const ext = tipo.startsWith('video/mp4') ? 'mp4' : 'webm';
+  if (urlVideo) URL.revokeObjectURL(urlVideo);
+  const blob = new Blob(trozos, { type: tipo.split(';')[0] });
+  urlVideo = URL.createObjectURL(blob);
+  const nombre = `reel-${(g.ref||'inmueble').replace(/[^\w-]+/g,'')}.${ext}`;
+  salida.innerHTML = `<div class="card"><h2>Vídeo listo</h2>
+    <div class="nota info">${ext === 'mp4' ? 'Vídeo en MP4, listo para subir a Instagram como Reel.' : 'Este navegador lo guarda en WebM, que Instagram no siempre acepta. Para sacarlo en MP4, móntalo con Chrome o Edge actualizados, o con Safari.'} Revísalo antes de publicarlo.</div>
+    <div class="lienzo"><video id="vid" src="${urlVideo}" controls playsinline></video>
+    <div><p style="margin-bottom:10px">${esc(g.titulo)}${g.barrio?' · '+esc(g.barrio):''}<br><span style="color:var(--muted)">${fotos.length} fotos · ${Math.round(total)} s · ${(blob.size/1048576).toFixed(1)} MB</span></p>
+    <a class="btn" href="${urlVideo}" download="${nombre}">Descargar vídeo</a></div></div></div>`;
+  montando = false; b.textContent = 'Montar vídeo'; listo();
+}
+
+(async () => {
+  const meR = await fetch('/api/me'); if(!meR.ok){ location.href='/login.html'; return; }
+  const { user } = await meR.json();
+  document.getElementById('uName').textContent = user.name; document.getElementById('uRole').textContent = user.role === 'direccion' ? 'Dirección' : 'Agente';
+  document.getElementById('uAv').textContent = (user.name||'·').split(' ').map(x=>x[0]).join('').slice(0,2);
+  chips('op', [['venta','Venta'],['alquiler','Alquiler']], false, ['venta']);
+  chips('rasgos', RASGOS.map(x=>[x,x]), true, []);
+  if (!formato()) aviso('Este navegador no puede grabar vídeo. Prueba con Chrome, Edge o Safari actualizados.');
+  const car = await fetch('/api/properties').then(r=>r.json());
+  cartera = car.data || []; pintaLista();
+})();
+</script>
+</body>
+</html>

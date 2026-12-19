@@ -1,0 +1,20 @@
+{
+  "name": "recepcionista-ia-casasdelmediterraneo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Telefonista IA que contesta llamadas de la inmobiliaria, las redistribuye a los agentes o a la directora, y consulta el Catastro.",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "express-rate-limit": "^7.4.0",
+    "helmet": "^7.1.0"
+  }
+}

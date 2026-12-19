@@ -1,0 +1,162 @@
+{
+  "name": "Mediterra IA — Respuesta a leads <5 min",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "lead-portal",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "node-webhook",
+      "name": "Webhook · Lead de portal",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [240, 320],
+      "webhookId": "mediterra-lead-portal",
+      "notes": "Conectar aquí los webhooks de Idealista / Fotocasa / Habitaclia / web propia. Payload esperado: nombre, telefono, email, ref, zona, presupuesto, mensaje, source."
+    },
+    {
+      "parameters": {
+        "jsCode": "// Normaliza el lead, calcula el scoring A/B/C y prepara los payloads.\n// (Misma lógica que src/scoring.js de la plataforma.)\nconst inp = $input.first().json.body || $input.first().json;\nconst budget = Number(inp.presupuesto || inp.budget || 0);\nconst price  = Number(inp.precio || inp.price || budget || 0);\nconst canal  = inp.source || inp.canal || 'Portal';\n\nconst sBudget = price && budget >= price*0.95 ? 28 : price && budget >= price*0.85 ? 16 : 8;\nconst sZone   = inp.zona ? 16 : 10;\nconst sType   = 12;\nconst sUrg    = /urge|cuanto antes|inmediat|esta semana/i.test(inp.mensaje||inp.message||'') ? 16 : 6;\nconst sChan   = canal==='Web propia' ? 14 : canal==='Habitaclia' ? 8 : 11;\nconst raw = sBudget+sZone+sType+sUrg+sChan;\nconst tier = raw>=72 ? 'A' : raw>=52 ? 'B' : 'C';\n\nconst first = (inp.nombre||inp.first||inp.contact_firstname||'').split(' ')[0] || 'hola';\nconst ref   = inp.ref || inp.cod_ofer || '';\nconst zona  = inp.zona || inp.barrio || '';\nconst telefono = (inp.telefono||inp.contact_mobile||inp.contact_phone||'').replace(/\\s+/g,'');\n\n// Plantilla WhatsApp (AI Act: identifica atención automatizada + paso a humano).\nconst reply = `Hola ${first}, soy del equipo de Casas del Mediterráneo.\\n`+\n  `Gracias por tu interés en ${ref}${zona?` (${zona})`:''}. Sigue disponible.\\n`+\n  `¿Te viene bien que te enseñe esta u otras similares esta semana?\\n`+\n  `Reserva tu visita aquí: https://calendly.com/casasmediterraneo\\n`+\n  `— Atención inicial asistida por IA; respóndeme y te atiende una persona.`;\n\nreturn [{ json: { ...inp, first, telefono, ref, zona, canal, budget, tier, score: raw, reply, sla_minutos: 5 } }];"
+      },
+      "id": "node-score",
+      "name": "Scoring A/B/C + plantilla",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [480, 320]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://procesos.inmovilla.com/api/v1/clientes/",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "Token", "value": "={{ $env.INMOVILLA_TOKEN }}" },
+            { "name": "Content-Type", "value": "application/json" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={ \"nombre\": \"{{ $json.first }}\", \"telefono1\": \"{{ $json.telefono }}\", \"email\": \"{{ $json.email || '' }}\", \"origen\": \"{{ $json.canal }}\" }",
+        "options": {}
+      },
+      "id": "node-inmo-cliente",
+      "name": "Inmovilla · Alta contacto",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [720, 220],
+      "notes": "Crea/actualiza el contacto. El token vive en la variable de entorno INMOVILLA_TOKEN de n8n."
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://procesos.inmovilla.com/api/v1/demandas/",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "Token", "value": "={{ $env.INMOVILLA_TOKEN }}" },
+            { "name": "Content-Type", "value": "application/json" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={ \"cod_cli\": \"{{ $json.cod_cli || $node['Inmovilla · Alta contacto'].json.cod_cli }}\", \"zona\": \"{{ $json.zona }}\", \"precio_max\": {{ $json.budget }}, \"inmueble_interes\": \"{{ $json.ref }}\" }",
+        "options": {}
+      },
+      "id": "node-inmo-demanda",
+      "name": "Inmovilla · Demanda",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [960, 220]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://graph.facebook.com/v20.0/{{ $env.WHATSAPP_PHONE_ID }}/messages",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "Authorization", "value": "=Bearer {{ $env.WHATSAPP_TOKEN }}" },
+            { "name": "Content-Type", "value": "application/json" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={ \"messaging_product\": \"whatsapp\", \"to\": \"{{ $json.telefono }}\", \"type\": \"text\", \"text\": { \"body\": {{ JSON.stringify($json.reply) }} } }",
+        "options": {}
+      },
+      "id": "node-whatsapp",
+      "name": "WhatsApp · Respuesta <5 min",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [960, 420],
+      "notes": "WhatsApp Business Cloud API. Requiere plantilla aprobada para iniciar conversación fuera de la ventana de 24 h."
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://procesos.inmovilla.com/api/v1/seguimientos/",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "Token", "value": "={{ $env.INMOVILLA_TOKEN }}" },
+            { "name": "Content-Type", "value": "application/json" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={ \"cod_cli\": \"{{ $node['Inmovilla · Alta contacto'].json.cod_cli }}\", \"tipo\": \"nota\", \"texto\": \"Respuesta automática <5 min enviada por WhatsApp (Mediterra IA). Tier {{ $json.tier }}.\" }",
+        "options": {}
+      },
+      "id": "node-inmo-seg",
+      "name": "Inmovilla · Seguimiento",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1200, 420]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": { "caseSensitive": true, "version": 2 },
+          "conditions": [
+            { "leftValue": "={{ $json.tier }}", "rightValue": "A", "operator": { "type": "string", "operation": "equals" } }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "node-if-a",
+      "name": "¿Tier A (caliente)?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [1200, 220]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={ \"ok\": true, \"tier\": \"{{ $json.tier }}\", \"score\": {{ $json.score }}, \"mensaje\": \"Lead atendido en <5 min\" }",
+        "options": {}
+      },
+      "id": "node-respond",
+      "name": "Responder al portal",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [1440, 320]
+    }
+  ],
+  "connections": {
+    "Webhook · Lead de portal": { "main": [[{ "node": "Scoring A/B/C + plantilla", "type": "main", "index": 0 }]] },
+    "Scoring A/B/C + plantilla": { "main": [[{ "node": "Inmovilla · Alta contacto", "type": "main", "index": 0 }, { "node": "WhatsApp · Respuesta <5 min", "type": "main", "index": 0 }]] },
+    "Inmovilla · Alta contacto": { "main": [[{ "node": "Inmovilla · Demanda", "type": "main", "index": 0 }]] },
+    "Inmovilla · Demanda": { "main": [[{ "node": "¿Tier A (caliente)?", "type": "main", "index": 0 }]] },
+    "WhatsApp · Respuesta <5 min": { "main": [[{ "node": "Inmovilla · Seguimiento", "type": "main", "index": 0 }]] },
+    "Inmovilla · Seguimiento": { "main": [[{ "node": "Responder al portal", "type": "main", "index": 0 }]] },
+    "¿Tier A (caliente)?": { "main": [[], []] }
+  },
+  "settings": { "executionOrder": "v1" },
+  "active": false,
+  "pinData": {},
+  "meta": { "templatecredsSetupCompleted": false, "description": "Webhook portal → scoring A/B/C → WhatsApp <5 min + alta en Inmovilla (contacto, demanda, seguimiento). Casas del Mediterráneo." }
+}
