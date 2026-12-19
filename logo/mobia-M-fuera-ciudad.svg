@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 160" width="480" height="160">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4338CA"/>
+      <stop offset="1" stop-color="#0E7490"/>
+    </linearGradient>
+  </defs>
+  <rect width="480" height="160" fill="#FFFFFF"/>
+  <!-- cuadro degradado con una ciudad de noche: edificios y ventanas encendidas -->
+  <rect x="40" y="36" width="88" height="88" rx="22" fill="url(#g)"/>
+  <g fill="#FFFFFF" fill-opacity="0.85">
+    <rect x="50" y="90" width="9" height="26"/>
+    <rect x="61" y="76" width="11" height="40"/>
+    <rect x="74" y="96" width="9" height="20"/>
+    <rect x="85" y="68" width="12" height="48"/>
+    <rect x="99" y="86" width="9" height="30"/>
+  </g>
+  <g fill="#67E8F9">
+    <rect x="54" y="98" width="2.5" height="2.5"/>
+    <rect x="65" y="84" width="2.5" height="2.5"/>
+    <rect x="65" y="100" width="2.5" height="2.5"/>
+    <rect x="78" y="104" width="2.5" height="2.5"/>
+    <rect x="89" y="76" width="2.5" height="2.5"/>
+    <rect x="95" y="76" width="2.5" height="2.5"/>
+    <rect x="89" y="90" width="2.5" height="2.5"/>
+    <rect x="95" y="90" width="2.5" height="2.5"/>
+    <rect x="89" y="104" width="2.5" height="2.5"/>
+    <rect x="95" y="104" width="2.5" height="2.5"/>
+    <rect x="103" y="94" width="2.5" height="2.5"/>
+  </g>
+  <!-- M fuera del cuadro, como parte del nombre -->
+  <text x="144" y="104" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="54" font-weight="600" letter-spacing="-1.2" fill="#0F172A">Mobia</text>
+</svg>

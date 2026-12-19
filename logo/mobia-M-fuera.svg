@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 160" width="480" height="160">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4338CA"/>
+      <stop offset="1" stop-color="#0E7490"/>
+    </linearGradient>
+  </defs>
+  <rect width="480" height="160" fill="#FFFFFF"/>
+  <!-- cuadro sin letra, con punto de acento -->
+  <rect x="40" y="36" width="88" height="88" rx="22" fill="url(#g)"/>
+  <circle cx="84" cy="80" r="10" fill="#67E8F9"/>
+  <!-- M fuera del cuadro, como parte del nombre -->
+  <text x="144" y="104" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="54" font-weight="600" letter-spacing="-1.2" fill="#0F172A">Mobia</text>
+</svg>

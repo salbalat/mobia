@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 160" width="480" height="160">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4338CA"/>
+      <stop offset="1" stop-color="#0E7490"/>
+    </linearGradient>
+  </defs>
+  <rect width="480" height="160" fill="#FFFFFF"/>
+  <!-- cuadro degradado con una ciudad de noche: seis edificios y ventanas encendidas -->
+  <rect x="40" y="36" width="88" height="88" rx="22" fill="url(#g)"/>
+  <g fill="#FFFFFF" fill-opacity="0.85">
+    <rect x="48" y="94" width="8" height="22"/>
+    <rect x="58" y="80" width="10" height="36"/>
+    <rect x="70" y="98" width="8" height="18"/>
+    <rect x="80" y="66" width="12" height="50"/>
+    <rect x="94" y="86" width="9" height="30"/>
+    <rect x="105" y="76" width="8" height="40"/>
+  </g>
+  <g fill="#67E8F9">
+    <rect x="51" y="100" width="2.5" height="2.5"/>
+    <rect x="51" y="108" width="2.5" height="2.5"/>
+    <rect x="61" y="86" width="2.5" height="2.5"/>
+    <rect x="65" y="86" width="2.5" height="2.5"/>
+    <rect x="61" y="96" width="2.5" height="2.5"/>
+    <rect x="65" y="96" width="2.5" height="2.5"/>
+    <rect x="61" y="106" width="2.5" height="2.5"/>
+    <rect x="73" y="104" width="2.5" height="2.5"/>
+    <rect x="83" y="72" width="2.5" height="2.5"/>
+    <rect x="89" y="72" width="2.5" height="2.5"/>
+    <rect x="83" y="82" width="2.5" height="2.5"/>
+    <rect x="89" y="82" width="2.5" height="2.5"/>
+    <rect x="83" y="92" width="2.5" height="2.5"/>
+    <rect x="89" y="92" width="2.5" height="2.5"/>
+    <rect x="83" y="102" width="2.5" height="2.5"/>
+    <rect x="89" y="102" width="2.5" height="2.5"/>
+    <rect x="83" y="110" width="2.5" height="2.5"/>
+    <rect x="97" y="92" width="2.5" height="2.5"/>
+    <rect x="100" y="92" width="2.5" height="2.5"/>
+    <rect x="97" y="104" width="2.5" height="2.5"/>
+    <rect x="107" y="82" width="2.5" height="2.5"/>
+    <rect x="110" y="82" width="2.5" height="2.5"/>
+    <rect x="107" y="94" width="2.5" height="2.5"/>
+    <rect x="110" y="94" width="2.5" height="2.5"/>
+    <rect x="107" y="106" width="2.5" height="2.5"/>
+  </g>
+  <!-- M fuera del cuadro, como parte del nombre -->
+  <text x="144" y="104" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="54" font-weight="600" letter-spacing="-1.2" fill="#0F172A">Mobia</text>
+</svg>

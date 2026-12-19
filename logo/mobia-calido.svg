@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 160" width="480" height="160">
+  <rect width="480" height="160" fill="#FBF5EC"/>
+  <!-- marca: arco de terracota con sofá abstracto -->
+  <path d="M38 124 V76 Q38 34 78 34 Q118 34 118 76 V124 Z" fill="#C2643A"/>
+  <rect x="56" y="78" width="44" height="22" rx="8" fill="#FBF5EC"/>
+  <rect x="52" y="98" width="52" height="8" rx="4" fill="#FBF5EC"/>
+  <text x="140" y="104" font-family="Georgia, 'Times New Roman', serif" font-size="66" font-style="italic" fill="#3B2A20">mobia</text>
+</svg>
