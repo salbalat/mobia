@@ -33,3 +33,7 @@
 - Salva: «crea el proyecto Movia de inmobiliaria, que es una copia de Casas del Mediterráneo con las mejoras que hemos hecho. Crea el proyecto propio.»
 - Copia de `salbalat/CasasDelMediterraneo` en master (7bc4420) dentro del repo `salbalat/mobia`. Los borradores del logo siguen en `logo/` (su antiguo README pasa a `logo/LEEME.md`).
 - Casas del Mediterráneo no se toca. Nombres técnicos (mediterra.service, rutas de la caja, puerto 8330) iguales por ahora: esta copia no está arrancada como servicio propio.
+
+## 2026-12-20 — La app arranca desde Mobia
+- Salva eligió «Que la app salga de Mobia». Los servicios `mediterra`, `mediterra-copia` y `scouting-diario` apuntan ahora a `~/HomeAI-Consolidado/core/proyectos/Mobia` (misma carpeta que `~/Proyectos/Mobia`).
+- Los datos no se mueven: siguen en `~/datos/casasdelmediterraneo/`, los enchufes en `~/datos/mediterra-enchufe/` y las claves en la caja. Casas del Mediterráneo queda guardada como estaba, sin servicio.

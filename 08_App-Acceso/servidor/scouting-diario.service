@@ -5,7 +5,7 @@ After=network-online.target
 [Service]
 Type=oneshot
 # 04-10-2026, Salvador: barrido automático a las 7:00 y aviso a la directora.
-WorkingDirectory=%h/Proyectos/CasasDelMediterraneo/10_SuperAgente-Scouting
+WorkingDirectory=%h/HomeAI-Consolidado/core/proyectos/Mobia/10_SuperAgente-Scouting
 ExecStart=%h/.local/bin/node alertas-diarias.js
 Environment=SCOUT_PAGINAS=10
 Environment=SCOUT_TODOS=1
