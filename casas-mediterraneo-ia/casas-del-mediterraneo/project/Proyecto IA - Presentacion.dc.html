@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300;6..72,400;6..72,500&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:#16140f}
+  .ph-sepia{background:linear-gradient(135deg,#9c8a72 0%,#5f5444 55%,#2b261d 100%)}
+  .grain{background-image:repeating-linear-gradient(135deg,rgba(0,0,0,0.06) 0 2px,transparent 2px 14px)}
+  .kicker{font-family:'Space Grotesk',monospace;font-size:24px;letter-spacing:.26em;text-transform:uppercase}
+  .serif{font-family:'Newsreader',serif}
+  .sans{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif}
+  .shot{border-radius:6px;box-shadow:0 40px 90px -40px rgba(0,0,0,.6);border:1px solid rgba(0,0,0,.1)}
+</style>
+</helmet>
+
+<x-import component-from-global-scope="deck-stage" from="./deck-stage.js" width="1920" height="1080" hint-size="100%,100%">
+
+  <!-- 1 · COVER -->
+  <section data-label="Portada" data-speaker-notes="Presentamos una propuesta de proyecto de IA para Casas del Mediterráneo. No es rediseñar la web: es aplicar IA a problemas concretos del negocio, con método." class="sans" style="position:relative;width:100%;height:100%;background:#16140f;color:#f3ead8;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:90px 110px">
+    <div class="ph-sepia grain" style="position:absolute;inset:0;opacity:.5"></div>
+    <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(22,20,15,.55),rgba(22,20,15,.9))"></div>
+    <img src="logo-white.png" alt="Casas del Mediterráneo" style="position:relative;height:62px;align-self:flex-start" />
+    <div style="position:relative">
+      <div class="kicker" style="color:#d8c5a6;margin-bottom:30px">Propuesta de proyecto · 2026</div>
+      <h1 class="serif" style="font-weight:300;font-size:104px;line-height:1;letter-spacing:.005em;max-width:1400px">Inteligencia Artificial aplicada a Casas del Mediterráneo</h1>
+      <p class="serif" style="font-weight:300;font-size:36px;color:rgba(243,234,216,.8);margin-top:30px;max-width:1100px">De problemas concretos a resultados medibles. No tecnología por moda.</p>
+    </div>
+    <div style="position:relative;font-family:'Space Grotesk',monospace;font-size:24px;letter-spacing:.06em;color:rgba(243,234,216,.55)">VALÈNCIA · DESDE 1996</div>
+  </section>
+
+  <!-- 2 · CONTEXTO / DATOS -->
+  <section data-label="El contexto" data-speaker-notes="El 92% del sector ya prueba IA, pero solo el 5% alcanza sus objetivos y el 95% de las iniciativas no logran ROI medible. El problema casi nunca es la tecnología." class="sans" style="width:100%;height:100%;background:#faf7f1;color:#16140f;padding:90px 110px;display:flex;flex-direction:column">
+    <div class="kicker" style="color:#9a8c72;font-size:24px;margin-bottom:18px">El contexto</div>
+    <h2 class="serif" style="font-weight:400;font-size:62px;line-height:1.05;max-width:1300px">Casi todo el sector prueba IA. Casi nadie obtiene resultados.</h2>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:auto;border-top:2px solid #16140f;padding-top:50px">
+      <div style="padding-right:50px"><div class="serif" style="font-size:130px;line-height:.9">92%</div><div style="font-size:24px;color:#5a4f3c;margin-top:18px;line-height:1.4">de las empresas del sector ya están probando IA</div></div>
+      <div style="padding:0 50px;border-left:1px solid #cdb99c"><div class="serif" style="font-size:130px;line-height:.9">5%</div><div style="font-size:24px;color:#5a4f3c;margin-top:18px;line-height:1.4">ha alcanzado sus objetivos reales de implementación</div></div>
+      <div style="padding-left:50px;border-left:1px solid #cdb99c"><div class="serif" style="font-size:130px;line-height:.9">95%</div><div style="font-size:24px;color:#5a4f3c;margin-top:18px;line-height:1.4">de las iniciativas no logran un retorno medible</div></div>
+    </div>
+  </section>
+
+  <!-- 3 · LOS 7 ERRORES -->
+  <section data-label="Por qué fallan" data-speaker-notes="El fracaso rara vez es técnico: es humano, organizativo y de estrategia. Estos son los 7 errores típicos. Nuestro proyecto está diseñado para evitarlos uno a uno." class="sans" style="width:100%;height:100%;background:#16140f;color:#f3ead8;padding:84px 110px;display:flex;flex-direction:column">
+    <div class="kicker" style="color:#d8c5a6;font-size:24px;margin-bottom:16px">Por qué fallan</div>
+    <h2 class="serif" style="font-weight:300;font-size:58px;line-height:1.05;margin-bottom:46px">No falla la IA. Falla el enfoque.</h2>
+    <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:26px 70px;font-size:24px">
+      <div style="display:flex;gap:18px"><span class="serif" style="color:#d8c5a6;font-size:30px">01</span><span>Empezar por la herramienta y no por el problema</span></div>
+      <div style="display:flex;gap:18px"><span class="serif" style="color:#d8c5a6;font-size:30px">02</span><span>Resistencia del equipo · cambio sin acompañamiento</span></div>
+      <div style="display:flex;gap:18px"><span class="serif" style="color:#d8c5a6;font-size:30px">03</span><span>Datos desordenados o inexistentes</span></div>
+      <div style="display:flex;gap:18px"><span class="serif" style="color:#d8c5a6;font-size:30px">04</span><span>Contenido generado por IA sin verificación humana</span></div>
+      <div style="display:flex;gap:18px"><span class="serif" style="color:#d8c5a6;font-size:30px">05</span><span>Herramientas aisladas, no integradas en el flujo real</span></div>
+      <div style="display:flex;gap:18px"><span class="serif" style="color:#d8c5a6;font-size:30px">06</span><span>Cuestiones legales ignoradas · RGPD y Reglamento IA</span></div>
+      <div style="display:flex;gap:18px;grid-column:1/3"><span class="serif" style="color:#d8c5a6;font-size:30px">07</span><span>Pilotos eternos sin métricas que nunca llegan a escalar</span></div>
+    </div>
+  </section>
+
+  <!-- 4 · PRINCIPIO -->
+  <section data-label="Nuestro principio" data-speaker-notes="El principio rector: definir el problema y la métrica de éxito ANTES de tocar ninguna herramienta. Pensar en grande, empezar muy pequeño." class="sans" style="width:100%;height:100%;background:#d8c5a6;color:#16140f;padding:110px;display:flex;flex-direction:column;justify-content:center">
+    <div class="kicker" style="color:#8a7556;font-size:24px;margin-bottom:30px">Nuestro principio</div>
+    <h2 class="serif" style="font-weight:300;font-size:84px;line-height:1.06;max-width:1500px">Empezamos por el problema, no por la herramienta.</h2>
+    <p style="font-size:30px;line-height:1.5;color:#5a4f3c;margin-top:40px;max-width:1200px">Cada caso de uso nace de un problema medible del negocio y lleva asociada una métrica de éxito. Pensar en grande, empezar muy pequeño, escalar solo lo que funciona.</p>
+  </section>
+
+  <!-- 5 · EL PROBLEMA CONCRETO -->
+  <section data-label="El problema" data-speaker-notes="Los problemas concretos de Casas del Mediterráneo que la IA puede resolver hoy. Partimos de aquí, no de la tecnología." class="sans" style="width:100%;height:100%;background:#faf7f1;color:#16140f;padding:90px 110px;display:flex;flex-direction:column">
+    <div class="kicker" style="color:#9a8c72;font-size:24px;margin-bottom:16px">El problema, en concreto</div>
+    <h2 class="serif" style="font-weight:400;font-size:60px;line-height:1.05;margin-bottom:54px;max-width:1300px">Dónde se pierde tiempo y se escapan ventas</h2>
+    <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:30px">
+      <div style="background:#fff;border:1px solid #e3d6bf;border-radius:4px;padding:38px 40px"><div class="serif" style="font-size:34px">Leads sin cualificar</div><p style="font-size:24px;color:#5a4f3c;margin-top:12px;line-height:1.45">Respuestas lentas y contactos que llegan sin filtrar al agente. Se pierden oportunidades por no contestar a tiempo.</p></div>
+      <div style="background:#fff;border:1px solid #e3d6bf;border-radius:4px;padding:38px 40px"><div class="serif" style="font-size:34px">Horas en tareas administrativas</div><p style="font-size:24px;color:#5a4f3c;margin-top:12px;line-height:1.45">Redactar fichas, traducir, preparar documentación y dossieres consume tiempo comercial valioso.</p></div>
+      <div style="background:#fff;border:1px solid #e3d6bf;border-radius:4px;padding:38px 40px"><div class="serif" style="font-size:34px">Comprador internacional · 30%</div><p style="font-size:24px;color:#5a4f3c;margin-top:12px;line-height:1.45">Necesita atención multilingüe e inmediata, a cualquier hora y zona horaria.</p></div>
+      <div style="background:#fff;border:1px solid #e3d6bf;border-radius:4px;padding:38px 40px"><div class="serif" style="font-size:34px">Obra nueva sobre plano</div><p style="font-size:24px;color:#5a4f3c;margin-top:12px;line-height:1.45">Vender lo que aún no existe exige enseñar precio, disponibilidad y acabados de forma clara e inmediata.</p></div>
+    </div>
+  </section>
+
+  <!-- 6 · LA SOLUCION -->
+  <section data-label="La solución" data-speaker-notes="Tres casos de uso priorizados, cada uno atado a un problema y a una métrica. Ya están prototipados y funcionando, no son una promesa." class="sans" style="width:100%;height:100%;background:#16140f;color:#f3ead8;padding:90px 110px;display:flex;flex-direction:column">
+    <div class="kicker" style="color:#d8c5a6;font-size:24px;margin-bottom:16px">La solución</div>
+    <h2 class="serif" style="font-weight:300;font-size:60px;line-height:1.05;margin-bottom:54px">Tres casos de uso, cada uno con su métrica</h2>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:34px;flex:1">
+      <div style="border:1px solid rgba(216,197,166,.25);border-radius:4px;padding:40px 36px;display:flex;flex-direction:column"><div class="serif" style="color:#d8c5a6;font-size:30px">01</div><div class="serif" style="font-size:36px;margin-top:18px;line-height:1.1">Asistente WhatsApp 24/7</div><p style="font-size:24px;color:rgba(243,234,216,.7);margin-top:14px;line-height:1.45">Atiende, cualifica y agenda solo.</p><div style="margin-top:auto;font-family:'Space Grotesk',monospace;font-size:24px;color:#d8c5a6;padding-top:24px">→ % leads cualificados · tiempo de 1ª respuesta</div></div>
+      <div style="border:1px solid rgba(216,197,166,.25);border-radius:4px;padding:40px 36px;display:flex;flex-direction:column"><div class="serif" style="color:#d8c5a6;font-size:30px">02</div><div class="serif" style="font-size:36px;margin-top:18px;line-height:1.1">Configurador de obra nueva</div><p style="font-size:24px;color:rgba(243,234,216,.7);margin-top:14px;line-height:1.45">Vende sobre plano con precio al instante.</p><div style="margin-top:auto;font-family:'Space Grotesk',monospace;font-size:24px;color:#d8c5a6;padding-top:24px">→ reservas online · ritmo de absorción</div></div>
+      <div style="border:1px solid rgba(216,197,166,.25);border-radius:4px;padding:40px 36px;display:flex;flex-direction:column"><div class="serif" style="color:#d8c5a6;font-size:30px">03</div><div class="serif" style="font-size:36px;margin-top:18px;line-height:1.1">Fichas y valoración con IA</div><p style="font-size:24px;color:rgba(243,234,216,.7);margin-top:14px;line-height:1.45">Anuncios bilingües y valoración en minutos.</p><div style="margin-top:auto;font-family:'Space Grotesk',monospace;font-size:24px;color:#d8c5a6;padding-top:24px">→ horas ahorradas · nuevos encargos</div></div>
+    </div>
+  </section>
+
+  <!-- 6b · IA POR ÁREAS -->
+  <section data-label="IA por áreas" data-speaker-notes="La IA aplica a toda la inmobiliaria, no solo a captación. Estas son las seis áreas y dónde entra la IA en cada una. El primer paso de mayor ROI: responder a un lead en menos de 5 minutos." class="sans" style="width:100%;height:100%;background:#faf7f1;color:#16140f;padding:80px 100px;display:flex;flex-direction:column">
+    <div class="kicker" style="color:#9a8c72;font-size:24px;margin-bottom:14px">La IA por áreas</div>
+    <h2 class="serif" style="font-weight:400;font-size:52px;line-height:1.04;margin-bottom:8px">No solo captación: toda la inmobiliaria</h2>
+    <p style="font-size:25px;color:#5a4f3c;margin-bottom:40px">Si un lead no recibe respuesta en <b>5 minutos</b>, la probabilidad de cierre cae en picado. Ahí empieza el mayor ROI.</p>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#e3d6bf;border:1px solid #e3d6bf;flex:1">
+      <div style="background:#fff;padding:32px 30px;display:flex;flex-direction:column"><div class="serif" style="color:#9a8c72;font-size:26px">01</div><div class="serif" style="font-size:30px;margin-top:10px">Captación</div><p style="font-size:24px;color:#5a4f3c;margin-top:10px;line-height:1.4">Respuesta &lt;5 min, scoring de leads, nurturing automático</p></div>
+      <div style="background:#fff;padding:32px 30px;display:flex;flex-direction:column"><div class="serif" style="color:#9a8c72;font-size:26px">02</div><div class="serif" style="font-size:30px;margin-top:10px">Ventas y cierre</div><p style="font-size:24px;color:#5a4f3c;margin-top:10px;line-height:1.4">Cualificación del pipeline, seguimiento, staging virtual</p></div>
+      <div style="background:#fff;padding:32px 30px;display:flex;flex-direction:column"><div class="serif" style="color:#9a8c72;font-size:26px">03</div><div class="serif" style="font-size:30px;margin-top:10px">Marketing</div><p style="font-size:24px;color:#5a4f3c;margin-top:10px;line-height:1.4">Anuncios automáticos, campañas optimizadas, redes</p></div>
+      <div style="background:#fff;padding:32px 30px;display:flex;flex-direction:column"><div class="serif" style="color:#9a8c72;font-size:26px">04</div><div class="serif" style="font-size:30px;margin-top:10px">Documental</div><p style="font-size:24px;color:#5a4f3c;margin-top:10px;line-height:1.4">Contratos, OCR de nota simple/IBI, detección de errores</p></div>
+      <div style="background:#fff;padding:32px 30px;display:flex;flex-direction:column"><div class="serif" style="color:#9a8c72;font-size:26px">05</div><div class="serif" style="font-size:30px;margin-top:10px">Alquileres</div><p style="font-size:24px;color:#5a4f3c;margin-top:10px;line-height:1.4">Cobros, precios dinámicos, atención al inquilino 24/7</p></div>
+      <div style="background:#fff;padding:32px 30px;display:flex;flex-direction:column"><div class="serif" style="color:#9a8c72;font-size:26px">06</div><div class="serif" style="font-size:30px;margin-top:10px">Postventa</div><p style="font-size:24px;color:#5a4f3c;margin-top:10px;line-height:1.4">Seguimiento, fidelización y atención telefónica con IA</p></div>
+    </div>
+  </section>
+
+  <!-- 7 · DEMO WHATSAPP -->
+  <section data-label="Demo · WhatsApp" data-speaker-notes="Esto ya funciona. El cliente conversa en WhatsApp y la vista del agente rellena el lead en tiempo real: interés, zona, habitaciones, presupuesto y un scoring automático." class="sans" style="width:100%;height:100%;background:#faf7f1;color:#16140f;padding:80px 90px;display:flex;gap:64px;align-items:center">
+    <div style="flex:1.15;display:flex;justify-content:center"><img src="screenshots/whatsapp.png" alt="Asistente WhatsApp" class="shot" style="width:100%;max-width:840px" /></div>
+    <div style="flex:.85">
+      <div class="kicker" style="color:#9a8c72;font-size:24px;margin-bottom:16px">Demo · Caso 01</div>
+      <h2 class="serif" style="font-weight:400;font-size:54px;line-height:1.05">Atiende y cualifica solo, 24/7</h2>
+      <div style="margin-top:34px;display:flex;flex-direction:column;gap:22px;font-size:24px;line-height:1.4">
+        <div style="display:flex;gap:16px"><span style="color:#9a8c72;font-weight:700">·</span>Responde al instante en el canal real: WhatsApp</div>
+        <div style="display:flex;gap:16px"><span style="color:#9a8c72;font-weight:700">·</span>Extrae y puntúa el lead automáticamente</div>
+        <div style="display:flex;gap:16px"><span style="color:#9a8c72;font-weight:700">·</span>Multilingüe para el comprador internacional</div>
+        <div style="display:flex;gap:16px"><span style="color:#9a8c72;font-weight:700">·</span>El agente recibe el contacto listo para cerrar</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8 · DEMO CONFIGURADOR -->
+  <section data-label="Demo · Configurador" data-speaker-notes="El configurador de obra nueva: el comprador elige tipología, planta y acabados, ve el precio al instante y un asesor IA le recomienda la mejor unidad. Ideal para el promotor." class="sans" style="width:100%;height:100%;background:#faf7f1;color:#16140f;padding:80px 90px;display:flex;gap:64px;align-items:center">
+    <div style="flex:.85;order:2">
+      <div class="kicker" style="color:#9a8c72;font-size:24px;margin-bottom:16px">Demo · Caso 02</div>
+      <h2 class="serif" style="font-weight:400;font-size:54px;line-height:1.05">Vende sobre plano, con precio al instante</h2>
+      <div style="margin-top:34px;display:flex;flex-direction:column;gap:22px;font-size:24px;line-height:1.4">
+        <div style="display:flex;gap:16px"><span style="color:#9a8c72;font-weight:700">·</span>Tipología, planta, orientación y acabados</div>
+        <div style="display:flex;gap:16px"><span style="color:#9a8c72;font-weight:700">·</span>Precio y disponibilidad calculados en vivo</div>
+        <div style="display:flex;gap:16px"><span style="color:#9a8c72;font-weight:700">·</span>Asesor IA que recomienda la mejor unidad</div>
+        <div style="display:flex;gap:16px"><span style="color:#9a8c72;font-weight:700">·</span>El comprador avanza solo y se cualifica</div>
+      </div>
+    </div>
+    <div style="flex:1.15;order:1;display:flex;justify-content:center"><img src="screenshots/configurador.png" alt="Configurador de obra nueva" class="shot" style="width:100%;max-width:920px" /></div>
+  </section>
+
+  <!-- 9 · ESCAPARATE / MARCA -->
+  <section data-label="El escaparate" data-speaker-notes="Todo sobre la marca real de Casas del Mediterráneo: las herramientas viven dentro de la identidad de la casa, integradas, no como un experimento aparte." class="sans" style="width:100%;height:100%;background:#16140f;color:#f3ead8;padding:80px 90px;display:flex;gap:60px;align-items:center">
+    <div style="flex:1.2;display:flex;justify-content:center"><img src="screenshots/inicio.png" alt="Portal Casas del Mediterráneo" class="shot" style="width:100%;max-width:940px" /></div>
+    <div style="flex:.8">
+      <div class="kicker" style="color:#d8c5a6;font-size:24px;margin-bottom:16px">Integrado en tu marca</div>
+      <h2 class="serif" style="font-weight:300;font-size:52px;line-height:1.08">La IA vive dentro de la casa, no a un lado</h2>
+      <p style="font-size:24px;line-height:1.5;color:rgba(243,234,216,.72);margin-top:28px">Buscador conversacional, obra nueva, ficha, valoración, home staging y panel del agente: todo con la identidad de Casas del Mediterráneo y conectado al mismo flujo.</p>
+    </div>
+  </section>
+
+  <!-- 10 · CÓMO LO HACEMOS BIEN -->
+  <section data-label="Cómo lo hacemos bien" data-speaker-notes="Para no caer en los errores típicos: datos unificados en CRM, la IA entra en un punto concreto del flujo, y siempre hay revisión humana antes de publicar nada con consecuencias." class="sans" style="width:100%;height:100%;background:#faf7f1;color:#16140f;padding:90px 110px;display:flex;flex-direction:column">
+    <div class="kicker" style="color:#9a8c72;font-size:24px;margin-bottom:16px">Cómo lo hacemos bien</div>
+    <h2 class="serif" style="font-weight:400;font-size:60px;line-height:1.05;margin-bottom:50px">Diseñado para evitar los 7 errores</h2>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:36px;flex:1">
+      <div style="border-top:2px solid #16140f;padding-top:28px"><div class="serif" style="font-size:32px">Datos en un único CRM</div><p style="font-size:24px;color:#5a4f3c;margin-top:14px;line-height:1.45">Unificamos y limpiamos antes de automatizar. Sin datos ordenados no hay IA fiable.</p></div>
+      <div style="border-top:2px solid #16140f;padding-top:28px"><div class="serif" style="font-size:32px">Integrada en el flujo</div><p style="font-size:24px;color:#5a4f3c;margin-top:14px;line-height:1.45">Cada herramienta entra en un punto concreto: del primer contacto al cierre. Nunca en paralelo.</p></div>
+      <div style="border-top:2px solid #16140f;padding-top:28px"><div class="serif" style="font-size:32px">Revisión humana siempre</div><p style="font-size:24px;color:#5a4f3c;margin-top:14px;line-height:1.45">La IA hace el borrador; el agente valida. Nada con efectos legales se publica sin revisar.</p></div>
+    </div>
+  </section>
+
+  <!-- 11 · LEGAL -->
+  <section data-label="Cumplimiento" data-speaker-notes="Cumplimiento desde el diseño: RGPD y Reglamento Europeo de IA. Servidores en la UE, sin uso de datos para reentrenamiento, y supervisión humana en toda decisión sensible." class="sans" style="width:100%;height:100%;background:#d8c5a6;color:#16140f;padding:90px 110px;display:flex;flex-direction:column;justify-content:center">
+    <div class="kicker" style="color:#8a7556;font-size:24px;margin-bottom:24px">Cumplimiento · RGPD + Reglamento IA</div>
+    <h2 class="serif" style="font-weight:300;font-size:66px;line-height:1.06;max-width:1400px;margin-bottom:50px">Legal desde el diseño, no como añadido</h2>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:50px;font-size:25px;line-height:1.45">
+      <div><div class="serif" style="font-size:30px;margin-bottom:12px">Servidores UE</div>Procesamiento en Europa y DPA firmado. Sin transferencias indebidas.</div>
+      <div><div class="serif" style="font-size:30px;margin-bottom:12px">Sin reentrenamiento</div>Tus datos y los de tus clientes no se usan para entrenar modelos.</div>
+      <div><div class="serif" style="font-size:30px;margin-bottom:12px">Supervisión humana</div>Valoración, scoring o elegibilidad siempre con revisión de una persona.</div>
+    </div>
+  </section>
+
+  <!-- 11b · STACK -->
+  <section data-label="Stack València 2026" data-speaker-notes="El stack no es caro ni complejo. Para una agencia mediana en València: CRM inmobiliario español + automatización de flujos (n8n) + WhatsApp Business API + email. Todo modular, se empieza por una pieza." class="sans" style="width:100%;height:100%;background:#faf7f1;color:#16140f;padding:80px 100px;display:flex;flex-direction:column">
+    <div class="kicker" style="color:#9a8c72;font-size:24px;margin-bottom:14px">Stack recomendado · València 2026</div>
+    <h2 class="serif" style="font-weight:400;font-size:52px;line-height:1.04;margin-bottom:40px">Modular, español y asequible</h2>
+    <div style="display:grid;grid-template-columns:1fr 2fr 1fr;background:#16140f;color:#f3ead8;font-family:'Space Grotesk',monospace;font-size:24px;letter-spacing:.04em;padding:18px 28px;border-radius:4px 4px 0 0">
+      <div>Perfil</div><div>Stack</div><div style="text-align:right">Coste / mes</div>
+    </div>
+    <div style="border:1px solid #e3d6bf;border-top:none;border-radius:0 0 4px 4px;font-size:24px">
+      <div style="display:grid;grid-template-columns:1fr 2fr 1fr;padding:22px 28px;border-bottom:1px solid #f0e7d6;background:#fff"><div>1–2 agentes</div><div style="color:#5a4f3c">Sooprema/Witei + n8n + WhatsApp Business + Calendly</div><div style="text-align:right">~80–120 €</div></div>
+      <div style="display:grid;grid-template-columns:1fr 2fr 1fr;padding:22px 28px;border-bottom:1px solid #f0e7d6;background:#fff"><div>3–10 agentes</div><div style="color:#5a4f3c">Inmovilla/Witei + n8n + WhatsApp API + Mailchimp</div><div style="text-align:right">~250–500 €</div></div>
+      <div style="display:grid;grid-template-columns:1fr 2fr 1fr;padding:22px 28px;background:#d8c5a6"><div style="font-weight:600">Red 10+ agentes</div><div style="color:#5a4f3c">Inmoweb + n8n + WhatsApp API + HubSpot</div><div style="text-align:right;font-weight:600">~500–1.500 €</div></div>
+    </div>
+    <p style="font-size:24px;color:#8a7556;margin-top:24px">Se empieza por <b>una</b> pieza —el asistente de WhatsApp— y se añade el resto según resultados.</p>
+  </section>
+
+  <!-- 11c · INVERSIÓN Y AYUDAS -->
+  <section data-label="Inversión y ayudas" data-speaker-notes="La inversión es modesta y hay ayudas públicas: el Kit Digital IA 2026 cubre hasta 12.000€ para empresas de 10-49 empleados, y la formación es bonificable por FUNDAE. El ROI documentado es del 250-500% el primer año." class="sans" style="width:100%;height:100%;background:#d8c5a6;color:#16140f;padding:90px 100px;display:flex;flex-direction:column;justify-content:center">
+    <div class="kicker" style="color:#8a7556;font-size:24px;margin-bottom:24px">Inversión, ROI y ayudas</div>
+    <h2 class="serif" style="font-weight:300;font-size:62px;line-height:1.05;max-width:1300px;margin-bottom:52px">Inversión modesta, con ayudas públicas</h2>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:40px">
+      <div><div class="serif" style="font-size:64px;line-height:1">1–3</div><div style="font-size:24px;color:#5a4f3c;margin-top:10px;line-height:1.4">meses de payback típico</div></div>
+      <div><div class="serif" style="font-size:64px;line-height:1">250–500%</div><div style="font-size:24px;color:#5a4f3c;margin-top:10px;line-height:1.4">ROI documentado el primer año</div></div>
+      <div><div class="serif" style="font-size:64px;line-height:1">12.000 €</div><div style="font-size:24px;color:#5a4f3c;margin-top:10px;line-height:1.4">Kit Digital IA 2026 · empresas 10–49 empleados</div></div>
+      <div><div class="serif" style="font-size:64px;line-height:1">FUNDAE</div><div style="font-size:24px;color:#5a4f3c;margin-top:10px;line-height:1.4">formación del equipo bonificable</div></div>
+    </div>
+  </section>
+
+  <!-- 12 · PLAN / ROI -->
+  <section data-label="Plan y ROI" data-speaker-notes="El plan: piloto de 30 días con 3-4 KPIs. Si los cumple, se escala; si no, se cierra y se prueba otro frente. Un caso real del sector en España alcanzó un ROI de 5,36 a 1 partiendo de un problema concreto." class="sans" style="width:100%;height:100%;background:#16140f;color:#f3ead8;padding:90px 110px;display:flex;flex-direction:column">
+    <div class="kicker" style="color:#d8c5a6;font-size:24px;margin-bottom:16px">El plan</div>
+    <h2 class="serif" style="font-weight:300;font-size:60px;line-height:1.05;margin-bottom:50px">Piloto de 30 días, y escalar solo lo que funciona</h2>
+    <div style="display:grid;grid-template-columns:1.4fr 1fr;gap:70px;flex:1;align-items:center">
+      <div style="display:flex;flex-direction:column;gap:30px">
+        <div style="display:flex;gap:24px;align-items:baseline"><span class="serif" style="color:#d8c5a6;font-size:40px">1</span><span style="font-size:26px;line-height:1.4">Elegimos <b>un</b> caso (Asistente WhatsApp) y unificamos sus datos</span></div>
+        <div style="display:flex;gap:24px;align-items:baseline"><span class="serif" style="color:#d8c5a6;font-size:40px">2</span><span style="font-size:26px;line-height:1.4">Definimos 3-4 KPIs: % leads cualificados, tiempo de respuesta, visitas agendadas</span></div>
+        <div style="display:flex;gap:24px;align-items:baseline"><span class="serif" style="color:#d8c5a6;font-size:40px">3</span><span style="font-size:26px;line-height:1.4">30 días con el equipo dentro. Medimos. <b>Escalar o cerrar</b></span></div>
+      </div>
+      <div style="border:1px solid rgba(216,197,166,.3);border-radius:6px;padding:50px 44px;text-align:center">
+        <div style="font-size:24px;color:rgba(243,234,216,.7)">ROI de referencia · caso real en España</div>
+        <div class="serif" style="font-size:130px;line-height:1;color:#d8c5a6;margin:10px 0">5,36:1</div>
+        <div style="font-size:24px;color:rgba(243,234,216,.7);line-height:1.45">Logrado partiendo de un problema concreto: 80% de leads sin cualificar y 60 h/semana de sobrecarga.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 13 · CIERRE -->
+  <section data-label="Cierre" data-speaker-notes="Resumen: el proyecto está prototipado, parte de problemas reales, tiene método, cumple la ley y se mide. Siguiente paso: arrancar el piloto del asistente WhatsApp." class="sans" style="position:relative;width:100%;height:100%;background:#16140f;color:#f3ead8;overflow:hidden;padding:110px;display:flex;flex-direction:column;justify-content:center">
+    <div class="ph-sepia grain" style="position:absolute;inset:0;opacity:.4"></div>
+    <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(22,20,15,.7),rgba(22,20,15,.92))"></div>
+    <div style="position:relative">
+      <div class="kicker" style="color:#d8c5a6;font-size:24px;margin-bottom:30px">Siguiente paso</div>
+      <h2 class="serif" style="font-weight:300;font-size:88px;line-height:1.04;max-width:1500px">Arrancamos el piloto del Asistente WhatsApp en 30 días.</h2>
+      <p class="serif" style="font-weight:300;font-size:34px;color:rgba(243,234,216,.8);margin-top:34px;max-width:1200px">Problema concreto · métrica clara · equipo dentro · revisión humana · y la decisión de escalar basada en datos.</p>
+      <img src="logo-white.png" alt="Casas del Mediterráneo" style="height:52px;margin-top:70px" />
+    </div>
+  </section>
+
+</x-import>
+</x-dc>
+</body>
+</html>

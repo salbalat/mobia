@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mediterra IA — Dashboard Inmobiliario</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+  :root{--ink:#232323;--ink2:#2E2B26;--sand:#DFCCAF;--sandl:#EFE6D6;--taupe:#8A7350;--cream:#F4EEE3;--line:#E4DAC8;--mute:#6E665A;--white:#fff;}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Helvetica,Arial,sans-serif;background:#EDE5D7;color:var(--ink);padding:22px}
+  .wrap{max-width:1180px;margin:0 auto}
+  header{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid var(--ink);padding-bottom:14px;margin-bottom:18px}
+  header .t{font-size:13px;letter-spacing:2px;color:var(--taupe);font-weight:bold}
+  header h1{font-size:27px;margin-top:4px}
+  header .wm{font-size:11px;letter-spacing:2px;color:var(--mute);font-weight:bold;text-align:right}
+  header .wm small{display:block;font-weight:normal;letter-spacing:0;color:var(--taupe);margin-top:3px}
+  .grid{display:grid;gap:14px}
+  .kpis{grid-template-columns:repeat(4,1fr)}
+  .card{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+  .kpi .big{font-size:30px;font-weight:bold;color:var(--ink)}
+  .kpi .bar{width:42px;height:5px;background:var(--sand);border-radius:3px;margin:8px 0}
+  .kpi .lab{font-size:12.5px;font-weight:bold;color:var(--taupe)}
+  .kpi .sub{font-size:11px;color:var(--mute);margin-top:3px}
+  .row2{grid-template-columns:1.5fr 1fr;margin-top:14px}
+  .row3{grid-template-columns:1fr 1fr 1fr;margin-top:14px}
+  h2{font-size:15px;margin-bottom:10px;color:var(--ink)}
+  .dark{background:var(--ink);color:var(--white)}
+  .dark h2{color:var(--sand)}
+  table{width:100%;border-collapse:collapse;font-size:12.5px}
+  th{background:var(--ink);color:#fff;text-align:left;padding:7px 9px;font-size:12px}
+  td{padding:7px 9px;border-bottom:1px solid var(--line)}
+  tr:nth-child(even) td{background:var(--cream)}
+  .pill{display:inline-block;background:var(--sand);color:var(--ink);border-radius:20px;padding:2px 9px;font-size:11px;font-weight:bold}
+  .roi .num{font-size:46px;font-weight:bold;color:var(--sand);line-height:1}
+  .roi .cap{color:var(--sandl);font-size:12px;margin-top:6px}
+  .mini{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+  .step{flex:1;min-width:90px;background:var(--cream);border-radius:9px;padding:9px}
+  .step b{display:block;color:var(--ink);font-size:12px}
+  .step span{font-size:10.5px;color:var(--mute)}
+  .controls{display:flex;gap:8px;align-items:center;margin-bottom:10px;font-size:12px;color:var(--mute)}
+  .controls button{font-family:inherit;border:1px solid var(--line);background:var(--white);border-radius:7px;padding:5px 11px;cursor:pointer;font-size:12px;color:var(--ink)}
+  .controls button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+  footer{margin-top:16px;font-size:11px;color:var(--mute);text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div><div class="t">DASHBOARD INMOBILIARIO · VALENCIA 2026</div><h1>Mediterra IA</h1></div>
+    <div class="wm">CASAS DEL MEDITERRÁNEO<small>La inmobiliaria del Mediterráneo · desde 1996</small></div>
+  </header>
+  <div class="grid kpis">
+    <div class="card kpi"><div class="big">714.237</div><div class="bar"></div><div class="lab">Transacciones España 2025</div><div class="sub">+11,5% interanual · máximo desde 2008</div></div>
+    <div class="card kpi"><div class="big">2.650 €/m²</div><div class="bar"></div><div class="lab">Precio medio Valencia (1T 2026)</div><div class="sub">+14,17% interanual</div></div>
+    <div class="card kpi"><div class="big">5–7 %</div><div class="bar"></div><div class="lab">Rentabilidad bruta alquiler</div><div class="sub">la más alta entre grandes ciudades</div></div>
+    <div class="card kpi"><div class="big">78 %</div><div class="bar"></div><div class="lab">Cierra con quien responde 1º</div><div class="sub">objetivo: respuesta &lt; 5 min</div></div>
+  </div>
+  <div class="grid row2">
+    <div class="card">
+      <h2>Portales inmobiliarios — usuarios únicos/mes (millones)</h2>
+      <div class="controls"><span>Métrica:</span><button id="bU" class="on">Usuarios/mes</button><button id="bV">Visitas/mes</button></div>
+      <canvas id="portales" height="150"></canvas>
+    </div>
+    <div class="card dark roi">
+      <h2>ROI estimado de la IA</h2>
+      <div class="num">4,78</div>
+      <div class="cap">Por cada euro invertido, ~4,78 € de valor.<br>Beneficio 2.600 € vs. coste 450 €/mes.</div>
+      <div style="margin-top:12px;display:flex;gap:10px">
+        <div><div style="font-size:22px;font-weight:bold;color:#fff">−40 h</div><div style="font-size:10.5px;color:var(--sandl)">admin/mes</div></div>
+        <div><div style="font-size:22px;font-weight:bold;color:#fff">1–2</div><div style="font-size:10.5px;color:var(--sandl)">meses payback</div></div>
+        <div><div style="font-size:22px;font-weight:bold;color:#fff">+20–40%</div><div style="font-size:10.5px;color:var(--sandl)">operaciones</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="grid row3">
+    <div class="card" style="grid-column:span 2">
+      <h2>Mercado por barrios — Valencia</h2>
+      <table><thead><tr><th>Zona</th><th>Precio / variación</th><th>Perfil de demanda</th></tr></thead>
+        <tbody>
+          <tr><td>Ruzafa</td><td><span class="pill">Alto · +12%</span></td><td>Demanda consolidada</td></tr>
+          <tr><td>El Cabanyal</td><td><span class="pill">Alto · +10%</span></td><td>Rehabilitación activa</td></tr>
+          <tr><td>Benimaclet</td><td><span class="pill">Medio-alto · +8%</span></td><td>Demanda universitaria</td></tr>
+          <tr><td>Patraix / Jesús</td><td>1.400–2.000 €/m²</td><td>Emergente · potencial 10–15%</td></tr>
+          <tr><td>Área metropolitana</td><td>Desde 1.000 €/m² · +3–5%</td><td>Familias y nómadas digitales</td></tr>
+        </tbody></table>
+    </div>
+    <div class="card">
+      <h2>KPIs objetivo (30–90 días)</h2>
+      <table><tbody>
+        <tr><td>1ª respuesta a leads</td><td style="text-align:right;font-weight:bold;color:var(--taupe)">&lt; 5 min</td></tr>
+        <tr><td>Tasa de contacto</td><td style="text-align:right;font-weight:bold;color:var(--taupe)">&gt; 85%</td></tr>
+        <tr><td>Horas multipublicación</td><td style="text-align:right;font-weight:bold;color:var(--taupe)">&lt; 2 h</td></tr>
+        <tr><td>No-shows en visitas</td><td style="text-align:right;font-weight:bold;color:var(--taupe)">−50%</td></tr>
+        <tr><td>Operaciones cerradas/mes</td><td style="text-align:right;font-weight:bold;color:var(--taupe)">+20–30%</td></tr>
+      </tbody></table>
+    </div>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <h2>Hoja de ruta — 12 semanas</h2>
+    <div class="mini">
+      <div class="step"><b>S1–2</b><span>Diagnóstico y limpieza</span></div>
+      <div class="step"><b>S3–4</b><span>Infraestructura (CRM, portales)</span></div>
+      <div class="step"><b>S5–6</b><span>Respuesta a leads &lt;5 min</span></div>
+      <div class="step"><b>S7–8</b><span>Contenido y staging IA</span></div>
+      <div class="step"><b>S9–10</b><span>Inbound y marketing</span></div>
+      <div class="step"><b>S11–12</b><span>Medición y ajuste</span></div>
+    </div>
+  </div>
+  <footer>Mediterra IA · Dashboard inmobiliario para Casas del Mediterráneo · datos del informe de IA en el sector inmobiliario (junio 2026)</footer>
+</div>
+<script>
+const labels=["Idealista","Fotocasa","Pisos.com","Habitaclia","Yaencontre"];
+const users=[10.8,4.3,2.1,1.7,1.5];const visits=[50.18,13.51,0,8.98,0];
+const ctx=document.getElementById('portales');
+let chart=new Chart(ctx,{type:'bar',data:{labels,datasets:[{label:'Usuarios/mes (M)',data:users,backgroundColor:'#DFCCAF',borderColor:'#8A7350',borderWidth:1,borderRadius:5}]},
+ options:{plugins:{legend:{display:false}},scales:{y:{grid:{color:'#E4DAC8'},ticks:{color:'#6E665A'}},x:{grid:{display:false},ticks:{color:'#232323',font:{weight:'bold'}}}}}});
+function setMode(u){document.getElementById('bU').classList.toggle('on',u);document.getElementById('bV').classList.toggle('on',!u);
+ chart.data.datasets[0].data=u?users:visits;chart.data.datasets[0].label=u?'Usuarios/mes (M)':'Visitas/mes (M)';chart.update();}
+document.getElementById('bU').onclick=()=>setMode(true);document.getElementById('bV').onclick=()=>setMode(false);
+</script>
+</body>
+</html>

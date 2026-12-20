@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300;6..72,400;6..72,500&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:#faf7f1}
+  ::selection{background:#16140f;color:#fff}
+  a{text-decoration:none;color:inherit}
+  .ph-sepia{background:linear-gradient(135deg,#9c8a72 0%,#5f5444 55%,#3c352a 100%)}
+  .navlink{font-size:15px;color:#16140f;padding-bottom:3px;border-bottom:2px solid transparent}
+  .navlink:hover{border-bottom-color:#16140f}
+  .seclabel{font-family:'Space Grotesk',monospace;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#9a8c72}
+  @keyframes blink{0%,80%,100%{opacity:.25}40%{opacity:1}}
+  .dot{width:7px;height:7px;border-radius:50%;background:#16140f;animation:blink 1.2s infinite}
+</style>
+</helmet>
+
+<div style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;background:#faf7f1;color:#16140f;min-height:100vh">
+
+  <!-- HEADER -->
+  <header style="background:#d8c5a6">
+    <div style="max-width:1400px;margin:0 auto;padding:16px 44px;display:flex;align-items:center;gap:40px">
+      <a href="Inicio.dc.html"><img src="logo.png" alt="Casas del Mediterráneo" style="height:38px" /></a>
+      <span class="seclabel" style="color:#8a7556">Obra Nueva · Configurador</span>
+      <nav style="margin-left:auto;display:flex;gap:28px;align-items:center;flex-wrap:wrap">
+        <a class="navlink" href="Obra Nueva.dc.html">Promociones</a>
+        <a class="navlink" href="Soy Promotor.dc.html">Soy Promotor</a>
+        <a class="navlink" href="#">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- promo intro -->
+  <section style="max-width:1400px;margin:0 auto;padding:30px 44px 8px;display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap">
+    <div>
+      <div class="seclabel" style="margin-bottom:10px">Residencial Marina Real · El Cabanyal</div>
+      <h1 style="font-family:'Newsreader',serif;font-weight:400;font-size:38px;line-height:1.04">Diseña tu vivienda sobre plano</h1>
+    </div>
+    <div style="text-align:right">
+      <div style="font-size:13px;color:#8a7556">Entrega Q4 2027 · 45 viviendas</div>
+      <div style="font-family:'Space Grotesk',monospace;font-size:12px;color:#16140f;margin-top:4px">{{ availLine }}</div>
+    </div>
+  </section>
+
+  <div style="max-width:1400px;margin:0 auto;padding:22px 44px 60px;display:grid;grid-template-columns:1fr 380px;gap:26px;align-items:start">
+
+    <!-- ===== LEFT: plan + selectors ===== -->
+    <div>
+      <!-- floor plan -->
+      <div class="ph-sepia" style="border-radius:3px;height:380px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center">
+        <div style="position:absolute;inset:0;background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.06) 0 1px,transparent 1px 40px),repeating-linear-gradient(90deg,rgba(255,255,255,.06) 0 1px,transparent 1px 40px)"></div>
+        <div style="position:relative;text-align:center;color:#f3ead8">
+          <div style="font-family:'Space Grotesk',monospace;font-size:11px;letter-spacing:.16em;opacity:.7">PLANO · {{ sel.tipo }} · PLANTA {{ sel.planta }}</div>
+          <div style="font-family:'Newsreader',serif;font-size:30px;margin-top:8px">{{ sel.m2 }} m² · {{ sel.dorm }} dorm</div>
+          <div style="font-size:13px;opacity:.7;margin-top:6px">Arrastra aquí el render / plano real</div>
+        </div>
+        <span style="position:absolute;top:14px;left:14px;background:rgba(22,20,15,.7);color:#fff;font-family:'Space Grotesk',monospace;font-size:11px;letter-spacing:.08em;padding:6px 12px;border-radius:2px">{{ sel.orient }}</span>
+      </div>
+
+      <!-- step: tipología -->
+      <div style="margin-top:26px">
+        <div class="seclabel" style="margin-bottom:12px">01 · Tipología</div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px">
+          <sc-for list="{{ tipos }}" as="o" hint-placeholder-count="3">
+            <div onClick="{{ o.select }}" style="{{ o.style }}" style-hover="cursor:pointer;border-color:#16140f">
+              <div style="font-family:'Newsreader',serif;font-size:20px">{{ o.label }}</div>
+              <div style="font-size:12px;color:#8a7556;margin-top:3px">{{ o.meta }}</div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+
+      <!-- step: planta -->
+      <div style="margin-top:24px">
+        <div class="seclabel" style="margin-bottom:12px">02 · Planta y orientación</div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <sc-for list="{{ plantas }}" as="o" hint-placeholder-count="5">
+            <div onClick="{{ o.select }}" style="{{ o.style }}" style-hover="cursor:pointer">{{ o.label }}</div>
+          </sc-for>
+        </div>
+      </div>
+
+      <!-- step: acabados -->
+      <div style="margin-top:24px">
+        <div class="seclabel" style="margin-bottom:12px">03 · Acabados</div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px">
+          <sc-for list="{{ acabados }}" as="o" hint-placeholder-count="3">
+            <div onClick="{{ o.select }}" style="{{ o.style }}" style-hover="cursor:pointer">
+              <div style="display:flex;gap:8px;margin-bottom:10px"><span style="{{ o.sw1 }}"></span><span style="{{ o.sw2 }}"></span><span style="{{ o.sw3 }}"></span></div>
+              <div style="font-size:14px;font-weight:600">{{ o.label }}</div>
+              <div style="font-size:12px;color:#8a7556;margin-top:2px">{{ o.price }}</div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+
+      <!-- extras -->
+      <div style="margin-top:24px">
+        <div class="seclabel" style="margin-bottom:12px">04 · Extras</div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <sc-for list="{{ extras }}" as="o" hint-placeholder-count="3">
+            <div onClick="{{ o.toggle }}" style="{{ o.style }}" style-hover="cursor:pointer">{{ o.label }} · +{{ o.price }} €</div>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== RIGHT: summary ===== -->
+    <aside style="position:sticky;top:20px;display:flex;flex-direction:column;gap:16px">
+      <div style="background:#16140f;color:#faf7f1;border-radius:3px;padding:26px">
+        <div class="seclabel" style="color:#d8c5a6;margin-bottom:6px">Tu configuración</div>
+        <div style="font-family:'Newsreader',serif;font-size:22px;line-height:1.2">{{ sel.tipo }} · Planta {{ sel.planta }}</div>
+        <div style="font-size:13px;color:rgba(255,250,242,.6);margin-top:4px">{{ sel.m2 }} m² · {{ sel.dorm }} dorm · {{ sel.orient }}</div>
+
+        <div style="margin-top:20px;display:flex;flex-direction:column;gap:9px;font-size:13.5px;border-top:1px solid rgba(255,255,255,.12);padding-top:16px">
+          <div style="display:flex;justify-content:space-between"><span style="color:rgba(255,250,242,.7)">Base {{ sel.tipo }}</span><span>{{ basePrice }} €</span></div>
+          <div style="display:flex;justify-content:space-between"><span style="color:rgba(255,250,242,.7)">Planta ({{ sel.planta }})</span><span>+{{ floorPrice }} €</span></div>
+          <div style="display:flex;justify-content:space-between"><span style="color:rgba(255,250,242,.7)">Acabado · {{ sel.acabado }}</span><span>+{{ finishPrice }} €</span></div>
+          <div style="display:flex;justify-content:space-between"><span style="color:rgba(255,250,242,.7)">Extras</span><span>+{{ extrasPrice }} €</span></div>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:16px;border-top:1px solid rgba(255,255,255,.12);padding-top:16px">
+          <span style="font-size:13px;color:rgba(255,250,242,.7)">Precio total</span>
+          <span style="font-family:'Newsreader',serif;font-size:32px">{{ totalPrice }} €</span>
+        </div>
+        <div style="font-size:11px;color:rgba(255,250,242,.5);margin-top:4px">Reserva desde 6.000 € · financiación hasta el 80%</div>
+
+        <button style="margin-top:18px;width:100%;background:#d8c5a6;color:#16140f;border:none;border-radius:2px;padding:14px;font-family:'Helvetica Neue',Helvetica,Arial;font-weight:700;font-size:14px;cursor:pointer">Reservar esta vivienda</button>
+        <button style="margin-top:9px;width:100%;background:transparent;color:#faf7f1;border:1px solid rgba(255,250,242,.3);border-radius:2px;padding:12px;font-family:'Helvetica Neue',Helvetica,Arial;font-weight:600;font-size:14px;cursor:pointer">Descargar dossier</button>
+      </div>
+
+      <!-- AI advisor -->
+      <div style="background:#fff;border:1px solid #e3d6bf;border-radius:3px;padding:22px">
+        <div class="seclabel" style="margin-bottom:10px">Asesor IA</div>
+        <p style="font-size:13px;color:#6b6457;line-height:1.5;margin-bottom:12px">Dinos qué buscas y te recomiendo la mejor unidad de la promoción.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px">
+          <sc-for list="{{ chips }}" as="c" hint-placeholder-count="3">
+            <span onClick="{{ c.send }}" style="font-size:12px;border:1px solid #cdb99c;color:#5a4f3c;padding:7px 12px;border-radius:2px" style-hover="cursor:pointer;border-color:#16140f">{{ c.label }}</span>
+          </sc-for>
+        </div>
+        <sc-if value="{{ loading }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;gap:5px;padding:6px 0"><div class="dot"></div><div class="dot" style="animation-delay:.2s"></div><div class="dot" style="animation-delay:.4s"></div></div>
+        </sc-if>
+        <sc-if value="{{ hasAdvice }}" hint-placeholder-val="{{ false }}">
+          <p style="font-size:13.5px;line-height:1.6;color:#16140f;background:#f6efe3;border-radius:2px;padding:13px 15px">{{ advice }}</p>
+        </sc-if>
+      </div>
+    </aside>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1400,&quot;height&quot;:1000}}">
+class Component extends DCLogic {
+  state = { tipo:'2 dorm', planta:3, acabado:'Esencial', extras:[], loading:false, advice:null };
+
+  tipoDefs = [
+    { label:'1 dorm', meta:'58 m² · estudio+', base:215000, m2:58, dorm:1 },
+    { label:'2 dorm', meta:'82 m² · familiar', base:280000, m2:82, dorm:2 },
+    { label:'3 dorm', meta:'104 m² · amplio', base:360000, m2:104, dorm:3 }
+  ];
+  acabadoDefs = [
+    { label:'Esencial', add:0, price:'incluido', sw:['#e9e2d4','#cdb99c','#8a7d68'] },
+    { label:'Premium', add:14000, price:'+14.000 €', sw:['#efe9dd','#b9a585','#6b5f4a'] },
+    { label:'Signature', add:28000, price:'+28.000 €', sw:['#1f1c15','#8a7556','#d8c5a6'] }
+  ];
+  extraDefs = [
+    { label:'Plaza de garaje', add:22000 },
+    { label:'Trastero', add:9000 },
+    { label:'Cocina equipada', add:12000 },
+    { label:'Domótica', add:6500 }
+  ];
+  floorAdd = { 1:0, 2:6000, 3:12000, 4:20000, 5:42000 };
+  orientByFloor = { 1:'Orientación Norte', 2:'Orientación Este', 3:'Orientación Sur', 4:'Orientación Sur', 5:'Ático · Sur + terraza' };
+
+  fmt(n){ return Math.round(n).toLocaleString('es-ES'); }
+
+  async advise(text){
+    this.setState({ loading:true });
+    const units = this.tipoDefs.map(t=>`${t.label} (${t.m2} m², desde ${t.base}€)`).join('; ');
+    const prompt=`Eres asesor comercial de la promoción de obra nueva "Residencial Marina Real" (El Cabanyal, València, entrega Q4 2027, 45 viviendas, a 300m de la playa). Unidades disponibles: ${units}. Plantas 1 a 5 (la 5 son áticos con terraza, orientación sur la mejor). Acabados: Esencial, Premium (+14.000€), Signature (+28.000€). Extras: garaje, trastero, cocina, domótica.\n\nEl cliente dice: "${text}"\n\nRecomiéndale en 2-3 frases, en español cercano, qué tipología, planta y acabado encajan mejor y por qué. Sé concreto y vendedor, sin inventar datos.`;
+    try{
+      const raw=await window.claude.complete({ messages:[{ role:'user', content:prompt }] });
+      this.setState({ advice:raw.trim(), loading:false });
+    }catch(e){ this.setState({ advice:'No se pudo generar la recomendación. Inténtalo de nuevo.', loading:false }); }
+  }
+
+  renderVals(){
+    const tipo = this.tipoDefs.find(t=>t.label===this.state.tipo) || this.tipoDefs[1];
+    const acab = this.acabadoDefs.find(a=>a.label===this.state.acabado) || this.acabadoDefs[0];
+    const floorAdd = this.floorAdd[this.state.planta] || 0;
+    const extrasAdd = this.state.extras.reduce((s,l)=>{ const e=this.extraDefs.find(x=>x.label===l); return s+(e?e.add:0); },0);
+    const total = tipo.base + floorAdd + acab.add + extrasAdd;
+
+    const cardOff='border:1px solid #e3d6bf;background:#fff;border-radius:3px;padding:16px 18px;';
+    const cardOn='border:1px solid #16140f;background:#fff;border-radius:3px;padding:16px 18px;outline:2px solid #16140f;outline-offset:-2px;';
+    const pillOff='border:1px solid #cdb99c;background:#fff;color:#5a4f3c;border-radius:2px;padding:10px 16px;font-size:14px;';
+    const pillOn='border:1px solid #16140f;background:#16140f;color:#fff;border-radius:2px;padding:10px 16px;font-size:14px;';
+    const sw=(c)=>'width:20px;height:20px;border-radius:50%;border:1px solid rgba(0,0,0,.12);background:'+c;
+
+    return {
+      sel: { tipo:tipo.label, planta:this.state.planta, m2:tipo.m2, dorm:tipo.dorm, acabado:acab.label, orient:this.orientByFloor[this.state.planta] },
+      tipos: this.tipoDefs.map(t=>({ label:t.label, meta:t.meta, select:()=>this.setState({tipo:t.label}), style:(this.state.tipo===t.label?cardOn:cardOff) })),
+      plantas: [1,2,3,4,5].map(p=>({ label:p===5?'Ático':('Planta '+p), select:()=>this.setState({planta:p}), style:(this.state.planta===p?pillOn:pillOff) })),
+      acabados: this.acabadoDefs.map(a=>({ label:a.label, price:a.price, select:()=>this.setState({acabado:a.label}), style:(this.state.acabado===a.label?cardOn:cardOff), sw1:sw(a.sw[0]), sw2:sw(a.sw[1]), sw3:sw(a.sw[2]) })),
+      extras: this.extraDefs.map(e=>({ label:e.label, price:this.fmt(e.add), toggle:()=>this.setState(s=>({extras:s.extras.includes(e.label)?s.extras.filter(x=>x!==e.label):[...s.extras,e.label]})), style:(this.state.extras.includes(e.label)?pillOn:pillOff) })),
+      basePrice:this.fmt(tipo.base), floorPrice:this.fmt(floorAdd), finishPrice:this.fmt(acab.add), extrasPrice:this.fmt(extrasAdd), totalPrice:this.fmt(total),
+      availLine:'8 viviendas disponibles',
+      chips:[
+        { label:'Para invertir y alquilar', send:()=>this.advise('Busco una vivienda para invertir y alquilar, máxima rentabilidad') },
+        { label:'Familia con niños', send:()=>this.advise('Somos una familia con dos niños, queremos espacio y luz') },
+        { label:'Lo mejor con vistas al mar', send:()=>this.advise('Quiero lo mejor de la promoción, con vistas al mar y terraza') }
+      ],
+      loading:this.state.loading, hasAdvice:!!this.state.advice&&!this.state.loading, advice:this.state.advice
+    };
+  }
+}
+</script>
+</body>
+</html>

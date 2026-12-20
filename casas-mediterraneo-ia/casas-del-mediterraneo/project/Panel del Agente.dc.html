@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Manrope:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:#efe9df}
+  ::selection{background:#c4623d;color:#fff}
+  @keyframes blink{0%,80%,100%{opacity:.25}40%{opacity:1}}
+  .dot{width:6px;height:6px;border-radius:50%;background:#c4623d;animation:blink 1.2s infinite}
+</style>
+</helmet>
+
+<div style="font-family:'Manrope',sans-serif;background:#efe9df;color:#2c1d12;min-height:100vh;display:grid;grid-template-columns:248px 1fr">
+
+  <!-- SIDEBAR -->
+  <aside style="background:#2c1d12;color:#c9b49c;padding:24px 20px;display:flex;flex-direction:column;gap:6px">
+    <div style="display:flex;align-items:center;gap:11px;padding:4px 8px 22px">
+      <div style="width:34px;height:34px;border-radius:9px;background:#c4623d;display:flex;align-items:center;justify-content:center;color:#f6ede1;font-family:'DM Serif Display',serif;font-size:19px">C</div>
+      <div style="font-family:'DM Serif Display',serif;font-size:16px;color:#f6ede1;line-height:1.05">Casas del<br>Mediterráneo</div>
+    </div>
+    <sc-for list="{{ nav }}" as="n" hint-placeholder-count="6">
+      <div style="{{ n.style }}" style-hover="cursor:pointer;color:#f6ede1">
+        <span style="{{ n.dot }}"></span>{{ n.label }}<span style="{{ n.badge }}">{{ n.count }}</span>
+      </div>
+    </sc-for>
+    <div style="margin-top:auto;display:flex;align-items:center;gap:11px;padding:12px 8px;border-top:1px solid rgba(255,255,255,.08)">
+      <div style="width:34px;height:34px;border-radius:50%;background:#5b3d28;display:flex;align-items:center;justify-content:center;color:#f6ede1;font-weight:700;font-size:13px">RG</div>
+      <div><div style="font-size:13px;color:#f6ede1">Regina García</div><div style="font-size:11px;color:#8a7257">Agente · València</div></div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main style="padding:28px 38px;overflow-y:auto">
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:26px">
+      <div>
+        <div style="font-family:'Space Grotesk',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#9a5a2d">Miércoles · 18 jun 2026</div>
+        <h1 style="font-family:'DM Serif Display',serif;font-size:32px;color:#3a2415;margin-top:5px">Buenos días, Regina</h1>
+      </div>
+      <div style="display:flex;gap:10px">
+        <span style="background:#fff;border:1px solid #e0cdb3;color:#6e5640;padding:11px 18px;border-radius:11px;font-size:13px;font-weight:600">+ Nueva propiedad</span>
+        <span style="background:#c4623d;color:#fff;padding:11px 18px;border-radius:11px;font-size:13px;font-weight:600">+ Nuevo lead</span>
+      </div>
+    </div>
+
+    <!-- KPIs -->
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px">
+      <sc-for list="{{ kpis }}" as="k" hint-placeholder-count="4">
+        <div style="background:#fff;border-radius:16px;padding:20px 22px;box-shadow:0 16px 38px -32px rgba(120,60,20,.5)">
+          <div style="font-size:12px;color:#9a5a2d;letter-spacing:.04em">{{ k.label }}</div>
+          <div style="font-family:'DM Serif Display',serif;font-size:34px;color:#3a2415;margin-top:6px;line-height:1">{{ k.value }}</div>
+          <div style="{{ k.deltaStyle }}">{{ k.delta }}</div>
+        </div>
+      </sc-for>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1.55fr 1fr;gap:20px">
+      <!-- LEADS -->
+      <section style="background:#fff;border-radius:18px;padding:22px 24px;box-shadow:0 16px 38px -32px rgba(120,60,20,.5)">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
+          <h2 style="font-family:'DM Serif Display',serif;font-size:20px;color:#3a2415">Leads recientes</h2>
+          <span style="font-size:12px;color:#2c6e6a;font-weight:600">Cualificados por IA</span>
+        </div>
+        <div style="display:grid;grid-template-columns:1.6fr 1.4fr .9fr .8fr;font-family:'Space Grotesk',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#b39576;padding:0 0 10px;border-bottom:1px solid #f0e3d2">
+          <span>Cliente</span><span>Interés</span><span>Presupuesto</span><span>IA</span>
+        </div>
+        <sc-for list="{{ leads }}" as="l" hint-placeholder-count="6">
+          <div style="display:grid;grid-template-columns:1.6fr 1.4fr .9fr .8fr;align-items:center;padding:13px 0;border-bottom:1px solid #f6efe4" style-hover="background:#faf5ec">
+            <div>
+              <div style="font-size:14px;color:#3a2415;font-weight:600">{{ l.name }}</div>
+              <div style="font-size:11.5px;color:#b39576">{{ l.channel }} · {{ l.time }}</div>
+            </div>
+            <div style="font-size:13px;color:#6e5640">{{ l.interest }}</div>
+            <div style="font-size:13px;color:#3a2415;font-weight:600">{{ l.budget }}</div>
+            <div><span style="{{ l.scoreStyle }}">{{ l.score }}</span></div>
+          </div>
+        </sc-for>
+      </section>
+
+      <!-- RIGHT COLUMN -->
+      <div style="display:flex;flex-direction:column;gap:20px">
+        <!-- agenda -->
+        <section style="background:#fff;border-radius:18px;padding:22px 24px;box-shadow:0 16px 38px -32px rgba(120,60,20,.5)">
+          <h2 style="font-family:'DM Serif Display',serif;font-size:20px;color:#3a2415;margin-bottom:14px">Agenda de hoy</h2>
+          <sc-for list="{{ agenda }}" as="a" hint-placeholder-count="3">
+            <div style="display:flex;gap:14px;padding:11px 0;border-bottom:1px solid #f6efe4;align-items:center">
+              <div style="font-family:'Space Grotesk',monospace;font-size:13px;color:#c4623d;width:48px;flex:none">{{ a.time }}</div>
+              <div style="flex:1"><div style="font-size:14px;color:#3a2415">{{ a.title }}</div><div style="font-size:12px;color:#b39576">{{ a.sub }}</div></div>
+              <span style="{{ a.tagStyle }}">{{ a.tag }}</span>
+            </div>
+          </sc-for>
+        </section>
+
+        <!-- AI insight -->
+        <section style="background:#3a2415;border-radius:18px;padding:22px 24px;color:#f6ede1">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+            <h2 style="font-family:'DM Serif Display',serif;font-size:19px;color:#f6ede1">Resumen IA del día</h2>
+            <span style="width:8px;height:8px;border-radius:50%;background:#5fb0a8"></span>
+          </div>
+
+          <sc-if value="{{ noInsight }}" hint-placeholder-val="{{ true }}">
+            <p style="font-size:13.5px;line-height:1.6;color:rgba(246,237,225,.72)">Genera un resumen con las prioridades del día a partir de tus leads y agenda.</p>
+          </sc-if>
+          <sc-if value="{{ loading }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;gap:6px;padding:6px 0"><div class="dot"></div><div class="dot" style="animation-delay:.2s"></div><div class="dot" style="animation-delay:.4s"></div></div>
+          </sc-if>
+          <sc-if value="{{ hasInsight }}" hint-placeholder-val="{{ false }}">
+            <p style="font-size:13.5px;line-height:1.65;color:rgba(246,237,225,.9);white-space:pre-wrap">{{ insight }}</p>
+          </sc-if>
+
+          <button onClick="{{ generate }}" style="margin-top:16px;width:100%;background:#c4623d;color:#fff;border:none;border-radius:11px;padding:12px;font-family:'Manrope';font-weight:600;font-size:13px;cursor:pointer" style-hover="background:#a94f2e">{{ btnLabel }}</button>
+        </section>
+      </div>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1320,&quot;height&quot;:860}}">
+class Component extends DCLogic {
+  state = { loading:false, insight:null };
+
+  navItems = [
+    { label:'Panel', count:'', active:true },
+    { label:'Leads', count:'12' },
+    { label:'Propiedades', count:'48' },
+    { label:'Visitas', count:'5' },
+    { label:'Valoraciones', count:'3' },
+    { label:'Mensajes', count:'7' }
+  ];
+  leadsData = [
+    { name:'Marta Sanchis', interest:'Ático · Ruzafa', budget:'500.000 €', channel:'Web IA', time:'hace 20 min', score:'Alto' },
+    { name:'James Whitfield', interest:'Villa · Costa', budget:'780.000 €', channel:'WhatsApp', time:'hace 1 h', score:'Alto' },
+    { name:'Lucía Ferrer', interest:'Piso · El Carmen', budget:'320.000 €', channel:'Web IA', time:'hace 2 h', score:'Medio' },
+    { name:'Andreas Köhler', interest:'Apto · Malvarrosa', budget:'410.000 €', channel:'Portal', time:'hace 3 h', score:'Alto' },
+    { name:'Pablo Moreno', interest:'Loft · Cabanyal', budget:'265.000 €', channel:'WhatsApp', time:'ayer', score:'Medio' },
+    { name:'Sofía Ramos', interest:'Estudio · Botànic', budget:'200.000 €', channel:'Web IA', time:'ayer', score:'Bajo' }
+  ];
+  kpiData = [
+    { label:'Leads activos', value:'12', delta:'+3 esta semana', up:true },
+    { label:'Visitas agendadas', value:'5', delta:'2 hoy', up:true },
+    { label:'Propiedades', value:'48', delta:'6 nuevas', up:true },
+    { label:'Ventas (mes)', value:'4', delta:'+1 vs. mayo', up:true }
+  ];
+  agendaData = [
+    { time:'10:30', title:'Visita · Ático Ruzafa', sub:'Marta Sanchis', tag:'Visita' },
+    { time:'12:00', title:'Videollamada · J. Whitfield', sub:'Villa Costa · EN', tag:'Online' },
+    { time:'16:00', title:'Valoración · El Pla del Real', sub:'Firma de encargo', tag:'Tasación' },
+    { time:'18:30', title:'Visita · Apto Malvarrosa', sub:'A. Köhler', tag:'Visita' }
+  ];
+
+  async generate(){
+    if(this.state.loading) return;
+    this.setState({ loading:true });
+    const leads=this.leadsData.map(l=>`${l.name} (${l.score}): ${l.interest}, ${l.budget}, vía ${l.channel}, ${l.time}`).join('\n');
+    const agenda=this.agendaData.map(a=>`${a.time} ${a.title} — ${a.sub}`).join('\n');
+    const prompt=`Eres el copiloto del agente inmobiliario Regina García en "Casas del Mediterráneo" (València). En español, tono directo y útil, redacta un resumen del día en 3-4 frases: prioriza qué leads atender primero y por qué, y recuerda lo crítico de la agenda. Máximo 70 palabras. No uses listas con guiones, escribe en prosa breve.\n\nLEADS:\n${leads}\n\nAGENDA:\n${agenda}`;
+    try{
+      const raw=await window.claude.complete({ messages:[{ role:'user', content:prompt }] });
+      this.setState({ insight:raw.trim(), loading:false });
+    }catch(e){
+      this.setState({ loading:false, insight:'No se pudo generar el resumen. Inténtalo de nuevo en unos segundos.' });
+    }
+  }
+
+  renderVals(){
+    const navOn='display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:10px;font-size:14px;background:rgba(196,98,61,.18);color:#f6ede1;';
+    const navOff='display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:10px;font-size:14px;color:#c9b49c;';
+    const sc={ Alto:'background:#dff0ea;color:#2c6e6a;', Medio:'background:#fbecd8;color:#9a5a2d;', Bajo:'background:#f0e6da;color:#a08a72;' };
+    const tagC={ Visita:'background:#f6e0d6;color:#c4623d;', Online:'background:#dff0ea;color:#2c6e6a;', 'Tasación':'background:#efe4d4;color:#9a5a2d;' };
+    return {
+      nav:this.navItems.map(n=>({
+        label:n.label, count:n.count,
+        style:n.active?navOn:navOff,
+        dot:'width:6px;height:6px;border-radius:50%;background:'+(n.active?'#c4623d':'rgba(201,180,156,.5)')+';flex:none;',
+        badge:n.count?'margin-left:auto;font-size:11px;font-family:Space Grotesk,monospace;color:rgba(246,237,225,.6);background:rgba(255,255,255,.06);padding:2px 8px;border-radius:999px;':'display:none;'
+      })),
+      kpis:this.kpiData.map(k=>({ ...k, deltaStyle:'font-size:12px;margin-top:8px;color:'+(k.up?'#2c6e6a':'#c4623d')+';font-weight:600;' })),
+      leads:this.leadsData.map(l=>({ ...l, scoreStyle:'font-size:11.5px;font-weight:700;padding:4px 11px;border-radius:999px;'+ (sc[l.score]||sc.Bajo) })),
+      agenda:this.agendaData.map(a=>({ ...a, tagStyle:'font-size:11px;font-weight:600;padding:4px 10px;border-radius:999px;'+(tagC[a.tag]||tagC.Visita) })),
+      loading:this.state.loading, noInsight:!this.state.insight&&!this.state.loading, hasInsight:!!this.state.insight&&!this.state.loading,
+      insight:this.state.insight,
+      btnLabel:this.state.insight?'Regenerar resumen':'Generar resumen IA',
+      generate:()=>this.generate()
+    };
+  }
+}
+</script>
+</body>
+</html>

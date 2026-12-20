@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Manrope:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:#f6ede1}
+  ::selection{background:#c4623d;color:#fff}
+  input,select{font-family:'Manrope';font-size:14px;color:#3a2415;width:100%;border:1px solid #e0cdb3;background:#fff;border-radius:10px;padding:11px 13px;outline:none}
+  input:focus,select:focus{border-color:#c4623d}
+  input::placeholder{color:#bba07f}
+  label{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#9a5a2d;font-weight:600;display:block;margin-bottom:6px}
+  @keyframes blink{0%,80%,100%{opacity:.25}40%{opacity:1}}
+  @keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+  .dot{width:7px;height:7px;border-radius:50%;background:#c4623d;animation:blink 1.2s infinite}
+</style>
+</helmet>
+
+<div style="font-family:'Manrope',sans-serif;background:#f6ede1;color:#2c1d12;min-height:100vh;display:flex;flex-direction:column">
+
+  <header style="display:flex;align-items:center;gap:12px;padding:18px 40px;border-bottom:1px solid #e7d6bf">
+    <div style="width:32px;height:32px;border-radius:9px;background:#c4623d;display:flex;align-items:center;justify-content:center;color:#f6ede1;font-family:'DM Serif Display',serif;font-size:18px">C</div>
+    <div style="margin-right:auto">
+      <div style="font-family:'DM Serif Display',serif;font-size:18px;color:#3a2415;line-height:1">Casas del Mediterráneo</div>
+      <div style="font-family:'Space Grotesk',monospace;font-size:9.5px;letter-spacing:.22em;color:#b39576">VALORACIÓN GRATUITA · IA</div>
+    </div>
+    <span onClick="{{ fillExample }}" style="font-size:12px;color:#2c6e6a;font-weight:600" style-hover="cursor:pointer;text-decoration:underline">Rellenar ejemplo</span>
+  </header>
+
+  <div style="flex:1;display:grid;grid-template-columns:.85fr 1.15fr;max-width:1320px;width:100%;margin:0 auto;align-items:stretch">
+
+    <!-- FORM -->
+    <section style="padding:30px 36px;border-right:1px solid #e7d6bf">
+      <h1 style="font-family:'DM Serif Display',serif;font-size:30px;color:#3a2415;line-height:1.1">¿Cuánto vale tu vivienda?</h1>
+      <p style="font-size:14px;color:#6e5640;margin-top:6px;margin-bottom:24px">Estimación instantánea basada en datos del mercado de València. Gratis y sin compromiso.</p>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+        <div style="grid-column:1/3"><label>Zona / barrio</label><input value="{{ f.zona }}" onInput="{{ onZona }}" placeholder="Ej: Ruzafa · València" /></div>
+        <div><label>Tipo</label><select value="{{ f.tipo }}" onChange="{{ onTipo }}"><option>Piso</option><option>Ático</option><option>Apartamento</option><option>Chalet</option><option>Casa</option><option>Dúplex</option><option>Estudio</option></select></div>
+        <div><label>Superficie (m²)</label><input value="{{ f.m2 }}" onInput="{{ onM2 }}" placeholder="110" /></div>
+        <div><label>Habitaciones</label><input value="{{ f.hab }}" onInput="{{ onHab }}" placeholder="3" /></div>
+        <div><label>Baños</label><input value="{{ f.banos }}" onInput="{{ onBanos }}" placeholder="2" /></div>
+        <div><label>Estado</label><select value="{{ f.estado }}" onChange="{{ onEstado }}"><option>Reformado</option><option>Buen estado</option><option>A reformar</option><option>Obra nueva</option></select></div>
+        <div><label>Planta / año aprox.</label><input value="{{ f.extra }}" onInput="{{ onExtra }}" placeholder="Planta 4 · 2005" /></div>
+      </div>
+
+      <label style="margin-top:20px">Extras</label>
+      <div style="display:flex;flex-wrap:wrap;gap:8px">
+        <sc-for list="{{ featureChips }}" as="c" hint-placeholder-count="8">
+          <span onClick="{{ c.toggle }}" style="{{ c.style }}" style-hover="cursor:pointer">{{ c.label }}</span>
+        </sc-for>
+      </div>
+
+      <button onClick="{{ generate }}" style="margin-top:26px;width:100%;background:#c4623d;color:#fff;border:none;border-radius:12px;padding:15px;font-family:'Manrope';font-weight:700;font-size:15px;cursor:pointer" style-hover="background:#a94f2e">Valorar con IA</button>
+      <p style="font-size:11px;color:#b39576;margin-top:12px;line-height:1.5;text-align:center">Estimación orientativa generada por IA. Una valoración oficial la realiza un agente tras visita.</p>
+    </section>
+
+    <!-- RESULT -->
+    <section style="padding:30px 36px;background:#efe4d4;display:flex;flex-direction:column;min-height:0">
+      <div style="font-family:'Space Grotesk',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#9a5a2d;margin-bottom:18px">Estimación de valor</div>
+
+      <sc-if value="{{ isEmpty }}" hint-placeholder-val="{{ true }}">
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#b39576;gap:14px;padding:40px">
+          <div style="width:54px;height:54px;border-radius:12px;border:1.5px dashed #c9aa86"></div>
+          <p style="font-size:14px;line-height:1.55;max-width:260px">Introduce los datos y pulsa <b style="color:#9a5a2d">Valorar</b>. La estimación con su rango y comparables aparecerá aquí.</p>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ loading }}" hint-placeholder-val="{{ false }}">
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;color:#9a5a2d">
+          <div style="display:flex;gap:6px"><div class="dot"></div><div class="dot" style="animation-delay:.2s"></div><div class="dot" style="animation-delay:.4s"></div></div>
+          <p style="font-size:13px">Analizando el mercado de València…</p>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ hasResult }}" hint-placeholder-val="{{ false }}">
+        <div style="flex:1;overflow-y:auto;padding-right:4px">
+          <!-- big value -->
+          <div style="background:#3a2415;border-radius:18px;padding:26px 28px;color:#f6ede1">
+            <div style="font-size:12px;letter-spacing:.08em;color:#e89f6d">Valor estimado</div>
+            <div style="font-family:'DM Serif Display',serif;font-size:46px;line-height:1.05;margin-top:4px">€{{ r.valor }}</div>
+            <div style="font-size:13px;color:rgba(246,237,225,.7);margin-top:4px">{{ r.precioM2 }} €/m² · {{ r.confianza }}</div>
+            <!-- range bar -->
+            <div style="margin-top:22px">
+              <div style="height:7px;background:rgba(246,237,225,.18);border-radius:99px;position:relative;overflow:hidden">
+                <div style="position:absolute;left:18%;right:18%;top:0;bottom:0;background:#c4623d;border-radius:99px;transform-origin:left;animation:grow .6s ease"></div>
+              </div>
+              <div style="display:flex;justify-content:space-between;font-size:12px;color:rgba(246,237,225,.7);margin-top:8px">
+                <span>Mín · €{{ r.min }}</span><span>Máx · €{{ r.max }}</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- factors -->
+          <div style="background:#fff;border-radius:16px;padding:20px 22px;margin-top:14px;box-shadow:0 16px 38px -30px rgba(120,60,20,.5)">
+            <div style="font-family:'Space Grotesk',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#c4623d;margin-bottom:12px">Factores que influyen</div>
+            <div style="display:flex;flex-direction:column;gap:10px">
+              <sc-for list="{{ r.factores }}" as="ff" hint-placeholder-count="4">
+                <div style="display:flex;gap:11px;align-items:flex-start;font-size:14px;color:#4a3526">
+                  <span style="{{ ff.dot }}">{{ ff.sign }}</span>{{ ff.texto }}
+                </div>
+              </sc-for>
+            </div>
+          </div>
+
+          <!-- comparables -->
+          <div style="background:#fff;border-radius:16px;padding:20px 22px;margin-top:14px;box-shadow:0 16px 38px -30px rgba(120,60,20,.5)">
+            <div style="font-family:'Space Grotesk',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#c4623d;margin-bottom:12px">Comparables en la zona</div>
+            <div style="display:flex;flex-direction:column;gap:0">
+              <sc-for list="{{ r.comparables }}" as="c" hint-placeholder-count="3">
+                <div style="display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid #f3eadd;font-size:14px">
+                  <span style="color:#4a3526">{{ c.desc }}</span><span style="font-family:'DM Serif Display',serif;color:#c4623d;font-size:17px">€{{ c.precio }}</span>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+
+          <!-- CTA -->
+          <div style="background:#e7d6bf;border-radius:16px;padding:18px 22px;margin-top:14px;display:flex;align-items:center;gap:16px">
+            <div style="flex:1">
+              <div style="font-family:'DM Serif Display',serif;font-size:18px;color:#3a2415">¿Quieres la valoración oficial?</div>
+              <div style="font-size:13px;color:#6e5640;margin-top:2px">{{ r.recomendacion }}</div>
+            </div>
+            <span style="background:#c4623d;color:#fff;padding:11px 20px;border-radius:11px;font-size:13px;font-weight:600;white-space:nowrap">Pedir visita</span>
+          </div>
+        </div>
+      </sc-if>
+    </section>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1320,&quot;height&quot;:900}}">
+class Component extends DCLogic {
+  state = {
+    f: { zona:'', tipo:'Piso', m2:'', hab:'', banos:'', estado:'Buen estado', extra:'', features:[] },
+    loading:false, result:null
+  };
+  featureOpts = ['Terraza','Ascensor','Garaje','Piscina','Vistas','Trastero','Aire acond.','Exterior'];
+
+  set(k,v){ this.setState(s=>({ f:{ ...s.f, [k]:v } })); }
+  toggleFeature(n){ this.setState(s=>{ const has=s.f.features.includes(n); return { f:{ ...s.f, features: has? s.f.features.filter(x=>x!==n):[...s.f.features,n] } }; }); }
+  fillExample(){ this.setState({ f:{ zona:'Ruzafa · València', tipo:'Ático', m2:'110', hab:'3', banos:'2', estado:'Reformado', extra:'Planta 5 · 2008', features:['Terraza','Ascensor','Exterior'] } }); }
+
+  async generate(){
+    if(this.state.loading) return;
+    const f=this.state.f;
+    this.setState({ loading:true });
+    const prompt=`Eres tasador inmobiliario de "Casas del Mediterráneo" en València. Estima de forma realista el valor de mercado de esta vivienda usando precios típicos de València por barrio (Ruzafa ~3.500-4.500€/m², El Carmen ~3.000-4.000, Malvarrosa ~3.000-3.800, Pla del Real ~3.800-5.000, Cabanyal ~2.800-3.800, zonas residenciales/chalets variable).\n\nVIVIENDA:\n- Zona: ${f.zona||'València'}\n- Tipo: ${f.tipo}\n- Superficie: ${f.m2||'90'} m²\n- Habitaciones: ${f.hab||'n/d'}\n- Baños: ${f.banos||'n/d'}\n- Estado: ${f.estado}\n- Detalle: ${f.extra||'-'}\n- Extras: ${f.features.join(', ')||'ninguno'}\n\nDevuelve SOLO JSON válido, sin texto alrededor. Importes como string con separador de miles por punto (ej "495.000"):\n{"valor":"495.000","min":"460.000","max":"530.000","precioM2":"4.100","confianza":"Confianza media-alta","factores":[{"sign":"+","texto":"..."},{"sign":"-","texto":"..."}],"comparables":[{"desc":"Ático 100m² reformado, misma zona","precio":"479.000"}],"recomendacion":"frase corta animando a la valoración oficial"}\n\nIncluye 3-4 factores (mezcla + y -) y 3 comparables plausibles de la zona.`;
+    try{
+      const raw=await window.claude.complete({ messages:[{ role:'user', content:prompt }] });
+      const json=JSON.parse(raw.slice(raw.indexOf('{'), raw.lastIndexOf('}')+1));
+      this.setState({ result:json, loading:false });
+    }catch(e){
+      this.setState({ loading:false, result:{ valor:'—', min:'—', max:'—', precioM2:'—', confianza:'No disponible', factores:[{sign:'-',texto:'No se pudo calcular, inténtalo de nuevo.'}], comparables:[], recomendacion:'Vuelve a intentarlo en unos segundos.' } });
+    }
+  }
+
+  renderVals(){
+    const f=this.state.f; const r=this.state.result;
+    const plus='width:22px;height:22px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;background:#dff0ea;color:#2c6e6a;';
+    const minus='width:22px;height:22px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;background:#f6e0d6;color:#c4623d;';
+    const result = r ? { ...r, factores:(r.factores||[]).map(x=>({ ...x, dot: x.sign==='+'?plus:minus })) } : null;
+    const chipOff='border:1px solid #e0cdb3;background:#fff;color:#6e5640;'; const chipOn='border:1px solid #c4623d;background:#c4623d;color:#fff;';
+    return {
+      f,
+      featureChips:this.featureOpts.map(label=>({ label, toggle:()=>this.toggleFeature(label), style:'font-size:12.5px;padding:8px 13px;border-radius:999px;'+(f.features.includes(label)?chipOn:chipOff) })),
+      onZona:(e)=>this.set('zona',e.target.value), onTipo:(e)=>this.set('tipo',e.target.value), onM2:(e)=>this.set('m2',e.target.value),
+      onHab:(e)=>this.set('hab',e.target.value), onBanos:(e)=>this.set('banos',e.target.value), onEstado:(e)=>this.set('estado',e.target.value), onExtra:(e)=>this.set('extra',e.target.value),
+      fillExample:()=>this.fillExample(), generate:()=>this.generate(),
+      loading:this.state.loading, isEmpty:!r&&!this.state.loading, hasResult:!!r&&!this.state.loading, r:result
+    };
+  }
+}
+</script>
+</body>
+</html>

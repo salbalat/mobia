@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Manrope:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:#f6ede1}
+  ::selection{background:#c4623d;color:#fff}
+  .ph{background-color:#e7ded3;background-image:repeating-linear-gradient(135deg,rgba(0,0,0,0.035) 0 2px,transparent 2px 11px);position:relative}
+  .phlab{position:absolute;left:10px;bottom:9px;font-family:'Space Grotesk',monospace;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:rgba(40,30,20,.4)}
+  input::placeholder{color:#b39576}
+  @keyframes blink{0%,80%,100%{opacity:.25}40%{opacity:1}}
+  .dot{width:7px;height:7px;border-radius:50%;background:#c4623d;animation:blink 1.2s infinite}
+</style>
+</helmet>
+
+<div style="font-family:'Manrope',sans-serif;background:#f6ede1;color:#2c1d12;min-height:100vh;display:flex;flex-direction:column">
+
+  <!-- header -->
+  <header style="display:flex;align-items:center;gap:12px;padding:18px 40px;border-bottom:1px solid #e7d6bf;background:#f6ede1;position:sticky;top:0;z-index:20">
+    <div style="width:32px;height:32px;border-radius:9px;background:#c4623d;display:flex;align-items:center;justify-content:center;color:#f6ede1;font-family:'DM Serif Display',serif;font-size:18px">C</div>
+    <div style="margin-right:auto">
+      <div style="font-family:'DM Serif Display',serif;font-size:18px;color:#3a2415;line-height:1">Casas del Mediterráneo</div>
+      <div style="font-family:'Space Grotesk',monospace;font-size:9.5px;letter-spacing:.22em;color:#b39576">ASISTENTE IA · VALÈNCIA</div>
+    </div>
+    <span style="display:flex;align-items:center;gap:7px;font-size:12px;color:#2c6e6a;font-weight:600"><span style="width:7px;height:7px;border-radius:50%;background:#2c6e6a"></span>En línea 24/7</span>
+  </header>
+
+  <div style="flex:1;display:grid;grid-template-columns:1.15fr .85fr;max-width:1320px;width:100%;margin:0 auto;align-items:stretch">
+
+    <!-- ===== CONVERSATION COLUMN ===== -->
+    <section style="display:flex;flex-direction:column;padding:34px 40px 0;border-right:1px solid #e7d6bf;min-height:0">
+
+      <!-- intro (only before first message) -->
+      <sc-if value="{{ notStarted }}" hint-placeholder-val="{{ true }}">
+        <div style="margin:auto 0;max-width:560px">
+          <span style="display:inline-block;background:#e7d6bf;color:#9a5a2d;font-size:12px;letter-spacing:.05em;padding:6px 14px;border-radius:999px;margin-bottom:20px">Búsqueda inteligente</span>
+          <h1 style="font-family:'DM Serif Display',serif;font-size:46px;line-height:1.05;color:#3a2415">Describe tu casa ideal y la encuentro por ti.</h1>
+          <p style="font-size:16px;line-height:1.6;color:#6e5640;margin-top:18px">Cuéntame en tus palabras qué buscas —zona, presupuesto, ambiente— y te enseño las viviendas que mejor encajan en València.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:26px">
+            <sc-for list="{{ chips }}" as="c" hint-placeholder-count="3">
+              <span onClick="{{ c.send }}" style="background:#fff;border:1px solid #e7d6bf;color:#6e5640;font-size:13px;padding:10px 16px;border-radius:999px" style-hover="cursor:pointer;border-color:#c4623d;color:#c4623d">{{ c.label }}</span>
+            </sc-for>
+          </div>
+        </div>
+      </sc-if>
+
+      <!-- thread -->
+      <sc-if value="{{ started }}" hint-placeholder-val="{{ false }}">
+        <div style="flex:1;overflow-y:auto;padding:6px 4px 20px;display:flex;flex-direction:column;gap:16px">
+          <sc-for list="{{ messages }}" as="m" hint-placeholder-count="2">
+            <div style="{{ m.row }}">
+              <div style="{{ m.bubble }}">{{ m.text }}</div>
+            </div>
+          </sc-for>
+          <sc-if value="{{ loading }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;gap:5px;padding:14px 18px;background:#fff;border-radius:16px 16px 16px 4px;width:fit-content;border:1px solid #f0e3d2">
+              <div class="dot"></div><div class="dot" style="animation-delay:.2s"></div><div class="dot" style="animation-delay:.4s"></div>
+            </div>
+          </sc-if>
+        </div>
+      </sc-if>
+
+      <!-- composer -->
+      <div style="padding:16px 0 26px;background:#f6ede1;position:sticky;bottom:0">
+        <div style="display:flex;gap:10px;background:#fff;border:1px solid #e7d6bf;border-radius:16px;padding:8px 8px 8px 18px;align-items:center;box-shadow:0 14px 36px -28px rgba(120,60,20,.6)">
+          <input value="{{ inputVal }}" onInput="{{ onInput }}" onKeyDown="{{ onKey }}" placeholder="Ej: ático luminoso cerca del mar, 3 hab, hasta 500.000 €…" style="flex:1;border:none;outline:none;background:transparent;font-family:'Manrope';font-size:15px;color:#3a2415;padding:8px 0" />
+          <button onClick="{{ send }}" style="background:#c4623d;color:#fff;border:none;border-radius:11px;width:44px;height:44px;font-size:18px;cursor:pointer;flex:none" style-hover="background:#a94f2e">→</button>
+        </div>
+        <div style="font-family:'Space Grotesk',monospace;font-size:10px;letter-spacing:.04em;color:#b39576;margin-top:9px;text-align:center">La IA recomienda sobre el catálogo real · Pulsa Intro para enviar</div>
+      </div>
+    </section>
+
+    <!-- ===== RECOMMENDATIONS COLUMN ===== -->
+    <section style="padding:30px 36px;background:#efe4d4;display:flex;flex-direction:column;min-height:0">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px">
+        <div style="font-family:'Space Grotesk',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#9a5a2d">Recomendado para ti</div>
+        <div style="font-family:'Space Grotesk',monospace;font-size:11px;color:#b39576">{{ recCount }}</div>
+      </div>
+
+      <sc-if value="{{ noRecs }}" hint-placeholder-val="{{ true }}">
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#b39576;gap:14px;padding:30px">
+          <div style="width:54px;height:54px;border-radius:50%;border:1.5px dashed #c9aa86"></div>
+          <p style="font-size:14px;line-height:1.55;max-width:240px">Cuando me cuentes qué buscas, aquí aparecerán las viviendas que mejor encajan.</p>
+        </div>
+      </sc-if>
+
+      <div style="display:flex;flex-direction:column;gap:14px;overflow-y:auto;padding-right:2px">
+        <sc-for list="{{ recommended }}" as="p" hint-placeholder-count="0">
+          <div style="background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 14px 34px -28px rgba(120,60,20,.55);display:flex">
+            <div class="ph" style="width:124px;flex:none">
+              <div style="position:absolute;top:10px;left:10px;background:#c4623d;color:#fff;padding:4px 9px;border-radius:999px;font-size:10px">{{ p.tag }}</div>
+            </div>
+            <div style="padding:14px 16px;flex:1">
+              <div style="font-family:'DM Serif Display',serif;font-size:18px;color:#3a2415;line-height:1.1">{{ p.name }}</div>
+              <div style="font-size:12px;color:#8a7257;margin-top:3px">{{ p.zone }}</div>
+              <div style="font-size:12px;color:#6e5640;margin-top:9px">{{ p.beds }} hab · {{ p.baths }} baños · {{ p.m2 }} m²</div>
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-top:11px">
+                <div style="font-family:'DM Serif Display',serif;font-size:19px;color:#c4623d">€{{ p.price }}</div>
+                <span style="font-size:12px;color:#2c6e6a;font-weight:600">Ver ficha</span>
+              </div>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+
+      <!-- lead capture -->
+      <sc-if value="{{ qualified }}" hint-placeholder-val="{{ false }}">
+        <div style="margin-top:16px;background:#3a2415;border-radius:16px;padding:18px 20px;color:#f6ede1">
+          <div style="font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#e89f6d;margin-bottom:6px">Siguiente paso</div>
+          <div style="font-family:'DM Serif Display',serif;font-size:19px;line-height:1.2">¿Agendamos una visita con un agente?</div>
+          <div style="display:flex;gap:10px;margin-top:14px">
+            <span style="background:#c4623d;color:#fff;padding:10px 18px;border-radius:10px;font-size:13px;font-weight:600">Reservar visita</span>
+            <span style="border:1px solid rgba(246,237,225,.3);padding:10px 18px;border-radius:10px;font-size:13px">WhatsApp</span>
+          </div>
+        </div>
+      </sc-if>
+    </section>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1320,&quot;height&quot;:860}}">
+class Component extends DCLogic {
+  state = { messages: [], input: '', loading: false, recIds: [], qualified: false };
+
+  catalog = [
+    { id:'ruzafa', name:'Ático en Ruzafa', zone:'Ruzafa · València', price:'495.000', beds:3, baths:2, m2:110, tag:'Destacado', traits:'luminoso, gran terraza, reformado, barrio de moda, cerca del centro' },
+    { id:'carmen', name:'Piso en El Carmen', zone:'El Carmen · Ciutat Vella', price:'320.000', beds:2, baths:1, m2:78, tag:'Oportunidad', traits:'casco histórico, muy céntrico, a 5 min del Mercado Central, para reformar, ideal inversión o alquiler' },
+    { id:'canada', name:'Chalet en La Cañada', zone:'La Cañada · Paterna', price:'780.000', beds:5, baths:4, m2:320, tag:'Exclusiva', traits:'piscina, jardín amplio, familiar, zona residencial tranquila' },
+    { id:'malva', name:'Apartamento en La Malvarrosa', zone:'Playa Malvarrosa', price:'410.000', beds:3, baths:2, m2:95, tag:'Primera línea', traits:'primera línea de playa, vistas al mar, luminoso, cerca del paseo' },
+    { id:'plareal', name:'Casa en El Pla del Real', zone:'El Pla del Real', price:'1.150.000', beds:6, baths:5, m2:410, tag:'Obra nueva', traits:'vivienda de lujo, obra nueva, muy amplia, acabados premium' },
+    { id:'cabanyal', name:'Loft en El Cabanyal', zone:'El Cabanyal', price:'265.000', beds:1, baths:1, m2:65, tag:'Reformado', traits:'moderno, junto a la playa, ideal primera vivienda o inversión/alquiler' },
+    { id:'patacona', name:'Dúplex en La Patacona', zone:'La Patacona · Alboraia', price:'365.000', beds:3, baths:2, m2:105, tag:'Familiar', traits:'cerca de la playa, terraza grande, familiar, zona en auge' },
+    { id:'botanic', name:'Estudio en El Botànic', zone:'El Botànic · Extramurs', price:'198.000', beds:1, baths:1, m2:48, tag:'Económico', traits:'económico, céntrico, primera vivienda, buena rentabilidad en alquiler' }
+  ];
+
+  chipDefs = [
+    'Ático luminoso cerca del mar, 3 hab, hasta 500.000 €',
+    'Piso céntrico cerca del Mercado Central',
+    'Algo para invertir y alquilar, presupuesto ajustado',
+    'Chalet familiar con jardín y piscina'
+  ];
+
+  componentDidUpdate() {
+    const t = this._thread;
+    if (t) t.scrollTop = t.scrollHeight;
+  }
+
+  async run(text) {
+    const userText = (text != null ? text : this.state.input).trim();
+    if (!userText || this.state.loading) return;
+    const history = [...this.state.messages, { role:'user', text:userText }];
+    this.setState({ messages: history, input:'', loading:true });
+
+    const cat = this.catalog.map(p => `- ${p.id} | ${p.name} | ${p.zone} | ${p.price}€ | ${p.beds}hab ${p.baths}baños ${p.m2}m² | ${p.traits}`).join('\n');
+    const convo = history.map(m => (m.role === 'user' ? 'Cliente' : 'Asistente') + ': ' + m.text).join('\n');
+    const prompt = `Eres el asistente inmobiliario de "Casas del Mediterráneo", una agencia de València desde 1996. Hablas en español, con tono cercano, profesional y breve.\n\nCATÁLOGO DE VIVIENDAS:\n${cat}\n\nCONVERSACIÓN HASTA AHORA:\n${convo}\n\nResponde SOLO con un objeto JSON válido, sin texto alrededor, con esta forma:\n{"reply":"respuesta conversacional de 1-3 frases; recomienda y, si falta info, haz UNA pregunta para cualificar (presupuesto, zona, nº habitaciones o uso)","recommend":["id","id"],"qualified":true}\n\nReglas: "recommend" son IDs EXACTOS del catálogo que mejor encajan (0 a 3, los más relevantes; vacío si aún no hay datos). "qualified" es true solo cuando ya conoces zona/uso y presupuesto aproximado. No inventes viviendas fuera del catálogo.`;
+
+    try {
+      const raw = await window.claude.complete({ messages:[{ role:'user', content:prompt }] });
+      const json = JSON.parse(raw.slice(raw.indexOf('{'), raw.lastIndexOf('}') + 1));
+      const ids = (json.recommend || []).filter(id => this.catalog.some(p => p.id === id));
+      this.setState({
+        messages: [...history, { role:'assistant', text: json.reply || 'Cuéntame un poco más para afinar la búsqueda.' }],
+        recIds: ids.length ? ids : this.state.recIds,
+        qualified: !!json.qualified || this.state.qualified,
+        loading:false
+      });
+    } catch (e) {
+      this.setState({
+        messages: [...history, { role:'assistant', text:'Perdona, no he podido procesar eso. ¿Puedes reformularlo? Por ejemplo: zona, número de habitaciones y presupuesto.' }],
+        loading:false
+      });
+    }
+  }
+
+  renderVals() {
+    const msgs = this.state.messages.map(m => {
+      const user = m.role === 'user';
+      return {
+        text: m.text,
+        row: 'display:flex;justify-content:' + (user ? 'flex-end' : 'flex-start'),
+        bubble: 'max-width:80%;padding:13px 17px;font-size:14.5px;line-height:1.5;' + (user
+          ? 'background:#c4623d;color:#fff;border-radius:16px 16px 4px 16px'
+          : 'background:#fff;color:#3a2415;border-radius:16px 16px 16px 4px;border:1px solid #f0e3d2')
+      };
+    });
+    const map = Object.fromEntries(this.catalog.map(p => [p.id, p]));
+    const recommended = this.state.recIds.map(id => map[id]).filter(Boolean);
+    return {
+      notStarted: this.state.messages.length === 0,
+      started: this.state.messages.length > 0,
+      messages: msgs,
+      loading: this.state.loading,
+      inputVal: this.state.input,
+      recommended,
+      noRecs: recommended.length === 0,
+      recCount: recommended.length ? recommended.length + ' viviendas' : '',
+      qualified: this.state.qualified && recommended.length > 0,
+      chips: this.chipDefs.map(label => ({ label, send: () => this.run(label) })),
+      onInput: (e) => this.setState({ input: e.target.value }),
+      onKey: (e) => { if (e.key === 'Enter') { e.preventDefault(); this.run(); } },
+      send: () => this.run(),
+      setThread: (el) => { this._thread = el; }
+    };
+  }
+}
+</script>
+</body>
+</html>

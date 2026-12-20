@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Serif+Display&family=Manrope:wght@300;400;500;600;700;800&family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:#16110d}
+  ::selection{background:#c4623d;color:#fff}
+  .ph{background-color:#e7ded3;background-image:repeating-linear-gradient(135deg,rgba(0,0,0,0.035) 0 2px,transparent 2px 11px);position:relative}
+  .ph-dark{background-color:#221b15;background-image:repeating-linear-gradient(135deg,rgba(255,255,255,0.05) 0 2px,transparent 2px 11px)}
+  .phlab{position:absolute;left:12px;bottom:11px;font-family:'Space Grotesk',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:rgba(40,30,20,.45)}
+  .phlab-l{color:rgba(255,255,255,.5)}
+</style>
+</helmet>
+
+<div style="font-family:'Manrope',sans-serif;background:#16110d;min-height:100vh">
+
+  <!-- ===== EXPLORER TOOLBAR (demo chrome, not part of product) ===== -->
+  <div style="position:sticky;top:0;z-index:90;background:#16110d;border-bottom:1px solid rgba(255,255,255,.08);display:flex;align-items:center;gap:20px;padding:11px 22px;flex-wrap:wrap">
+    <div style="display:flex;align-items:center;gap:9px;margin-right:auto">
+      <div style="width:7px;height:7px;border-radius:50%;background:#c4623d"></div>
+      <span style="font-family:'Space Grotesk',monospace;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.55)">Casas del Mediterráneo · Explorador de direcciones</span>
+    </div>
+    <div style="display:flex;gap:6px;align-items:center">
+      <button onClick="{{ setDir1 }}" style="{{ d1Style }}" style-hover="opacity:.85;cursor:pointer">01 · Lujo</button>
+      <button onClick="{{ setDir2 }}" style="{{ d2Style }}" style-hover="opacity:.85;cursor:pointer">02 · Cálido</button>
+      <button onClick="{{ setDir3 }}" style="{{ d3Style }}" style-hover="opacity:.85;cursor:pointer">03 · Editorial</button>
+    </div>
+    <div style="width:1px;height:20px;background:rgba(255,255,255,.12)"></div>
+    <div style="display:flex;gap:0;align-items:center;border:1px solid rgba(255,255,255,.18);border-radius:999px;overflow:hidden">
+      <button onClick="{{ setES }}" style="{{ esStyle }}" style-hover="cursor:pointer">ES</button>
+      <button onClick="{{ setEN }}" style="{{ enStyle }}" style-hover="cursor:pointer">EN</button>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- ===============   DIR 1 · LUJO MINIMALISTA   =============== -->
+  <!-- ============================================================ -->
+  <sc-if value="{{ isLujo }}" hint-placeholder-val="{{ true }}">
+  <div data-screen-label="Dirección 1 · Lujo" style="background:#faf8f4;color:#1c1a17">
+
+    <header style="display:flex;align-items:center;justify-content:space-between;padding:26px 56px;max-width:1440px;margin:0 auto">
+      <nav style="display:flex;gap:30px;flex:1">
+        <span style="font-size:13px;letter-spacing:.04em;color:#5b554c">{{ t.nav1 }}</span>
+        <span style="font-size:13px;letter-spacing:.04em;color:#5b554c">{{ t.nav2 }}</span>
+        <span style="font-size:13px;letter-spacing:.04em;color:#5b554c">{{ t.nav3 }}</span>
+      </nav>
+      <div style="font-family:'Cormorant Garamond',serif;font-size:25px;letter-spacing:.02em;text-align:center;flex:1;line-height:1">Casas del Mediterráneo<div style="font-family:'Space Grotesk',monospace;font-size:8.5px;letter-spacing:.42em;color:#a99e8d;margin-top:3px">VALÈNCIA · DESDE 1996</div></div>
+      <div style="display:flex;gap:26px;flex:1;justify-content:flex-end;align-items:center">
+        <span style="font-size:13px;letter-spacing:.04em;color:#5b554c">{{ t.nav4 }}</span>
+        <span style="font-size:13px;letter-spacing:.04em;color:#1c1a17;border-bottom:1px solid #1c1a17;padding-bottom:2px">{{ t.compareNav }}</span>
+      </div>
+    </header>
+
+    <!-- hero -->
+    <section style="position:relative;max-width:1440px;margin:0 auto;padding:0 56px">
+      <div class="ph" style="height:560px;border-radius:3px;overflow:hidden;display:flex;align-items:flex-end">
+        <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,15,10,0) 35%,rgba(20,15,10,.55) 100%)"></div>
+        <span class="phlab">FOTO · VILLA FRENTE AL MAR · 1600×900</span>
+        <div style="position:relative;padding:54px 56px;color:#fff;max-width:680px">
+          <div style="font-family:'Space Grotesk',monospace;font-size:11px;letter-spacing:.28em;text-transform:uppercase;opacity:.85;margin-bottom:18px">{{ t.heroKicker }}</div>
+          <h1 style="font-family:'Cormorant Garamond',serif;font-weight:500;font-size:62px;line-height:1.02;letter-spacing:.01em">{{ t.heroTitle }}</h1>
+        </div>
+      </div>
+      <!-- floating search -->
+      <div style="background:#fff;box-shadow:0 24px 60px -28px rgba(28,20,12,.35);border-radius:3px;margin:-38px 40px 0;position:relative;display:flex;align-items:stretch">
+        <div style="flex:2.2;padding:20px 26px;border-right:1px solid #eee7db">
+          <div style="font-family:'Space Grotesk',monospace;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#a99e8d;margin-bottom:6px">{{ t.fZone }}</div>
+          <div style="font-size:15px;color:#1c1a17">{{ t.searchPlaceholder }}</div>
+        </div>
+        <div style="flex:1.3;padding:20px 26px;border-right:1px solid #eee7db">
+          <div style="font-family:'Space Grotesk',monospace;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#a99e8d;margin-bottom:6px">{{ t.fPrice }}</div>
+          <div style="font-size:15px;color:#1c1a17">{{ t.anyPrice }}</div>
+        </div>
+        <div style="flex:1.3;padding:20px 26px">
+          <div style="font-family:'Space Grotesk',monospace;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#a99e8d;margin-bottom:6px">{{ t.fRooms }}</div>
+          <div style="font-size:15px;color:#1c1a17">{{ t.anyRooms }}</div>
+        </div>
+        <button style="background:#1c1a17;color:#fff;border:none;padding:0 44px;font-family:'Manrope';font-size:14px;letter-spacing:.04em;cursor:pointer" style-hover="background:#c4623d">{{ t.searchBtn }}</button>
+      </div>
+    </section>
+
+    <!-- featured -->
+    <section style="max-width:1440px;margin:0 auto;padding:96px 56px 30px">
+      <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:42px">
+        <div>
+          <div style="font-family:'Space Grotesk',monospace;font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:#c4623d;margin-bottom:12px">{{ t.featuredKicker }}</div>
+          <h2 style="font-family:'Cormorant Garamond',serif;font-weight:500;font-size:42px;line-height:1">{{ t.featuredTitle }}</h2>
+        </div>
+        <span style="font-size:13px;letter-spacing:.04em;color:#1c1a17;border-bottom:1px solid #1c1a17;padding-bottom:3px">{{ t.viewAll }}</span>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:34px 30px">
+        <sc-for list="{{ properties }}" as="p" hint-placeholder-count="6">
+          <div>
+            <div class="ph" style="height:300px;border-radius:2px;overflow:hidden">
+              <div style="position:absolute;top:16px;left:16px;background:rgba(250,248,244,.92);padding:6px 12px;font-family:'Space Grotesk',monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#1c1a17">{{ p.tag }}</div>
+              <span class="phlab">{{ p.photolab }}</span>
+            </div>
+            <div style="padding:18px 2px 0">
+              <div style="display:flex;justify-content:space-between;align-items:baseline">
+                <h3 style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:24px;line-height:1.1">{{ p.name }}</h3>
+                <div style="font-family:'Cormorant Garamond',serif;font-size:24px;color:#c4623d">€{{ p.price }}</div>
+              </div>
+              <div style="font-size:13px;color:#8a8275;margin-top:5px">{{ p.zone }}</div>
+              <div style="display:flex;gap:16px;margin-top:13px;font-size:13px;color:#5b554c;border-top:1px solid #eee7db;padding-top:13px">
+                <span>{{ p.beds }} {{ t.bd }}</span><span>{{ p.baths }} {{ t.ba }}</span><span>{{ p.m2 }} m²</span>
+                <span onClick="{{ p.toggle }}" style="{{ p.cmpStyle }}" style-hover="cursor:pointer;opacity:.7">{{ p.cmpLabel }}</span>
+              </div>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+
+    <!-- feature split -->
+    <section style="max-width:1440px;margin:0 auto;padding:70px 56px 110px;display:grid;grid-template-columns:1fr 1fr;gap:30px">
+      <div class="ph" style="height:360px;border-radius:3px;display:flex;align-items:center;justify-content:center;overflow:hidden">
+        <span class="phlab">MAPA · VALÈNCIA</span>
+        <div style="position:relative;text-align:center;padding:40px">
+          <h3 style="font-family:'Cormorant Garamond',serif;font-weight:500;font-size:34px;line-height:1.05">{{ t.mapTitle }}</h3>
+          <p style="font-size:14px;color:#5b554c;max-width:300px;margin:14px auto 0;line-height:1.55">{{ t.mapSub }}</p>
+        </div>
+      </div>
+      <div class="ph-dark" style="height:360px;border-radius:3px;display:flex;align-items:center;justify-content:center;overflow:hidden;color:#fff">
+        <span class="phlab phlab-l">VÍDEO · TOUR 360°</span>
+        <div style="position:relative;text-align:center;padding:40px">
+          <div style="width:62px;height:62px;border-radius:50%;border:1px solid rgba(255,255,255,.5);margin:0 auto 22px;display:flex;align-items:center;justify-content:center"><div style="width:0;height:0;border-left:13px solid #fff;border-top:8px solid transparent;border-bottom:8px solid transparent;margin-left:4px"></div></div>
+          <h3 style="font-family:'Cormorant Garamond',serif;font-weight:500;font-size:34px;line-height:1.05">{{ t.tourTitle }}</h3>
+          <p style="font-size:14px;color:rgba(255,255,255,.7);max-width:300px;margin:14px auto 0;line-height:1.55">{{ t.tourSub }}</p>
+        </div>
+      </div>
+    </section>
+
+    <footer style="border-top:1px solid #eee7db;padding:36px 56px;max-width:1440px;margin:0 auto;display:flex;justify-content:space-between;align-items:center">
+      <span style="font-family:'Cormorant Garamond',serif;font-size:18px">Casas del Mediterráneo</span>
+      <span style="font-size:12px;color:#a99e8d">Gran Vía Marqués del Turia 46 · València · info@casasdelmediterraneo.com</span>
+    </footer>
+  </div>
+  </sc-if>
+
+  <!-- ============================================================ -->
+  <!-- ==============   DIR 2 · CÁLIDO MEDITERRÁNEO   ============= -->
+  <!-- ============================================================ -->
+  <sc-if value="{{ isCalido }}" hint-placeholder-val="{{ true }}">
+  <div data-screen-label="Dirección 2 · Cálido" style="background:#f6ede1;color:#2c1d12">
+
+    <header style="display:flex;align-items:center;gap:34px;padding:22px 52px;max-width:1380px;margin:0 auto">
+      <div style="display:flex;align-items:center;gap:11px;margin-right:auto">
+        <div style="width:34px;height:34px;border-radius:9px;background:#c4623d;display:flex;align-items:center;justify-content:center;color:#f6ede1;font-family:'DM Serif Display',serif;font-size:19px">C</div>
+        <span style="font-family:'DM Serif Display',serif;font-size:20px;color:#3a2415">Casas del Mediterráneo</span>
+      </div>
+      <nav style="display:flex;gap:7px;align-items:center;background:#efe2d2;border-radius:999px;padding:5px">
+        <span style="font-size:13px;color:#fff;background:#c4623d;padding:8px 16px;border-radius:999px">{{ t.nav1 }}</span>
+        <span style="font-size:13px;color:#6e5640;padding:8px 16px">{{ t.nav2 }}</span>
+        <span style="font-size:13px;color:#6e5640;padding:8px 16px">{{ t.nav3 }}</span>
+        <span style="font-size:13px;color:#6e5640;padding:8px 16px">{{ t.nav4 }}</span>
+      </nav>
+      <span style="font-size:13px;color:#2c6e6a;font-weight:600">{{ t.compareNav }}</span>
+    </header>
+
+    <!-- hero -->
+    <section style="max-width:1380px;margin:0 auto;padding:34px 52px 0;display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center">
+      <div>
+        <span style="display:inline-block;background:#e7d6bf;color:#9a5a2d;font-size:12px;letter-spacing:.06em;padding:7px 15px;border-radius:999px;margin-bottom:24px">{{ t.heroKicker }}</span>
+        <h1 style="font-family:'DM Serif Display',serif;font-size:58px;line-height:1.04;color:#3a2415;letter-spacing:.005em">{{ t.heroTitle }}</h1>
+        <p style="font-size:16px;line-height:1.62;color:#6e5640;margin-top:22px;max-width:440px">{{ t.heroSub }}</p>
+        <!-- search card -->
+        <div style="background:#fff;border-radius:18px;box-shadow:0 22px 50px -30px rgba(120,60,20,.5);padding:12px;margin-top:34px;display:flex;gap:10px;align-items:stretch">
+          <div style="flex:1.6;padding:11px 16px">
+            <div style="font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#b39576;margin-bottom:4px">{{ t.fZone }}</div>
+            <div style="font-size:14px;color:#3a2415">{{ t.searchPlaceholder }}</div>
+          </div>
+          <div style="width:1px;background:#f1e7da"></div>
+          <div style="flex:1;padding:11px 16px">
+            <div style="font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#b39576;margin-bottom:4px">{{ t.fPrice }}</div>
+            <div style="font-size:14px;color:#3a2415">{{ t.anyPrice }}</div>
+          </div>
+          <button style="background:#c4623d;color:#fff;border:none;border-radius:12px;padding:0 28px;font-family:'Manrope';font-weight:600;font-size:14px;cursor:pointer" style-hover="background:#a94f2e">{{ t.searchBtn }}</button>
+        </div>
+        <div style="display:flex;gap:30px;margin-top:30px">
+          <div><div style="font-family:'DM Serif Display',serif;font-size:30px;color:#3a2415">30</div><div style="font-size:12px;color:#8a7257">{{ t.statYears }}</div></div>
+          <div><div style="font-family:'DM Serif Display',serif;font-size:30px;color:#3a2415">1.200+</div><div style="font-size:12px;color:#8a7257">{{ t.statSold }}</div></div>
+          <div><div style="font-family:'DM Serif Display',serif;font-size:30px;color:#3a2415">4,9★</div><div style="font-size:12px;color:#8a7257">{{ t.statRating }}</div></div>
+        </div>
+      </div>
+      <div style="position:relative">
+        <div class="ph" style="height:520px;border-radius:22px;overflow:hidden"><span class="phlab">FOTO · TERRAZA MEDITERRÁNEA · 1200×1500</span></div>
+        <div style="position:absolute;bottom:26px;left:-26px;background:#fff;border-radius:16px;padding:18px 22px;box-shadow:0 18px 44px -22px rgba(120,60,20,.5);max-width:230px">
+          <div style="font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#2c6e6a;margin-bottom:6px">{{ t.featuredCard }}</div>
+          <div style="font-family:'DM Serif Display',serif;font-size:22px;color:#3a2415">Ático en Ruzafa</div>
+          <div style="font-size:14px;color:#c4623d;font-weight:600;margin-top:4px">€495.000</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- featured -->
+    <section style="max-width:1380px;margin:0 auto;padding:84px 52px 30px">
+      <div style="display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:34px">
+        <div>
+          <div style="font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#c4623d;margin-bottom:10px">{{ t.featuredKicker }}</div>
+          <h2 style="font-family:'DM Serif Display',serif;font-size:38px;color:#3a2415">{{ t.featuredTitle }}</h2>
+        </div>
+        <span style="font-size:13px;color:#fff;background:#3a2415;padding:11px 22px;border-radius:999px">{{ t.viewAll }}</span>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:26px">
+        <sc-for list="{{ properties }}" as="p" hint-placeholder-count="6">
+          <div style="background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 16px 40px -30px rgba(120,60,20,.55)">
+            <div class="ph" style="height:210px;overflow:hidden">
+              <div style="position:absolute;top:14px;left:14px;background:#c4623d;color:#fff;padding:5px 12px;border-radius:999px;font-size:11px;letter-spacing:.05em">{{ p.tag }}</div>
+              <span onClick="{{ p.toggle }}" style="{{ p.cmpPill }}" style-hover="cursor:pointer">{{ p.cmpShort }}</span>
+              <span class="phlab">{{ p.photolab }}</span>
+            </div>
+            <div style="padding:18px 20px 20px">
+              <div style="font-family:'DM Serif Display',serif;font-size:21px;color:#3a2415">{{ p.name }}</div>
+              <div style="font-size:13px;color:#8a7257;margin-top:3px">{{ p.zone }}</div>
+              <div style="display:flex;gap:14px;margin-top:14px;font-size:13px;color:#6e5640">
+                <span>{{ p.beds }} {{ t.bd }}</span><span>·</span><span>{{ p.baths }} {{ t.ba }}</span><span>·</span><span>{{ p.m2 }} m²</span>
+              </div>
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-top:16px;border-top:1px solid #f3eadd;padding-top:14px">
+                <div style="font-family:'DM Serif Display',serif;font-size:23px;color:#c4623d">€{{ p.price }}</div>
+                <span style="font-size:12px;color:#2c6e6a;font-weight:600">{{ t.viewProp }}</span>
+              </div>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+
+    <!-- map band -->
+    <section style="max-width:1380px;margin:0 auto;padding:60px 52px">
+      <div style="background:#3a2415;border-radius:24px;overflow:hidden;display:grid;grid-template-columns:1fr 1fr">
+        <div style="padding:56px 52px;color:#f6ede1;align-self:center">
+          <div style="font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#e89f6d;margin-bottom:16px">{{ t.mapKicker }}</div>
+          <h3 style="font-family:'DM Serif Display',serif;font-size:40px;line-height:1.06">{{ t.mapTitle }}</h3>
+          <p style="font-size:15px;line-height:1.6;color:rgba(246,237,225,.72);margin-top:18px;max-width:380px">{{ t.mapSub }}</p>
+          <div style="display:flex;gap:14px;margin-top:30px">
+            <span style="background:#c4623d;color:#fff;padding:12px 24px;border-radius:12px;font-size:14px;font-weight:600">{{ t.exploreMap }}</span>
+            <span style="border:1px solid rgba(246,237,225,.3);color:#f6ede1;padding:12px 24px;border-radius:12px;font-size:14px">{{ t.tourTitle }}</span>
+          </div>
+        </div>
+        <div class="ph-dark" style="min-height:340px;position:relative">
+          <span class="phlab phlab-l">MAPA INTERACTIVO · VALÈNCIA</span>
+          <div style="position:absolute;top:30%;left:28%;width:14px;height:14px;border-radius:50%;background:#e89f6d;box-shadow:0 0 0 5px rgba(232,159,109,.25)"></div>
+          <div style="position:absolute;top:55%;left:52%;width:14px;height:14px;border-radius:50%;background:#e89f6d;box-shadow:0 0 0 5px rgba(232,159,109,.25)"></div>
+          <div style="position:absolute;top:42%;left:70%;width:14px;height:14px;border-radius:50%;background:#5fb0a8;box-shadow:0 0 0 5px rgba(95,176,168,.25)"></div>
+        </div>
+      </div>
+    </section>
+
+    <footer style="background:#2c1d12;color:#c9b49c;padding:40px 52px">
+      <div style="max-width:1380px;margin:0 auto;display:flex;justify-content:space-between;align-items:center">
+        <span style="font-family:'DM Serif Display',serif;font-size:20px;color:#f6ede1">Casas del Mediterráneo</span>
+        <span style="font-size:12px">Gran Vía Marqués del Turia 46 · València · info@casasdelmediterraneo.com</span>
+      </div>
+    </footer>
+  </div>
+  </sc-if>
+
+  <!-- ============================================================ -->
+  <!-- ===============   DIR 3 · EDITORIAL / TECH   ============== -->
+  <!-- ============================================================ -->
+  <sc-if value="{{ isEditorial }}" hint-placeholder-val="{{ true }}">
+  <div data-screen-label="Dirección 3 · Editorial" style="background:#fbfbf9;color:#14130f">
+
+    <header style="display:flex;align-items:center;justify-content:space-between;padding:22px 48px;border-bottom:1px solid #14130f">
+      <span style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:18px;letter-spacing:-.01em">CASAS DEL MEDITERRÁNEO</span>
+      <nav style="display:flex;gap:26px;font-family:'Space Grotesk',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase">
+        <span>{{ t.nav1 }}</span><span>{{ t.nav2 }}</span><span>{{ t.nav3 }}</span><span>{{ t.nav4 }}</span>
+      </nav>
+      <span style="font-family:'Space Grotesk',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;border-bottom:2px solid #c4623d">{{ t.compareNav }}</span>
+    </header>
+
+    <!-- hero -->
+    <section style="padding:50px 48px 40px;border-bottom:1px solid #14130f">
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:40px">
+        <div style="flex:1">
+          <div style="font-family:'Space Grotesk',monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#8c8578;margin-bottom:20px">[ {{ t.heroKicker }} ]</div>
+          <h1 style="font-family:'Newsreader',serif;font-weight:400;font-size:74px;line-height:.98;letter-spacing:-.01em;max-width:760px">{{ t.heroTitle }}</h1>
+        </div>
+        <div style="font-family:'Space Grotesk',monospace;font-size:12px;line-height:1.7;text-align:right;color:#8c8578;padding-top:8px">
+          <div>VALÈNCIA — ES</div><div>EST. 1996</div><div>{{ t.statSold }}</div>
+        </div>
+      </div>
+      <!-- search row -->
+      <div style="display:flex;border:1px solid #14130f;margin-top:42px">
+        <div style="flex:2;padding:18px 22px;border-right:1px solid #14130f">
+          <div style="font-family:'Space Grotesk',monospace;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#8c8578;margin-bottom:6px">{{ t.fZone }}</div>
+          <div style="font-size:15px">{{ t.searchPlaceholder }}</div>
+        </div>
+        <div style="flex:1;padding:18px 22px;border-right:1px solid #14130f">
+          <div style="font-family:'Space Grotesk',monospace;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#8c8578;margin-bottom:6px">{{ t.fPrice }}</div>
+          <div style="font-size:15px">{{ t.anyPrice }}</div>
+        </div>
+        <div style="flex:1;padding:18px 22px;border-right:1px solid #14130f">
+          <div style="font-family:'Space Grotesk',monospace;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#8c8578;margin-bottom:6px">{{ t.fRooms }}</div>
+          <div style="font-size:15px">{{ t.anyRooms }}</div>
+        </div>
+        <button style="background:#14130f;color:#fbfbf9;border:none;padding:0 46px;font-family:'Space Grotesk',monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase;cursor:pointer" style-hover="background:#c4623d">{{ t.searchBtn }} →</button>
+      </div>
+    </section>
+
+    <!-- featured: big + list + map -->
+    <section style="display:grid;grid-template-columns:1.5fr 1fr;border-bottom:1px solid #14130f">
+      <div style="padding:42px 48px;border-right:1px solid #14130f">
+        <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:26px">
+          <h2 style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:22px;letter-spacing:.01em">{{ t.featuredTitle }}</h2>
+          <span style="font-family:'Space Grotesk',monospace;font-size:11px;letter-spacing:.12em;color:#8c8578">{{ t.viewAll }} →</span>
+        </div>
+        <div class="ph" style="height:330px;overflow:hidden;margin-bottom:18px">
+          <div style="position:absolute;top:16px;left:16px;font-family:'Space Grotesk',monospace;font-size:11px;letter-spacing:.1em;background:#14130f;color:#fbfbf9;padding:6px 12px">01 · {{ firstTag }}</div>
+          <span class="phlab">FOTO · CASA EL PLA DEL REAL · 1600×1000</span>
+        </div>
+        <div style="display:flex;align-items:baseline;justify-content:space-between">
+          <div>
+            <h3 style="font-family:'Newsreader',serif;font-size:30px;line-height:1.05">Casa en El Pla del Real</h3>
+            <div style="font-family:'Space Grotesk',monospace;font-size:12px;color:#8c8578;margin-top:6px;letter-spacing:.04em">6 {{ t.bd }} · 5 {{ t.ba }} · 410 m² · PLA DEL REAL</div>
+          </div>
+          <div style="font-family:'Newsreader',serif;font-size:30px;color:#c4623d">€1.150.000</div>
+        </div>
+      </div>
+      <div>
+        <sc-for list="{{ shortList }}" as="p" hint-placeholder-count="3">
+          <div onClick="{{ p.toggle }}" style="display:flex;gap:18px;padding:22px 48px;border-bottom:1px solid #e4e2da;align-items:center" style-hover="background:#f3f2ec;cursor:pointer">
+            <div style="font-family:'Space Grotesk',monospace;font-size:12px;color:#8c8578;width:24px">{{ p.num }}</div>
+            <div class="ph" style="width:92px;height:72px;flex:none"></div>
+            <div style="flex:1">
+              <h4 style="font-family:'Newsreader',serif;font-size:20px;line-height:1.1">{{ p.name }}</h4>
+              <div style="font-family:'Space Grotesk',monospace;font-size:11px;color:#8c8578;margin-top:4px;letter-spacing:.04em">{{ p.beds }} {{ t.bd }} · {{ p.m2 }} m² · {{ p.zoneShort }}</div>
+            </div>
+            <div style="text-align:right">
+              <div style="font-family:'Newsreader',serif;font-size:19px;color:#c4623d">€{{ p.price }}</div>
+              <div style="{{ p.cmpEd }}">{{ p.cmpShort }}</div>
+            </div>
+          </div>
+        </sc-for>
+        <div class="ph" style="height:215px;position:relative;border-top:1px solid #14130f">
+          <span class="phlab">MAPA · VALÈNCIA</span>
+          <div style="position:absolute;top:34%;left:30%;width:11px;height:11px;background:#c4623d;border-radius:50%"></div>
+          <div style="position:absolute;top:58%;left:55%;width:11px;height:11px;background:#c4623d;border-radius:50%"></div>
+          <div style="position:absolute;top:46%;left:72%;width:11px;height:11px;background:#14130f;border-radius:50%"></div>
+          <div style="position:absolute;bottom:16px;right:16px;font-family:'Space Grotesk',monospace;font-size:11px;letter-spacing:.1em;background:#14130f;color:#fbfbf9;padding:6px 12px">{{ t.exploreMap }} →</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- index features -->
+    <section style="display:grid;grid-template-columns:repeat(3,1fr)">
+      <div style="padding:44px 48px;border-right:1px solid #14130f">
+        <div style="font-family:'Space Grotesk',monospace;font-size:12px;color:#c4623d;letter-spacing:.1em">01</div>
+        <h3 style="font-family:'Newsreader',serif;font-size:26px;margin-top:14px;line-height:1.1">{{ t.mapTitle }}</h3>
+        <p style="font-size:14px;line-height:1.6;color:#6c665a;margin-top:10px">{{ t.mapSub }}</p>
+      </div>
+      <div style="padding:44px 48px;border-right:1px solid #14130f">
+        <div style="font-family:'Space Grotesk',monospace;font-size:12px;color:#c4623d;letter-spacing:.1em">02</div>
+        <h3 style="font-family:'Newsreader',serif;font-size:26px;margin-top:14px;line-height:1.1">{{ t.compareTitle }}</h3>
+        <p style="font-size:14px;line-height:1.6;color:#6c665a;margin-top:10px">{{ t.compareSub }}</p>
+      </div>
+      <div style="padding:44px 48px">
+        <div style="font-family:'Space Grotesk',monospace;font-size:12px;color:#c4623d;letter-spacing:.1em">03</div>
+        <h3 style="font-family:'Newsreader',serif;font-size:26px;margin-top:14px;line-height:1.1">{{ t.tourTitle }}</h3>
+        <p style="font-size:14px;line-height:1.6;color:#6c665a;margin-top:10px">{{ t.tourSub }}</p>
+      </div>
+    </section>
+
+    <footer style="background:#14130f;color:#8c8578;padding:36px 48px;display:flex;justify-content:space-between;align-items:center">
+      <span style="font-family:'Space Grotesk',sans-serif;font-weight:700;color:#fbfbf9;font-size:15px;letter-spacing:.04em">CASAS DEL MEDITERRÁNEO</span>
+      <span style="font-family:'Space Grotesk',monospace;font-size:11px;letter-spacing:.06em">GRAN VÍA MARQUÉS DEL TURIA 46 — VALÈNCIA — INFO@CASASDELMEDITERRANEO.COM</span>
+    </footer>
+  </div>
+  </sc-if>
+
+  <!-- compare tray -->
+  <sc-if value="{{ hasCompare }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:80;background:#16110d;color:#fff;border-radius:999px;padding:12px 14px 12px 24px;display:flex;align-items:center;gap:18px;box-shadow:0 18px 40px -16px rgba(0,0,0,.5)">
+      <span style="font-family:'Space Grotesk',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase">{{ t.comparing }} · {{ compareCount }}</span>
+      <span onClick="{{ clearCompare }}" style="font-size:12px;color:rgba(255,255,255,.5)" style-hover="cursor:pointer;color:#fff">{{ t.clear }}</span>
+      <button style="background:#c4623d;color:#fff;border:none;border-radius:999px;padding:9px 20px;font-family:'Manrope';font-weight:600;font-size:13px;cursor:pointer">{{ t.compareNow }}</button>
+    </div>
+  </sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:980},&quot;language&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;es&quot;,&quot;en&quot;],&quot;default&quot;:&quot;es&quot;,&quot;tsType&quot;:&quot;'es'|'en'&quot;},&quot;startDirection&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;1&quot;,&quot;2&quot;,&quot;3&quot;],&quot;default&quot;:&quot;1&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
+class Component extends DCLogic {
+  state = {
+    lang: (this.props.language === 'en' ? 'en' : 'es'),
+    dir: Number(this.props.startDirection || 1) || 1,
+    compare: []
+  };
+
+  toggle(id) {
+    this.setState(s => ({
+      compare: s.compare.includes(id) ? s.compare.filter(x => x !== id) : [...s.compare, id]
+    }));
+  }
+
+  renderVals() {
+    const es = this.state.lang === 'es';
+    const dir = this.state.dir;
+    const cmp = this.state.compare;
+
+    const t = es ? {
+      nav1:'Comprar', nav2:'Alquilar', nav3:'Vender', nav4:'Nosotros', compareNav:'Comparador',
+      heroKicker:'Inmobiliaria en València desde 1996',
+      heroTitle:'Tu casa frente al Mediterráneo',
+      heroSub:'Compra, vende y alquila con el asesoramiento cercano de quien conoce cada calle de València.',
+      searchPlaceholder:'Zona, barrio o referencia…', anyPrice:'Cualquier precio', anyRooms:'Cualquiera',
+      fZone:'Dónde', fPrice:'Precio', fRooms:'Habitaciones', searchBtn:'Buscar',
+      featuredKicker:'Selección destacada', featuredTitle:'Propiedades destacadas', viewAll:'Ver todas',
+      viewProp:'Ver ficha', featuredCard:'Destacado de la semana',
+      bd:'hab', ba:'baños',
+      mapKicker:'Sobre el plano', mapTitle:'Explora València en el mapa', mapSub:'Filtra por barrio y descubre cada propiedad situada sobre el plano de la ciudad.',
+      tourTitle:'Tour virtual y vídeo', tourSub:'Recorre cada vivienda en 360° antes de pisarla.',
+      compareTitle:'Compara antes de decidir', compareSub:'Guarda tus favoritas y enfréntalas lado a lado: precio, m², zona y servicios.',
+      exploreMap:'Abrir mapa',
+      statYears:'años de historia', statSold:'1.200+ ventas', statRating:'valoración media',
+      comparing:'Comparando', clear:'Vaciar', compareNow:'Comparar ahora',
+      cmpAdd:'+ Comparar', cmpOk:'✓ En comparador'
+    } : {
+      nav1:'Buy', nav2:'Rent', nav3:'Sell', nav4:'About', compareNav:'Compare',
+      heroKicker:'A València estate agency since 1996',
+      heroTitle:'Your home by the Mediterranean',
+      heroSub:'Buy, sell and rent with close guidance from people who know every street in València.',
+      searchPlaceholder:'Area, district or reference…', anyPrice:'Any price', anyRooms:'Any',
+      fZone:'Where', fPrice:'Price', fRooms:'Bedrooms', searchBtn:'Search',
+      featuredKicker:'Featured selection', featuredTitle:'Featured properties', viewAll:'View all',
+      viewProp:'View listing', featuredCard:'Pick of the week',
+      bd:'bd', ba:'ba',
+      mapKicker:'On the map', mapTitle:'Explore València on the map', mapSub:'Filter by district and discover every property placed on the city map.',
+      tourTitle:'Virtual tour & video', tourSub:'Walk through every home in 360° before you visit.',
+      compareTitle:'Compare before deciding', compareSub:'Save your favourites and put them side by side: price, m², area and amenities.',
+      exploreMap:'Open map',
+      statYears:'years of history', statSold:'1,200+ sales', statRating:'average rating',
+      comparing:'Comparing', clear:'Clear', compareNow:'Compare now',
+      cmpAdd:'+ Compare', cmpOk:'✓ Comparing'
+    };
+
+    const raw = [
+      { id:'ruzafa', type_es:'Ático en', type_en:'Penthouse in', area:'Ruzafa', zone:'Ruzafa · València', zoneShort:'RUZAFA', price:'495.000', beds:3, baths:2, m2:110, tag_es:'Destacado', tag_en:'Featured' },
+      { id:'carmen', type_es:'Piso en', type_en:'Flat in', area:'El Carmen', zone:'El Carmen · Ciutat Vella', zoneShort:'EL CARMEN', price:'320.000', beds:2, baths:1, m2:78, tag_es:'Oportunidad', tag_en:'Opportunity' },
+      { id:'canada', type_es:'Chalet en', type_en:'Villa in', area:'La Cañada', zone:'La Cañada · Paterna', zoneShort:'LA CAÑADA', price:'780.000', beds:5, baths:4, m2:320, tag_es:'Exclusiva', tag_en:'Exclusive' },
+      { id:'malva', type_es:'Apartamento en', type_en:'Apartment in', area:'La Malvarrosa', zone:'Playa Malvarrosa', zoneShort:'MALVARROSA', price:'410.000', beds:3, baths:2, m2:95, tag_es:'Primera línea', tag_en:'Seafront' },
+      { id:'plareal', type_es:'Casa en', type_en:'House in', area:'El Pla del Real', zone:'El Pla del Real', zoneShort:'PLA DEL REAL', price:'1.150.000', beds:6, baths:5, m2:410, tag_es:'Obra nueva', tag_en:'New build' },
+      { id:'cabanyal', type_es:'Loft en', type_en:'Loft in', area:'El Cabanyal', zone:'El Cabanyal', zoneShort:'CABANYAL', price:'265.000', beds:1, baths:1, m2:65, tag_es:'Reformado', tag_en:'Renovated' }
+    ];
+
+    const baseCmpStyle = 'margin-left:auto;font-size:12px;letter-spacing:.02em;';
+    const properties = raw.map(p => {
+      const on = cmp.includes(p.id);
+      const name = (es ? p.type_es : p.type_en) + ' ' + p.area;
+      const tag = es ? p.tag_es : p.tag_en;
+      return {
+        ...p, name, tag,
+        photolab: 'FOTO · ' + p.zoneShort,
+        toggle: () => this.toggle(p.id),
+        cmpLabel: on ? t.cmpOk : t.cmpAdd,
+        cmpShort: on ? t.cmpOk : t.cmpAdd,
+        cmpStyle: baseCmpStyle + (on ? 'color:#c4623d;font-weight:700' : 'color:#a99e8d'),
+        cmpEd: 'font-family:Space Grotesk,monospace;font-size:10px;letter-spacing:.08em;margin-top:4px;' + (on ? 'color:#c4623d' : 'color:#b6b1a6'),
+        cmpPill: 'position:absolute;top:14px;right:14px;padding:5px 11px;border-radius:999px;font-size:11px;' + (on ? 'background:#c4623d;color:#fff' : 'background:rgba(255,255,255,.92);color:#3a2415')
+      };
+    });
+
+    const tabBase = 'font-family:Space Grotesk,monospace;font-size:11px;letter-spacing:.06em;border:none;border-radius:999px;padding:8px 14px;';
+    const active = 'background:#c4623d;color:#fff;';
+    const idle = 'background:rgba(255,255,255,.07);color:rgba(255,255,255,.65);';
+    const langBase = 'border:none;padding:7px 15px;font-family:Space Grotesk,monospace;font-size:11px;letter-spacing:.08em;';
+    const langOn = 'background:#fff;color:#16110d;';
+    const langOff = 'background:transparent;color:rgba(255,255,255,.55);';
+
+    return {
+      t,
+      isLujo: dir === 1, isCalido: dir === 2, isEditorial: dir === 3,
+      properties,
+      shortList: properties.slice(0,3).map((p,i) => ({ ...p, num: '0'+(i+1) })),
+      firstTag: properties[4] ? properties[4].tag : '',
+      setDir1: () => this.setState({dir:1}), setDir2: () => this.setState({dir:2}), setDir3: () => this.setState({dir:3}),
+      setES: () => this.setState({lang:'es'}), setEN: () => this.setState({lang:'en'}),
+      d1Style: tabBase + (dir===1?active:idle), d2Style: tabBase + (dir===2?active:idle), d3Style: tabBase + (dir===3?active:idle),
+      esStyle: langBase + (es?langOn:langOff), enStyle: langBase + (!es?langOn:langOff),
+      hasCompare: cmp.length > 0, compareCount: cmp.length,
+      clearCompare: () => this.setState({compare:[]})
+    };
+  }
+}
+</script>
+</body>
+</html>
