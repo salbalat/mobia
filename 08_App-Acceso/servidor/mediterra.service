@@ -5,7 +5,7 @@ After=network-online.target
 [Service]
 # 02-10-2026: la app y sus datos pasan al servidor (revision RGPD de Business Adapter).
 # Copia de este fichero en el repo: 08_App-Acceso/servidor/mediterra.service
-WorkingDirectory=%h/Proyectos/CasasDelMediterraneo/08_App-Acceso
+WorkingDirectory=%h/HomeAI-Consolidado/core/proyectos/Mobia/08_App-Acceso
 ExecStart=%h/.local/bin/node arrancar-en-servidor.mjs
 # Solo la IP de Tailscale: ni la red de casa ni internet. La app interna nunca va por Funnel;
 # solo la página pública de valoración, por su propio enchufe (abajo).

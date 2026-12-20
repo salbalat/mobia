@@ -4,4 +4,4 @@ Description=Mobia - copia de seguridad (servidor + Dropbox cifrada)
 [Service]
 Type=oneshot
 UMask=0077
-ExecStart=/usr/bin/python3 %h/Proyectos/CasasDelMediterraneo/08_App-Acceso/servidor/copia.py
+ExecStart=/usr/bin/python3 %h/HomeAI-Consolidado/core/proyectos/Mobia/08_App-Acceso/servidor/copia.py
