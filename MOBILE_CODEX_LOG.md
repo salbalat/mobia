@@ -37,3 +37,4 @@
 ## 2026-12-20 — La app arranca desde Mobia
 - Salva eligió «Que la app salga de Mobia». Los servicios `mediterra`, `mediterra-copia` y `scouting-diario` apuntan ahora a `~/HomeAI-Consolidado/core/proyectos/Mobia` (misma carpeta que `~/Proyectos/Mobia`).
 - Los datos no se mueven: siguen en `~/datos/casasdelmediterraneo/`, los enchufes en `~/datos/mediterra-enchufe/` y las claves en la caja. Casas del Mediterráneo queda guardada como estaba, sin servicio.
+- 2026-12-20: `08_App-Acceso/servidor/pasar-a-mobia.sh` hace el cambio de arranque (copia, cambia carpeta, reinicia, vuelve atrás si falla). Salva lo lanza desde el iPad por SSH.
