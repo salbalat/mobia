@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300;6..72,400;6..72,500&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:#16140f}
+  ::selection{background:#d8c5a6;color:#16140f}
+  a{text-decoration:none;color:inherit}
+  .ph-sepia{background:linear-gradient(135deg,#9c8a72 0%,#5f5444 55%,#2b261d 100%)}
+  .grain{background-image:repeating-linear-gradient(135deg,rgba(0,0,0,0.06) 0 2px,transparent 2px 12px)}
+  .navlink{font-size:15px;color:#f3ead8;padding-bottom:3px;border-bottom:2px solid transparent}
+  .navlink:hover{border-bottom-color:#d8c5a6}
+  .seclabel{font-family:'Space Grotesk',monospace;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#b7a07c}
+</style>
+</helmet>
+
+<div style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;background:#16140f;color:#f3ead8;min-height:100vh">
+
+  <!-- HEADER -->
+  <header style="background:#16140f;border-bottom:1px solid rgba(216,197,166,.18)">
+    <div style="max-width:1400px;margin:0 auto;padding:11px 44px;display:flex;justify-content:flex-end;align-items:center;gap:26px;font-size:13px;color:#a99a7e;border-bottom:1px solid rgba(216,197,166,.1)">
+      <a href="#">Sobre nosotros</a><a href="#">ReLocation</a><a href="#">Colaboradores</a><a href="#">Blog</a><a href="#">Zona Cliente</a>
+      <span style="display:flex;border:1px solid #d8c5a6;border-radius:2px;overflow:hidden;font-family:'Space Grotesk',monospace;font-size:11px"><span style="background:#d8c5a6;color:#16140f;padding:3px 9px">ES</span><span style="padding:3px 9px;color:#d8c5a6">EN</span></span>
+    </div>
+    <div style="max-width:1400px;margin:0 auto;padding:20px 44px;display:flex;align-items:center;gap:40px">
+      <a href="Inicio.dc.html"><img src="logo-white.png" alt="Casas del Mediterráneo" style="height:42px" /></a>
+      <nav style="margin-left:auto;display:flex;gap:30px;align-items:center;flex-wrap:wrap">
+        <a class="navlink" href="Asistente IA.dc.html">Buscador</a>
+        <a class="navlink" href="Obra Nueva.dc.html">Obra Nueva</a>
+        <a class="navlink" href="Luxury.dc.html" style="border-bottom-color:#d8c5a6">Luxury</a>
+        <a class="navlink" href="Soy Promotor.dc.html">Soy Promotor</a>
+        <a class="navlink" href="Soy Propietario.dc.html">Soy Propietario</a>
+        <a class="navlink" href="Casas del Mediterraneo.dc.html">Comprar / Alquilar</a>
+        <a class="navlink" href="#">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section style="position:relative;height:600px">
+    <x-import component-from-global-scope="image-slot" from="./image-slot.js" id="lux-hero" shape="rect" fit="cover" placeholder="Arrastra foto de propiedad de lujo (sepia)" style="position:absolute;inset:0;width:100%;height:100%" hint-size="100%,600px"></x-import>
+    <div class="ph-sepia grain" style="position:absolute;inset:0;z-index:-1"></div>
+    <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(22,20,15,.4) 0%,rgba(22,20,15,.2) 40%,rgba(22,20,15,.8) 100%);pointer-events:none;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 24px">
+      <div class="seclabel" style="color:rgba(243,234,216,.85);margin-bottom:22px">Casas del Mediterráneo · Luxury</div>
+      <h1 style="font-family:'Newsreader',serif;font-weight:300;font-size:72px;line-height:1.02;color:#fff;max-width:940px;text-wrap:balance">La excelencia y la vanguardia, desde 1996.</h1>
+      <p style="font-size:17px;color:rgba(243,234,216,.82);margin-top:20px;max-width:560px;line-height:1.55">Una selección exclusiva de propiedades singulares en las mejores zonas de València y la costa.</p>
+    </div>
+  </section>
+
+  <!-- INTRO -->
+  <section style="max-width:1000px;margin:0 auto;padding:80px 44px;text-align:center">
+    <p style="font-family:'Newsreader',serif;font-weight:300;font-size:30px;line-height:1.4;color:#f3ead8;text-wrap:pretty">Propiedades únicas para quienes buscan algo más que una vivienda: arquitectura, ubicación y un servicio discreto y a medida.</p>
+  </section>
+
+  <!-- COLLECTION -->
+  <section style="max-width:1400px;margin:0 auto;padding:0 44px 30px">
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:30px">
+      <div>
+        <div class="seclabel" style="margin-bottom:12px">La colección</div>
+        <h2 style="font-family:'Newsreader',serif;font-weight:400;font-size:40px;color:#fff;line-height:1">Propiedades exclusivas</h2>
+      </div>
+      <span style="font-family:'Space Grotesk',monospace;font-size:12px;color:#b7a07c">8 propiedades · València y costa</span>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:26px">
+      <!-- feature 1 -->
+      <a href="Ficha de Propiedad.dc.html" style="grid-column:1/3;position:relative;border-radius:3px;overflow:hidden;display:block;height:440px">
+        <x-import component-from-global-scope="image-slot" from="./image-slot.js" id="lux-1" shape="rect" fit="cover" placeholder="Render / foto propiedad destacada" style="position:absolute;inset:0;width:100%;height:100%" hint-size="100%,440px"></x-import>
+        <div class="ph-sepia" style="position:absolute;inset:0;z-index:-1"></div>
+        <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(22,20,15,0) 40%,rgba(22,20,15,.82));display:flex;flex-direction:column;justify-content:flex-end;padding:34px 38px">
+          <span style="align-self:flex-start;background:#d8c5a6;color:#16140f;font-size:11px;padding:5px 12px;border-radius:2px;font-family:'Space Grotesk',monospace;letter-spacing:.06em;margin-bottom:14px">EXCLUSIVA</span>
+          <h3 style="font-family:'Newsreader',serif;font-size:34px;color:#fff;line-height:1.05">Villa señorial en El Pla del Remei</h3>
+          <div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:12px">
+            <span style="font-size:14px;color:rgba(243,234,216,.8)">6 dorm · 5 baños · 410 m² · jardín y piscina</span>
+            <span style="font-family:'Newsreader',serif;font-size:28px;color:#fff">2.450.000 €</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- card 2 -->
+      <a href="Ficha de Propiedad.dc.html" style="background:#1f1c15;border:1px solid rgba(216,197,166,.16);border-radius:3px;overflow:hidden;display:block">
+        <x-import component-from-global-scope="image-slot" from="./image-slot.js" id="lux-2" shape="rect" fit="cover" placeholder="Foto" style="display:block;width:100%;height:240px" hint-size="100%,240px"></x-import>
+        <div style="padding:22px 24px">
+          <h3 style="font-family:'Newsreader',serif;font-size:24px;color:#fff">Ático con vistas · Sant Francesc</h3>
+          <div style="font-size:13px;color:#b7a07c;margin-top:4px">Ciutat Vella · València</div>
+          <div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:16px;border-top:1px solid rgba(216,197,166,.16);padding-top:14px"><span style="font-size:13px;color:rgba(243,234,216,.7)">4 dorm · terraza 60 m²</span><span style="font-family:'Newsreader',serif;font-size:21px;color:#fff">1.290.000 €</span></div>
+        </div>
+      </a>
+
+      <!-- card 3 -->
+      <a href="Ficha de Propiedad.dc.html" style="background:#1f1c15;border:1px solid rgba(216,197,166,.16);border-radius:3px;overflow:hidden;display:block">
+        <x-import component-from-global-scope="image-slot" from="./image-slot.js" id="lux-3" shape="rect" fit="cover" placeholder="Foto" style="display:block;width:100%;height:240px" hint-size="100%,240px"></x-import>
+        <div style="padding:22px 24px">
+          <h3 style="font-family:'Newsreader',serif;font-size:24px;color:#fff">Villa frente al mar · El Saler</h3>
+          <div style="font-size:13px;color:#b7a07c;margin-top:4px">La Devesa · València</div>
+          <div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:16px;border-top:1px solid rgba(216,197,166,.16);padding-top:14px"><span style="font-size:13px;color:rgba(243,234,216,.7)">5 dorm · acceso a la playa</span><span style="font-family:'Newsreader',serif;font-size:21px;color:#fff">1.850.000 €</span></div>
+        </div>
+      </a>
+
+      <!-- card 4 -->
+      <a href="Ficha de Propiedad.dc.html" style="background:#1f1c15;border:1px solid rgba(216,197,166,.16);border-radius:3px;overflow:hidden;display:block">
+        <x-import component-from-global-scope="image-slot" from="./image-slot.js" id="lux-4" shape="rect" fit="cover" placeholder="Foto" style="display:block;width:100%;height:240px" hint-size="100%,240px"></x-import>
+        <div style="padding:22px 24px">
+          <h3 style="font-family:'Newsreader',serif;font-size:24px;color:#fff">Finca clásica rehabilitada · Jaume Roig</h3>
+          <div style="font-size:13px;color:#b7a07c;margin-top:4px">Exposició · València</div>
+          <div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:16px;border-top:1px solid rgba(216,197,166,.16);padding-top:14px"><span style="font-size:13px;color:rgba(243,234,216,.7)">3 dorm · edificio histórico</span><span style="font-family:'Newsreader',serif;font-size:21px;color:#fff">980.000 €</span></div>
+        </div>
+      </a>
+
+      <!-- card 5 -->
+      <a href="Ficha de Propiedad.dc.html" style="background:#1f1c15;border:1px solid rgba(216,197,166,.16);border-radius:3px;overflow:hidden;display:block">
+        <x-import component-from-global-scope="image-slot" from="./image-slot.js" id="lux-5" shape="rect" fit="cover" placeholder="Foto" style="display:block;width:100%;height:240px" hint-size="100%,240px"></x-import>
+        <div style="padding:22px 24px">
+          <h3 style="font-family:'Newsreader',serif;font-size:24px;color:#fff">Chalet de diseño · La Cañada</h3>
+          <div style="font-size:13px;color:#b7a07c;margin-top:4px">Paterna · València</div>
+          <div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:16px;border-top:1px solid rgba(216,197,166,.16);padding-top:14px"><span style="font-size:13px;color:rgba(243,234,216,.7)">5 dorm · parcela 800 m²</span><span style="font-family:'Newsreader',serif;font-size:21px;color:#fff">1.150.000 €</span></div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- CONCIERGE BAND -->
+  <section style="max-width:1400px;margin:0 auto;padding:64px 44px">
+    <div style="border:1px solid rgba(216,197,166,.22);border-radius:3px;padding:54px 50px;display:grid;grid-template-columns:1.2fr .8fr;gap:50px;align-items:center">
+      <div>
+        <div class="seclabel" style="margin-bottom:16px">Servicio Luxury</div>
+        <h2 style="font-family:'Newsreader',serif;font-weight:300;font-size:42px;line-height:1.06;color:#fff">Un acompañamiento discreto y a medida</h2>
+        <p style="font-size:16px;line-height:1.65;color:rgba(243,234,216,.72);margin-top:18px;max-width:520px">Visitas privadas, comercialización confidencial, captación internacional y gestión integral de la operación. Para propietarios y compradores que valoran la exclusividad.</p>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <a href="#" style="background:#d8c5a6;color:#16140f;padding:15px 26px;border-radius:2px;font-size:14px;font-weight:600;text-align:center">Solicitar acceso privado</a>
+        <a href="Soy Propietario.dc.html" style="border:1px solid rgba(216,197,166,.4);color:#f3ead8;padding:15px 26px;border-radius:2px;font-size:14px;text-align:center">Vender una propiedad Luxury</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer style="background:#0c0b07;color:#9a8c72;padding:54px 44px 36px">
+    <div style="max-width:1400px;margin:0 auto;display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;border-bottom:1px solid rgba(255,255,255,.08);padding-bottom:30px">
+      <div style="max-width:280px">
+        <img src="logo-white.png" alt="Casas del Mediterráneo" style="height:38px;margin-bottom:16px" />
+        <p style="font-size:13px;line-height:1.6">Gran Vía Marqués del Turia 46<br>46005 València · España<br>info@casasdelmediterraneo.com</p>
+      </div>
+      <div style="display:flex;gap:60px">
+        <div style="display:flex;flex-direction:column;gap:10px;font-size:14px;color:#cfc1a6">
+          <span class="seclabel" style="margin-bottom:4px">Inmuebles</span>
+          <a href="Obra Nueva.dc.html">Obra Nueva</a><a href="Luxury.dc.html">Luxury</a><a href="Casas del Mediterraneo.dc.html">Comprar / Alquilar</a>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px;font-size:14px;color:#cfc1a6">
+          <span class="seclabel" style="margin-bottom:4px">Servicios</span>
+          <a href="Soy Promotor.dc.html">Soy Promotor</a><a href="Soy Propietario.dc.html">Soy Propietario</a><a href="#">ReLocation</a>
+        </div>
+      </div>
+    </div>
+    <div style="max-width:1400px;margin:18px auto 0;font-family:'Space Grotesk',monospace;font-size:11px;letter-spacing:.06em;color:#6b614c">© 1996–2026 CASAS DEL MEDITERRÁNEO · GARPE GESTIÓN S.L.U.</div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1400,&quot;height&quot;:1000}}"></script>
+</body>
+</html>

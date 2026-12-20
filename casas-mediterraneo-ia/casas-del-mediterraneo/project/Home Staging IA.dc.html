@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Manrope:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:#f6ede1}
+  ::selection{background:#c4623d;color:#fff}
+  .ph{background-color:#e7ded3;background-image:repeating-linear-gradient(135deg,rgba(0,0,0,0.035) 0 2px,transparent 2px 11px);position:relative}
+  .phlab{position:absolute;left:12px;bottom:11px;font-family:'Space Grotesk',monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:rgba(40,30,20,.42)}
+  @keyframes blink{0%,80%,100%{opacity:.25}40%{opacity:1}}
+  .dot{width:7px;height:7px;border-radius:50%;background:#c4623d;animation:blink 1.2s infinite}
+</style>
+</helmet>
+
+<div style="font-family:'Manrope',sans-serif;background:#f6ede1;color:#2c1d12;min-height:100vh;display:flex;flex-direction:column">
+
+  <header style="display:flex;align-items:center;gap:12px;padding:18px 40px;border-bottom:1px solid #e7d6bf">
+    <div style="width:32px;height:32px;border-radius:9px;background:#c4623d;display:flex;align-items:center;justify-content:center;color:#f6ede1;font-family:'DM Serif Display',serif;font-size:18px">C</div>
+    <div style="margin-right:auto">
+      <div style="font-family:'DM Serif Display',serif;font-size:18px;color:#3a2415;line-height:1">Casas del Mediterráneo</div>
+      <div style="font-family:'Space Grotesk',monospace;font-size:9.5px;letter-spacing:.22em;color:#b39576">HOME STAGING VIRTUAL · IA</div>
+    </div>
+    <span style="font-family:'Space Grotesk',monospace;font-size:10px;letter-spacing:.1em;color:#b39576;border:1px solid #e0cdb3;padding:5px 10px;border-radius:999px">DEMO DE CONCEPTO</span>
+  </header>
+
+  <div style="max-width:1320px;width:100%;margin:0 auto;padding:30px 40px;flex:1;display:flex;flex-direction:column">
+
+    <!-- controls -->
+    <div style="display:flex;gap:18px;align-items:flex-end;flex-wrap:wrap;margin-bottom:24px">
+      <div>
+        <h1 style="font-family:'DM Serif Display',serif;font-size:30px;color:#3a2415;line-height:1.1">Amuebla virtualmente cualquier estancia</h1>
+        <p style="font-size:14px;color:#6e5640;margin-top:6px;max-width:560px">Sube la foto del espacio vacío, elige un estilo y la IA propone el plan de decoración para venderlo mejor.</p>
+      </div>
+      <div style="margin-left:auto;display:flex;gap:10px;align-items:flex-end">
+        <div>
+          <div style="font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#9a5a2d;font-weight:600;margin-bottom:8px">Estancia</div>
+          <div style="display:flex;gap:7px">
+            <sc-for list="{{ roomChips }}" as="c" hint-placeholder-count="4">
+              <span onClick="{{ c.toggle }}" style="{{ c.style }}" style-hover="cursor:pointer">{{ c.label }}</span>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- style chips -->
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:24px">
+      <sc-for list="{{ styleChips }}" as="c" hint-placeholder-count="4">
+        <div onClick="{{ c.toggle }}" style="{{ c.style }}" style-hover="cursor:pointer">
+          <div style="font-family:'DM Serif Display',serif;font-size:17px">{{ c.label }}</div>
+          <div style="font-size:11.5px;opacity:.8;margin-top:2px">{{ c.desc }}</div>
+        </div>
+      </sc-for>
+    </div>
+
+    <!-- before / after -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;flex:1;min-height:0">
+      <!-- before -->
+      <div style="display:flex;flex-direction:column">
+        <div style="font-family:'Space Grotesk',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#9a5a2d;margin-bottom:10px">Antes · espacio vacío</div>
+        <x-import component-from-global-scope="image-slot" from="./image-slot.js" id="staging-before" shape="rounded" radius="16" placeholder="Arrastra aquí la foto de la estancia vacía" style="width:100%;flex:1;min-height:320px;border:1px solid #e0cdb3" hint-size="100%,320px"></x-import>
+      </div>
+      <!-- after -->
+      <div style="display:flex;flex-direction:column">
+        <div style="font-family:'Space Grotesk',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#9a5a2d;margin-bottom:10px">Después · propuesta IA</div>
+        <div style="flex:1;min-height:320px;border-radius:16px;position:relative;overflow:hidden;display:flex;flex-direction:column" class="ph">
+          <span class="phlab">RENDER IA · {{ activeStyle }} · {{ activeRoom }}</span>
+
+          <sc-if value="{{ hasPlan }}" hint-placeholder-val="{{ false }}">
+            <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,15,10,0) 30%,rgba(20,15,10,.82) 100%);display:flex;flex-direction:column;justify-content:flex-end;padding:24px 26px;color:#f6ede1">
+              <div style="display:flex;gap:8px;margin-bottom:14px">
+                <sc-for list="{{ plan.paletteSwatches }}" as="s" hint-placeholder-count="4">
+                  <span style="{{ s.style }}"></span>
+                </sc-for>
+              </div>
+              <div style="font-family:'DM Serif Display',serif;font-size:22px;line-height:1.15">{{ plan.titulo }}</div>
+              <p style="font-size:13.5px;line-height:1.55;color:rgba(246,237,225,.82);margin-top:8px;max-width:440px">{{ plan.ambiente }}</p>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ loading }}" hint-placeholder-val="{{ false }}">
+            <div style="position:absolute;inset:0;background:rgba(34,27,21,.55);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#f6ede1">
+              <div style="display:flex;gap:6px"><div class="dot"></div><div class="dot" style="animation-delay:.2s"></div><div class="dot" style="animation-delay:.4s"></div></div>
+              <p style="font-size:13px">Diseñando el ambiente…</p>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+    </div>
+
+    <!-- plan detail + action -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px">
+      <div style="background:#fff;border-radius:16px;padding:20px 22px;box-shadow:0 16px 38px -30px rgba(120,60,20,.5);min-height:120px">
+        <div style="font-family:'Space Grotesk',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#c4623d;margin-bottom:12px">Plan de decoración</div>
+        <sc-if value="{{ noPlan }}" hint-placeholder-val="{{ true }}">
+          <p style="font-size:14px;color:#b39576;line-height:1.55">Elige estilo y estancia y pulsa <b style="color:#9a5a2d">Generar propuesta</b> para ver muebles y materiales sugeridos.</p>
+        </sc-if>
+        <div style="display:flex;flex-direction:column;gap:9px">
+          <sc-for list="{{ planItems }}" as="it" hint-placeholder-count="0">
+            <div style="display:flex;gap:10px;align-items:flex-start;font-size:14px;color:#4a3526"><span style="width:6px;height:6px;border-radius:50%;background:#c4623d;margin-top:7px;flex:none"></span>{{ it }}</div>
+          </sc-for>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <button onClick="{{ generate }}" style="background:#c4623d;color:#fff;border:none;border-radius:12px;padding:16px;font-family:'Manrope';font-weight:700;font-size:15px;cursor:pointer" style-hover="background:#a94f2e">Generar propuesta de staging</button>
+        <div style="background:#e7d6bf;border-radius:14px;padding:16px 18px;font-size:13px;color:#6e5640;line-height:1.55">
+          <b style="color:#3a2415">Por qué importa:</b> el home staging reduce el tiempo de venta y aumenta el precio percibido. Esta demo genera el <i>plan</i>; el render fotorrealista se conecta a un motor de imagen en producción.
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1320,&quot;height&quot;:960}}">
+class Component extends DCLogic {
+  state = { style:'Mediterráneo', room:'Salón', loading:false, plan:null };
+
+  styleDefs = [
+    { label:'Mediterráneo', desc:'Cal, madera, lino, terracota' },
+    { label:'Minimalista', desc:'Líneas limpias, tonos neutros' },
+    { label:'Boho cálido', desc:'Texturas, fibras, plantas' },
+    { label:'Lujo contemporáneo', desc:'Mármol, latón, oscuros' }
+  ];
+  roomDefs = ['Salón','Dormitorio','Cocina','Terraza'];
+
+  async generate(){
+    if(this.state.loading) return;
+    this.setState({ loading:true });
+    const prompt=`Eres interiorista de home staging para "Casas del Mediterráneo" (València). Propón una puesta en escena para vender una vivienda.\n\nEstancia: ${this.state.room}\nEstilo: ${this.state.style}\n\nDevuelve SOLO JSON válido:\n{"titulo":"nombre evocador del ambiente (4-6 palabras)","ambiente":"1-2 frases describiendo la sensación al entrar","palette":["#hex","#hex","#hex","#hex"],"items":["5-6 elementos concretos: muebles, textiles, iluminación, decoración y materiales"]}\n\nLa paleta deben ser 4 colores hex coherentes con el estilo. Sé concreto y vendedor.`;
+    try{
+      const raw=await window.claude.complete({ messages:[{ role:'user', content:prompt }] });
+      const json=JSON.parse(raw.slice(raw.indexOf('{'), raw.lastIndexOf('}')+1));
+      this.setState({ plan:json, loading:false });
+    }catch(e){
+      this.setState({ loading:false, plan:{ titulo:'No se pudo generar', ambiente:'Inténtalo de nuevo en unos segundos.', palette:['#c4623d','#e7d6bf','#3a2415','#2c6e6a'], items:[] } });
+    }
+  }
+
+  renderVals(){
+    const plan=this.state.plan;
+    const styleSel='background:#3a2415;color:#f6ede1;border:1px solid #3a2415;'; const styleIdle='background:#fff;color:#3a2415;border:1px solid #e0cdb3;';
+    const roomOn='background:#c4623d;color:#fff;'; const roomOff='background:#fff;color:#6e5640;border:1px solid #e0cdb3;';
+    return {
+      styleChips:this.styleDefs.map(s=>({ label:s.label, desc:s.desc, toggle:()=>this.setState({style:s.label}), style:'border-radius:12px;padding:13px 18px;min-width:170px;'+(this.state.style===s.label?styleSel:styleIdle) })),
+      roomChips:this.roomDefs.map(r=>({ label:r, toggle:()=>this.setState({room:r}), style:'font-size:12.5px;padding:8px 13px;border-radius:999px;'+(this.state.room===r?roomOn:roomOff) })),
+      activeStyle:this.state.style, activeRoom:this.state.room,
+      loading:this.state.loading,
+      hasPlan: !!plan && !this.state.loading, noPlan: !plan,
+      plan: plan ? { ...plan, paletteSwatches:(plan.palette||[]).map(c=>({ style:'width:24px;height:24px;border-radius:6px;border:1px solid rgba(255,255,255,.4);background:'+c })) } : { paletteSwatches:[], titulo:'', ambiente:'' },
+      planItems: plan ? (plan.items||[]) : [],
+      generate:()=>this.generate()
+    };
+  }
+}
+</script>
+</body>
+</html>

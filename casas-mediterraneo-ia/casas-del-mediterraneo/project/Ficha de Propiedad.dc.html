@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300;6..72,400;6..72,500&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:#faf7f1}
+  ::selection{background:#16140f;color:#fff}
+  a{text-decoration:none;color:inherit}
+  .ph{background-color:#cdb99c;background-image:repeating-linear-gradient(135deg,rgba(0,0,0,0.04) 0 2px,transparent 2px 11px);position:relative}
+  .ph-sepia{background:linear-gradient(135deg,#9c8a72,#5f5444)}
+  .phlab{position:absolute;left:12px;bottom:11px;font-family:'Space Grotesk',monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:rgba(20,18,12,.45)}
+  .navlink{font-size:15px;color:#16140f;padding-bottom:3px;border-bottom:2px solid transparent}
+  .navlink:hover{border-bottom-color:#16140f}
+  .seclabel{font-family:'Space Grotesk',monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#9a8c72}
+  input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:4px;border-radius:99px;background:#e2dccd;outline:none}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:#16140f;cursor:pointer;border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.3)}
+</style>
+</helmet>
+
+<div style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;background:#faf7f1;color:#16140f;min-height:100vh">
+
+  <!-- HEADER -->
+  <header style="background:#d8c5a6;position:sticky;top:0;z-index:30">
+    <div style="max-width:1400px;margin:0 auto;padding:16px 44px;display:flex;align-items:center;gap:40px">
+      <a href="Inicio.dc.html"><img src="logo.png" alt="Casas del Mediterráneo" style="height:38px" /></a>
+      <nav style="margin-left:auto;display:flex;gap:28px;align-items:center;flex-wrap:wrap">
+        <a class="navlink" href="Asistente IA.dc.html">Buscador</a>
+        <a class="navlink" href="Obra Nueva.dc.html">Obra Nueva</a>
+        <a class="navlink" href="Luxury.dc.html">Luxury</a>
+        <a class="navlink" href="Soy Promotor.dc.html">Soy Promotor</a>
+        <a class="navlink" href="Casas del Mediterraneo.dc.html">Comprar / Alquilar</a>
+        <a class="navlink" href="#">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <div style="max-width:1280px;margin:0 auto;padding:24px 44px 64px">
+
+    <!-- breadcrumb + title -->
+    <div class="seclabel" style="margin-bottom:14px">Comprar › València › Ruzafa › Ref. CM-1042</div>
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:20px">
+      <div>
+        <div style="display:flex;gap:8px;margin-bottom:12px">
+          <span style="background:#16140f;color:#fff;font-size:11px;padding:5px 12px;border-radius:2px;font-family:'Space Grotesk',monospace;letter-spacing:.06em">DESTACADO</span>
+          <span style="border:1px solid #cdb99c;color:#8a7556;font-size:11px;padding:5px 12px;border-radius:2px;font-family:'Space Grotesk',monospace">REFORMADO</span>
+        </div>
+        <h1 style="font-family:'Newsreader',serif;font-weight:400;font-size:42px;color:#16140f;line-height:1.03">Ático en Ruzafa con terraza</h1>
+        <div style="font-size:15px;color:#6b6457;margin-top:6px">Calle Cádiz · Ruzafa · València</div>
+      </div>
+      <div style="text-align:right">
+        <div style="font-family:'Newsreader',serif;font-size:42px;color:#16140f;line-height:1">495.000 €</div>
+        <div style="font-size:13px;color:#8a7556;margin-top:2px">4.500 €/m² · {{ mortgageLine }}</div>
+        <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px">
+          <span onClick="{{ toggleFav }}" style="{{ favStyle }}" style-hover="cursor:pointer">{{ favLabel }}</span>
+          <span onClick="{{ toggleCmp }}" style="{{ cmpStyle }}" style-hover="cursor:pointer">{{ cmpLabel }}</span>
+          <span style="border:1px solid #cdb99c;color:#6b6457;font-size:13px;padding:9px 16px;border-radius:2px">Compartir</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- gallery -->
+    <div style="display:grid;grid-template-columns:1fr 320px;gap:14px;height:440px;margin-bottom:14px">
+      <div class="ph" style="border-radius:3px;overflow:hidden;position:relative">
+        <span class="phlab">FOTO · {{ mainPhoto }} · 1600×1000</span>
+        <div style="position:absolute;top:16px;right:16px;display:flex;gap:8px">
+          <span style="background:rgba(22,20,15,.82);color:#fff;font-size:12px;padding:9px 15px;border-radius:2px">▶ Tour 360°</span>
+          <span style="background:rgba(22,20,15,.82);color:#fff;font-size:12px;padding:9px 15px;border-radius:2px">▶ Vídeo</span>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-rows:repeat(3,1fr);gap:14px">
+        <sc-for list="{{ thumbs }}" as="t" hint-placeholder-count="3">
+          <div onClick="{{ t.select }}" class="ph" style="{{ t.style }}" style-hover="cursor:pointer">
+            <span class="phlab">{{ t.label }}</span>
+            <sc-if value="{{ t.isLast }}" hint-placeholder-val="{{ false }}">
+              <div style="position:absolute;inset:0;background:rgba(22,20,15,.5);display:flex;align-items:center;justify-content:center;color:#fff;font-size:15px;font-weight:600">+12 fotos</div>
+            </sc-if>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+
+    <!-- key facts -->
+    <div style="display:flex;background:#fff;border:1px solid #e3d6bf;border-radius:3px;margin-bottom:32px">
+      <sc-for list="{{ facts }}" as="f" hint-placeholder-count="5">
+        <div style="flex:1;padding:18px 20px;text-align:center;border-right:1px solid #f0e7d6">
+          <div style="font-family:'Newsreader',serif;font-size:26px;color:#16140f">{{ f.value }}</div>
+          <div style="font-size:12px;color:#8a7556;letter-spacing:.04em;margin-top:2px">{{ f.label }}</div>
+        </div>
+      </sc-for>
+    </div>
+
+    <!-- body grid -->
+    <div style="display:grid;grid-template-columns:1fr 360px;gap:40px;align-items:start">
+      <div>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+          <h2 style="font-family:'Newsreader',serif;font-weight:400;font-size:26px;color:#16140f">{{ t.descTitle }}</h2>
+          <div style="display:flex;border:1px solid #cdb99c;border-radius:2px;overflow:hidden">
+            <span onClick="{{ setES }}" style="{{ esTab }}" style-hover="cursor:pointer">ES</span>
+            <span onClick="{{ setEN }}" style="{{ enTab }}" style-hover="cursor:pointer">EN</span>
+          </div>
+        </div>
+        <p style="font-size:15px;line-height:1.78;color:#4a4233;white-space:pre-wrap">{{ t.desc }}</p>
+
+        <h2 style="font-family:'Newsreader',serif;font-weight:400;font-size:26px;color:#16140f;margin:34px 0 16px">{{ t.featuresTitle }}</h2>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:11px 24px">
+          <sc-for list="{{ features }}" as="ft" hint-placeholder-count="8">
+            <div style="display:flex;gap:10px;align-items:center;font-size:14px;color:#4a4233"><span style="width:6px;height:6px;background:#16140f;flex:none"></span>{{ ft }}</div>
+          </sc-for>
+        </div>
+
+        <h2 style="font-family:'Newsreader',serif;font-weight:400;font-size:26px;color:#16140f;margin:34px 0 16px">{{ t.locationTitle }}</h2>
+        <div class="ph" style="height:280px;border-radius:3px;position:relative;overflow:hidden">
+          <span class="phlab">MAPA · RUZAFA · VALÈNCIA</span>
+          <div style="position:absolute;top:46%;left:48%;width:16px;height:16px;border-radius:50%;background:#16140f;border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.4)"></div>
+        </div>
+      </div>
+
+      <aside style="position:sticky;top:106px;display:flex;flex-direction:column;gap:16px">
+        <div style="background:#fff;border:1px solid #e3d6bf;border-radius:3px;padding:22px">
+          <div style="display:flex;align-items:center;gap:13px;margin-bottom:16px">
+            <div class="ph" style="width:52px;height:52px;border-radius:50%;flex:none"></div>
+            <div><div style="font-size:15px;font-weight:600;color:#16140f">Lucía Ferrer</div><div style="font-size:12px;color:#8a7556">Agente · Ruzafa</div></div>
+          </div>
+          <button style="width:100%;background:#16140f;color:#fff;border:none;border-radius:2px;padding:14px;font-family:'Helvetica Neue',Helvetica,Arial;font-weight:600;font-size:14px;cursor:pointer;margin-bottom:9px">{{ t.bookVisit }}</button>
+          <button style="width:100%;background:#fff;border:1px solid #cdb99c;color:#16140f;border-radius:2px;padding:13px;font-family:'Helvetica Neue',Helvetica,Arial;font-weight:600;font-size:14px;cursor:pointer">WhatsApp · {{ t.callMe }}</button>
+        </div>
+
+        <div style="background:#fff;border:1px solid #e3d6bf;border-radius:3px;padding:22px">
+          <div class="seclabel" style="margin-bottom:8px">{{ t.mortgageTitle }}</div>
+          <div style="font-family:'Newsreader',serif;font-size:34px;color:#16140f;line-height:1">{{ monthly }} €<span style="font-size:15px;color:#8a7556;font-family:'Helvetica Neue',Helvetica,Arial">/{{ t.month }}</span></div>
+          <div style="margin-top:18px">
+            <div style="display:flex;justify-content:space-between;font-size:12px;color:#6b6457;margin-bottom:7px"><span>{{ t.downPayment }}</span><span style="font-weight:700;color:#16140f">{{ down }}% · {{ downAmount }} €</span></div>
+            <input type="range" min="10" max="60" step="5" value="{{ down }}" onInput="{{ onDown }}" />
+          </div>
+          <div style="margin-top:16px">
+            <div style="display:flex;justify-content:space-between;font-size:12px;color:#6b6457;margin-bottom:7px"><span>{{ t.years }}</span><span style="font-weight:700;color:#16140f">{{ years }} {{ t.yearsUnit }}</span></div>
+            <input type="range" min="15" max="35" step="5" value="{{ years }}" onInput="{{ onYears }}" />
+          </div>
+          <div style="font-size:11px;color:#a99a7e;margin-top:14px;line-height:1.5">{{ t.mortgageNote }}</div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- similar -->
+    <h2 style="font-family:'Newsreader',serif;font-weight:400;font-size:30px;color:#16140f;margin:50px 0 18px">{{ t.similarTitle }}</h2>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:22px">
+      <sc-for list="{{ similar }}" as="s" hint-placeholder-count="3">
+        <a href="Ficha de Propiedad.dc.html" style="background:#fff;border:1px solid #e3d6bf;border-radius:3px;overflow:hidden;display:block" style-hover="cursor:pointer">
+          <div class="ph" style="height:170px"><span class="phlab">{{ s.label }}</span></div>
+          <div style="padding:16px 18px">
+            <div style="font-family:'Newsreader',serif;font-size:19px;color:#16140f">{{ s.name }}</div>
+            <div style="font-size:12px;color:#8a7556;margin-top:2px">{{ s.zone }}</div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px">
+              <span style="font-size:13px;color:#6b6457">{{ s.meta }}</span>
+              <span style="font-family:'Newsreader',serif;font-size:19px;color:#16140f">{{ s.price }} €</span>
+            </div>
+          </div>
+        </a>
+      </sc-for>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1280,&quot;height&quot;:1100}}">
+class Component extends DCLogic {
+  state = { lang:'es', img:0, fav:false, cmp:false, down:20, years:30 };
+  price = 495000;
+  rate = 0.032;
+  photos = ['SALÓN','TERRAZA','COCINA','DORMITORIO'];
+
+  fmt(n){ return Math.round(n).toLocaleString('es-ES'); }
+
+  renderVals(){
+    const es = this.state.lang === 'es';
+    const t = es ? {
+      descTitle:'Descripción',
+      desc:'Exclusivo ático completamente reformado en el corazón de Ruzafa, el barrio más vibrante de València. La vivienda se distribuye en 110 m² muy luminosos con orientación sur y salida directa a una terraza privada de 25 m², perfecta para disfrutar del clima mediterráneo durante todo el año.\n\nDestaca por sus acabados de alta calidad, cocina abierta totalmente equipada y tres dormitorios amplios. A pocos minutos del Mercado de Ruzafa, restaurantes, comercios y excelentes conexiones de transporte.',
+      featuresTitle:'Características', locationTitle:'Ubicación',
+      bookVisit:'Reservar visita', callMe:'Escríbeme', mortgageTitle:'Hipoteca estimada', month:'mes',
+      downPayment:'Entrada', years:'Plazo', yearsUnit:'años',
+      mortgageNote:'Cálculo orientativo a tipo fijo 3,2% TIN. No es una oferta vinculante.',
+      similarTitle:'Propiedades similares',
+      facts:['hab.','baños','útiles','terraza','planta'],
+      features:['Terraza 25 m²','Aire acondicionado','Cocina equipada','Ascensor','Calefacción','Armarios empotrados','Suelo de microcemento','Exterior y luminoso']
+    } : {
+      descTitle:'Description',
+      desc:'Exclusive fully renovated penthouse in the heart of Ruzafa, València\u2019s most vibrant neighbourhood. The home offers 110 m² of bright, south-facing space with direct access to a private 25 m² terrace \u2014 perfect for enjoying the Mediterranean climate all year round.\n\nIt stands out for its high-quality finishes, fully equipped open kitchen and three spacious bedrooms. Just minutes from Ruzafa Market, restaurants, shops and excellent transport links.',
+      featuresTitle:'Features', locationTitle:'Location',
+      bookVisit:'Book a viewing', callMe:'Message me', mortgageTitle:'Estimated mortgage', month:'month',
+      downPayment:'Down payment', years:'Term', yearsUnit:'years',
+      mortgageNote:'Indicative estimate at 3.2% fixed rate. Not a binding offer.',
+      similarTitle:'Similar properties',
+      facts:['beds','baths','m² usable','terrace','floor'],
+      features:['25 m² terrace','Air conditioning','Fitted kitchen','Lift','Heating','Built-in wardrobes','Microcement floors','Bright & exterior']
+    };
+
+    const factVals = ['3','2','110','25 m²','5ª'];
+    const facts = factVals.map((v,i) => ({ value:v, label:t.facts[i] }));
+
+    const downAmt = this.price * this.state.down/100;
+    const principal = this.price - downAmt;
+    const r = this.rate/12, n = this.state.years*12;
+    const monthly = principal * (r/(1-Math.pow(1+r,-n)));
+
+    const thumbStyle = 'border-radius:3px;overflow:hidden;position:relative;';
+    const thumbs = [1,2,3].map((idx,i) => ({
+      label: this.photos[idx] || 'FOTO',
+      select: () => this.setState({ img: idx }),
+      isLast: i === 2,
+      style: thumbStyle + (this.state.img===idx ? 'outline:3px solid #16140f;outline-offset:-3px;' : '')
+    }));
+
+    const favOn='background:#16140f;color:#fff;border:1px solid #16140f;'; const favOff='background:#fff;color:#6b6457;border:1px solid #cdb99c;';
+    const btn='font-size:13px;padding:9px 16px;border-radius:2px;';
+
+    const similar = es ? [
+      { label:'PISO · EL CARMEN', name:'Piso en El Carmen', zone:'Ciutat Vella', meta:'2 hab · 78 m²', price:'320.000' },
+      { label:'APTO · MALVARROSA', name:'Apartamento Malvarrosa', zone:'Playa', meta:'3 hab · 95 m²', price:'410.000' },
+      { label:'LOFT · CABANYAL', name:'Loft en El Cabanyal', zone:'El Cabanyal', meta:'1 hab · 65 m²', price:'265.000' }
+    ] : [
+      { label:'FLAT · EL CARMEN', name:'Flat in El Carmen', zone:'Old Town', meta:'2 bd · 78 m²', price:'320.000' },
+      { label:'APT · MALVARROSA', name:'Malvarrosa apartment', zone:'Beach', meta:'3 bd · 95 m²', price:'410.000' },
+      { label:'LOFT · CABANYAL', name:'Loft in El Cabanyal', zone:'El Cabanyal', meta:'1 bd · 65 m²', price:'265.000' }
+    ];
+
+    const tabBase='padding:7px 15px;font-family:Space Grotesk,monospace;font-size:11px;letter-spacing:.06em;';
+    const on='background:#16140f;color:#fff;'; const off='background:transparent;color:#8a7556;';
+
+    return {
+      t, facts, thumbs, features: t.features, similar,
+      mainPhoto: this.photos[this.state.img],
+      monthly: this.fmt(monthly), down: this.state.down, years: this.state.years, downAmount: this.fmt(downAmt),
+      mortgageLine: (es?'desde ':'from ') + this.fmt(monthly) + (es?' €/mes':' €/mo'),
+      onDown:(e)=>this.setState({down:Number(e.target.value)}), onYears:(e)=>this.setState({years:Number(e.target.value)}),
+      setES:()=>this.setState({lang:'es'}), setEN:()=>this.setState({lang:'en'}),
+      esTab: tabBase+(es?on:off), enTab: tabBase+(!es?on:off),
+      toggleFav:()=>this.setState(s=>({fav:!s.fav})), toggleCmp:()=>this.setState(s=>({cmp:!s.cmp})),
+      favStyle: btn+(this.state.fav?favOn:favOff), favLabel: this.state.fav?(es?'♥ Guardado':'♥ Saved'):(es?'♡ Guardar':'♡ Save'),
+      cmpStyle: btn+(this.state.cmp?favOn:favOff), cmpLabel: this.state.cmp?(es?'✓ Comparar':'✓ Compare'):(es?'+ Comparar':'+ Compare')
+    };
+  }
+}
+</script>
+</body>
+</html>

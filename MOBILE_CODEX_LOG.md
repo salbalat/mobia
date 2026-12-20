@@ -38,3 +38,9 @@
 - Salva eligió «Que la app salga de Mobia». Los servicios `mediterra`, `mediterra-copia` y `scouting-diario` apuntan ahora a `~/HomeAI-Consolidado/core/proyectos/Mobia` (misma carpeta que `~/Proyectos/Mobia`).
 - Los datos no se mueven: siguen en `~/datos/casasdelmediterraneo/`, los enchufes en `~/datos/mediterra-enchufe/` y las claves en la caja. Casas del Mediterráneo queda guardada como estaba, sin servicio.
 - 2026-12-20: `08_App-Acceso/servidor/pasar-a-mobia.sh` hace el cambio de arranque (copia, cambia carpeta, reinicia, vuelve atrás si falla). Salva lo lanza desde el iPad por SSH.
+
+## 2026-12-20 — Todo el trabajo dentro de Mobia
+- Salva: «Quiero que integres todo en Movía lo que hemos hecho. Tanto la app como lo que ya había. Sin inventar nada.»
+- `casas-mediterraneo-ia/`: copia tal cual del repo `salbalat/casas-mediterraneo-ia` (master a153997): maquetas, presentaciones, dashboard y documentos.
+- `docs/capturas/`: capturas de lo hecho en el proyecto (Mobia, portal y app de compradores, fichas dentro del Workspace).
+- La app (08_App-Acceso), la app móvil (11_App-Compradores), scouting, telefonista y el resto ya venían de CasasDelMediterraneo 7bc4420.

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300;6..72,400;6..72,500&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:#efe9df}
+  ::selection{background:#16140f;color:#fff}
+  .seclabel{font-family:'Space Grotesk',monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#9a8c72}
+  .wa-bg{background-color:#e4ddd3;background-image:repeating-linear-gradient(135deg,rgba(0,0,0,0.012) 0 2px,transparent 2px 16px)}
+  input::placeholder{color:#9aa0a6}
+  @keyframes blink{0%,80%,100%{opacity:.25}40%{opacity:1}}
+  .dot{width:7px;height:7px;border-radius:50%;background:#54656f;animation:blink 1.2s infinite}
+</style>
+</helmet>
+
+<div style="font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;background:#efe9df;color:#16140f;min-height:100vh">
+
+  <!-- HEADER -->
+  <header style="background:#d8c5a6;display:flex;align-items:center;gap:16px;padding:16px 44px">
+    <a href="Inicio.dc.html"><img src="logo.png" alt="Casas del Mediterráneo" style="height:36px" /></a>
+    <span class="seclabel" style="color:#8a7556">Asistente WhatsApp · IA 24/7</span>
+  </header>
+
+  <div style="max-width:1240px;margin:0 auto;padding:34px 44px 60px;display:grid;grid-template-columns:392px 1fr;gap:46px;align-items:start">
+
+    <!-- ===== PHONE ===== -->
+    <div style="background:#16140f;border-radius:46px;padding:12px;box-shadow:0 40px 80px -40px rgba(0,0,0,.5);justify-self:center">
+      <div style="background:#000;border-radius:36px;overflow:hidden;width:368px;height:740px;display:flex;flex-direction:column;position:relative">
+        <!-- notch -->
+        <div style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:150px;height:26px;background:#000;border-radius:0 0 16px 16px;z-index:10"></div>
+
+        <!-- wa header -->
+        <div style="background:#008069;color:#fff;padding:30px 14px 12px;display:flex;align-items:center;gap:11px">
+          <span style="font-size:22px;opacity:.9">‹</span>
+          <div style="width:38px;height:38px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;flex:none"><img src="logo.png" alt="" style="width:26px" /></div>
+          <div style="flex:1;line-height:1.2">
+            <div style="font-size:15px;font-weight:600">Casas del Mediterráneo</div>
+            <div style="font-size:11px;color:rgba(255,255,255,.8)">en línea · responde al instante</div>
+          </div>
+          <span style="font-size:17px;opacity:.85">⋮</span>
+        </div>
+
+        <!-- chat -->
+        <div class="wa-bg" style="flex:1;overflow-y:auto;padding:14px 12px;display:flex;flex-direction:column;gap:8px">
+          <div style="align-self:center;background:#fcf5d8;color:#5a5343;font-size:11px;padding:5px 12px;border-radius:8px;margin-bottom:4px">Hoy</div>
+          <sc-for list="{{ messages }}" as="m" hint-placeholder-count="2">
+            <div style="{{ m.row }}">
+              <div style="{{ m.bubble }}">{{ m.text }}<span style="{{ m.timeStyle }}">{{ m.time }}</span></div>
+            </div>
+          </sc-for>
+          <sc-if value="{{ loading }}" hint-placeholder-val="{{ false }}">
+            <div style="align-self:flex-start;background:#fff;border-radius:8px 8px 8px 2px;padding:11px 14px;display:flex;gap:5px"><div class="dot"></div><div class="dot" style="animation-delay:.2s"></div><div class="dot" style="animation-delay:.4s"></div></div>
+          </sc-if>
+        </div>
+
+        <!-- composer -->
+        <div style="background:#f0f2f5;padding:9px 10px;display:flex;align-items:center;gap:8px">
+          <div style="flex:1;background:#fff;border-radius:22px;padding:10px 16px;display:flex"><input value="{{ inputVal }}" onInput="{{ onInput }}" onKeyDown="{{ onKey }}" placeholder="Escribe un mensaje" style="flex:1;border:none;outline:none;background:transparent;font-size:14.5px;color:#16140f" /></div>
+          <button onClick="{{ send }}" style="width:44px;height:44px;border-radius:50%;background:#008069;color:#fff;border:none;font-size:18px;cursor:pointer;flex:none">➤</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== AGENT SIDE ===== -->
+    <div style="display:flex;flex-direction:column;gap:22px;padding-top:8px">
+      <div>
+        <div class="seclabel" style="margin-bottom:12px">Vista del agente · en tiempo real</div>
+        <h1 style="font-family:'Newsreader',serif;font-weight:400;font-size:34px;line-height:1.05;max-width:520px">El asistente atiende, cualifica y te entrega el lead listo.</h1>
+        <p style="font-size:15px;line-height:1.65;color:#6b6457;margin-top:14px;max-width:520px">Mientras el cliente conversa en WhatsApp, la IA extrae lo importante. Prueba a escribir en el móvil (p. ej. <i>"busco piso de 2 hab en Ruzafa hasta 350.000"</i>).</p>
+      </div>
+
+      <!-- lead card -->
+      <div style="background:#fff;border:1px solid #e3d6bf;border-radius:3px;padding:24px 26px">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px">
+          <div style="font-family:'Newsreader',serif;font-size:21px">Lead capturado</div>
+          <span style="{{ scoreStyle }}">{{ scoreLabel }}</span>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px 24px">
+          <div><div class="seclabel" style="margin-bottom:5px">Interés</div><div style="font-size:15px;color:{{ c1 }}">{{ lead.intent }}</div></div>
+          <div><div class="seclabel" style="margin-bottom:5px">Zona</div><div style="font-size:15px;color:{{ c2 }}">{{ lead.zone }}</div></div>
+          <div><div class="seclabel" style="margin-bottom:5px">Habitaciones</div><div style="font-size:15px;color:{{ c3 }}">{{ lead.beds }}</div></div>
+          <div><div class="seclabel" style="margin-bottom:5px">Presupuesto</div><div style="font-size:15px;color:{{ c4 }}">{{ lead.budget }}</div></div>
+        </div>
+        <div style="margin-top:20px;border-top:1px solid #f0e7d6;padding-top:16px;display:flex;gap:10px">
+          <span style="background:#16140f;color:#fff;font-size:13px;padding:10px 18px;border-radius:2px">Asignar a agente</span>
+          <span style="border:1px solid #cdb99c;color:#6b6457;font-size:13px;padding:10px 18px;border-radius:2px">Ver en CRM</span>
+        </div>
+      </div>
+
+      <!-- capabilities -->
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#e3d6bf;border:1px solid #e3d6bf">
+        <div style="background:#faf7f1;padding:20px"><div style="font-family:'Space Grotesk',monospace;font-size:12px;color:#9a8c72">24/7</div><div style="font-size:14px;margin-top:8px;line-height:1.4">Responde al instante a cualquier hora</div></div>
+        <div style="background:#faf7f1;padding:20px"><div style="font-family:'Space Grotesk',monospace;font-size:12px;color:#9a8c72">ES · EN · DE</div><div style="font-size:14px;margin-top:8px;line-height:1.4">Atiende al comprador internacional</div></div>
+        <div style="background:#faf7f1;padding:20px"><div style="font-family:'Space Grotesk',monospace;font-size:12px;color:#9a8c72">→ CRM</div><div style="font-size:14px;margin-top:8px;line-height:1.4">Agenda visitas y crea el lead solo</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1240,&quot;height&quot;:860}}">
+class Component extends DCLogic {
+  state = {
+    messages: [{ role:'bot', text:'¡Hola! Soy el asistente de Casas del Mediterráneo 👋 ¿Buscas comprar, alquilar o vender? Cuéntame qué necesitas y te ayudo.', time:'9:41' }],
+    input:'', loading:false,
+    lead:{ intent:'—', zone:'—', beds:'—', budget:'—', score:'' }
+  };
+
+  now(){ const d=new Date(); return d.getHours().toString().padStart(2,'0')+':'+d.getMinutes().toString().padStart(2,'0'); }
+  componentDidUpdate(){ const t=this._t; if(t) t.scrollTop=t.scrollHeight; }
+
+  async run(text){
+    const userText=(text!=null?text:this.state.input).trim();
+    if(!userText||this.state.loading) return;
+    const history=[...this.state.messages,{ role:'user', text:userText, time:this.now() }];
+    this.setState({ messages:history, input:'', loading:true });
+    const convo=history.map(m=>(m.role==='user'?'Cliente':'Asistente')+': '+m.text).join('\n');
+    const prompt=`Eres el asistente de WhatsApp de "Casas del Mediterráneo" (inmobiliaria de València desde 1996). Tono cercano, breve, con algún emoji ocasional, como un chat real. Tu objetivo: atender, recomendar y CUALIFICAR el lead (operación, zona, habitaciones, presupuesto) y proponer agendar una visita cuando tengas datos suficientes.\n\nCONVERSACIÓN:\n${convo}\n\nResponde SOLO con JSON válido, sin texto alrededor:\n{"reply":"mensaje de WhatsApp, 1-3 frases, natural","lead":{"intent":"Comprar/Alquilar/Vender o —","zone":"barrio/zona o —","beds":"nº o —","budget":"importe o —","score":"Alto/Medio/Bajo"}}\n\n"score": Alto si hay zona+presupuesto+intención claros; Medio si faltan datos; Bajo si es vago. Mantén — en los campos que aún no conozcas. No inventes datos del cliente.`;
+    try{
+      const raw=await window.claude.complete({ messages:[{ role:'user', content:prompt }] });
+      const j=JSON.parse(raw.slice(raw.indexOf('{'), raw.lastIndexOf('}')+1));
+      const prev=this.state.lead;
+      const keep=(n,o)=>(n&&n!=='—'&&n!=='')?n:o;
+      this.setState({
+        messages:[...history,{ role:'bot', text:j.reply||'¿Me cuentas un poco más?', time:this.now() }],
+        loading:false,
+        lead:{ intent:keep(j.lead&&j.lead.intent,prev.intent), zone:keep(j.lead&&j.lead.zone,prev.zone), beds:keep(j.lead&&j.lead.beds,prev.beds), budget:keep(j.lead&&j.lead.budget,prev.budget), score:(j.lead&&j.lead.score)||prev.score }
+      });
+    }catch(e){
+      this.setState({ messages:[...history,{ role:'bot', text:'Perdona, ¿puedes repetirlo? 🙏', time:this.now() }], loading:false });
+    }
+  }
+
+  renderVals(){
+    const msgs=this.state.messages.map(m=>{
+      const user=m.role==='user';
+      return {
+        text:m.text, time:m.time||'',
+        row:'display:flex;justify-content:'+(user?'flex-end':'flex-start'),
+        bubble:'position:relative;max-width:80%;padding:8px 11px 18px;font-size:14.5px;line-height:1.45;border-radius:'+(user?'8px 8px 2px 8px':'8px 8px 8px 2px')+';'+(user?'background:#d9fdd3;color:#111b21':'background:#fff;color:#111b21')+';box-shadow:0 1px 1px rgba(0,0,0,.06)',
+        timeStyle:'position:absolute;right:9px;bottom:5px;font-size:10px;color:rgba(0,0,0,.4)'
+      };
+    });
+    const lead=this.state.lead;
+    const sc={ Alto:'background:#dff0ea;color:#2c6e6a;', Medio:'background:#fbecd8;color:#9a5a2d;', Bajo:'background:#f0e6da;color:#a08a72;' };
+    const known=(v)=>(v&&v!=='—')?'#16140f':'#c2b69e';
+    return {
+      messages:msgs, loading:this.state.loading, inputVal:this.state.input,
+      lead,
+      c1:known(lead.intent), c2:known(lead.zone), c3:known(lead.beds), c4:known(lead.budget),
+      scoreLabel: lead.score||'Sin cualificar', scoreStyle:'font-size:12px;font-weight:700;padding:5px 13px;border-radius:999px;'+(sc[lead.score]||'background:#f0e6da;color:#a08a72;'),
+      onInput:(e)=>this.setState({input:e.target.value}),
+      onKey:(e)=>{ if(e.key==='Enter'){ e.preventDefault(); this.run(); } },
+      send:()=>this.run(),
+      setT:(el)=>{ this._t=el; }
+    };
+  }
+}
+</script>
+</body>
+</html>
