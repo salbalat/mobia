@@ -493,3 +493,11 @@ pasan el umbral. El prompt está guardado en `docs/PROMPTS.md`.
 - **Nombres que sí responden en las casillas que fallaban** (200; no se comprobó el contenido): Pamplona en fotocasa y globaliza «pamplona-iruna»; Donostia en wallapop y globaliza «donostia-san-sebastian»; Eivissa en pisos.com «ibiza»; A Coruña (bien escrita) responde con «a-coruna» en fotocasa, pisos.com y wallapop. En globaliza, A Coruña da 410 con «la-coruna» y «a-coruna»: nombre sin dato.
 - **Riesgo sin arreglar:** con Donostia, globaliza contesta a «san-sebastian» con «san-sebastian-asturias». El Scouting se queda con la primera dirección que trae anuncios y no distingue el municipio. Eivissa en pisos.com redirige «eivissa» a un barrio.
 - **Por qué fallan:** Pamplona y Eivissa no tienen apuntado su segundo nombre (Iruña, Ibiza); el buscador de municipios no da Pamplona al escribir «iruña» ni Eivissa al escribir «ibiza». Donostia sí tiene los dos, pero wallapop no prueba los nombres juntos.
+
+## 21-12-2026 — Corrección del apartado anterior (se leyeron los anuncios; antes solo se miró el 200)
+
+- «ibiza» **no vale** en pisos.com: trae anuncios de la calle Ibiza de Madrid.
+- El riesgo de Asturias en globaliza para Donostia **no se da hoy**: esa página no da anuncios al lector y el Scouting pasa a la siguiente («donostia-san-sebastian», 30 anuncios de Guipúzcoa).
+- **Sí pasa en pisos.com:** «pisos-san_sebastian» trae San Amaro y «pisos-eivissa» trae Maó. Con el código actual, el Scouting daría esos anuncios como de Donostia o de Eivissa.
+- A Coruña en fotocasa respondió con «a-coruna-capital», no «a-coruna».
+- Nombres correctos de pisos.com para Donostia y Eivissa: sin dato (no contestó al pedir robots.txt).
