@@ -1,9 +1,9 @@
 #!/bin/bash
-# Doble clic para arrancar el servidor de datos de Mediterra IA (proxy de Inmovilla).
+# Doble clic para arrancar el servidor de datos de Mobia (proxy de Inmovilla).
 cd "$(dirname "$0")" || exit 1
 clear
 echo "======================================================"
-echo "  Mediterra IA — Servidor de datos (proxy Inmovilla)"
+echo "  Mobia — Servidor de datos (proxy Inmovilla)"
 echo "======================================================"
 echo ""
 

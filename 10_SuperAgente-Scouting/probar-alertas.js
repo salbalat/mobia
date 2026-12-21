@@ -26,7 +26,7 @@ ok(c.total_particulares === 3, `particulares de hoy: ${c.total_particulares} (A,
 ok(c.nuevos.map((o) => o.url).join() === 'https://p/D,https://p/F', `nuevos = D y F (${c.nuevos.map((o) => o.url.slice(-1)).join(', ')}); A ya estaba, E es agencia, G desconocido`);
 ok(comparar(hoy, null).nuevos.length === 0, 'sin barrido anterior: no marca nada como nuevo');
 const { asunto, texto } = componerCorreo(c.nuevos, { fecha: '4/10/2026', anterior: '3/10/2026' });
-ok(asunto === 'Mediterra · 2 particulares nuevos (4/10/2026)', `asunto: «${asunto}»`);
+ok(asunto === 'Mobia · 2 particulares nuevos (4/10/2026)', `asunto: «${asunto}»`);
 ok(texto.indexOf('https://p/D') < texto.indexOf('https://p/F'), 'ordenados de más barato a más caro respecto al barrio');
 ok(/25 % por debajo/.test(texto) && /5 % por encima/.test(texto), 'dice cuánto por debajo o por encima de su barrio');
 

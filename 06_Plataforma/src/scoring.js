@@ -1,5 +1,5 @@
 /*
- * Motores de scoring de Mediterra IA.
+ * Motores de scoring de Mobia.
  *  - Índice de Captación (0–100): probabilidad de que un propietario venda pronto.
  *  - Scoring de Leads (A/B/C): urgencia y encaje de un comprador entrante.
  * Pesos coherentes con la especificación P1 (Integración de Leads–Inmovilla).

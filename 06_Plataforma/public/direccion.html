@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Mediterra IA · Panel de Dirección — Casas del Mediterráneo</title>
+<title>Mobia · Panel de Dirección — Casas del Mediterráneo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 <style>
@@ -38,7 +38,7 @@ td{padding:10px;border-bottom:1px solid var(--line)}
 </head>
 <body>
 <div class="topbar">
-  <div><div class="ey">Casas del Mediterráneo · Mediterra IA</div><h1>Panel de Dirección</h1></div>
+  <div><div class="ey">Casas del Mediterráneo · Mobia</div><h1>Panel de Dirección</h1></div>
   <div style="display:flex;gap:12px;align-items:center"><span class="pill"><span class="dot"></span><span id="mode">en vivo</span></span><a href="/">← Workspace del agente</a></div>
 </div>
 <div class="wrap">
@@ -48,7 +48,7 @@ td{padding:10px;border-bottom:1px solid var(--line)}
     <div class="card"><h2>Precio medio por barrio (€/m²)</h2><div class="cdesc">Base del modelo de valoración · Valencia 2026</div><div id="barchart"></div></div>
   </div>
   <div class="row">
-    <div class="card" style="flex:1.3"><h2>Impacto de la automatización</h2><div class="cdesc">Antes vs. con Mediterra IA</div><div id="impact"></div>
+    <div class="card" style="flex:1.3"><h2>Impacto de la automatización</h2><div class="cdesc">Antes vs. con Mobia</div><div id="impact"></div>
       <div style="margin-top:12px;font-size:12.5px;color:var(--muted)">ROI estimado año 1: <b style="color:var(--gold)" id="roi"></b> · payback <span id="payback"></span>.</div></div>
     <div class="card"><h2>Mix de leads (A/B/C)</h2><div class="cdesc">Distribución por tier de la bandeja viva</div><div id="tiers"></div></div>
   </div>
@@ -88,7 +88,7 @@ async function load(){
   $('#funnel').innerHTML=d.funnel.map(f=>`<div style="margin:9px 0"><div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:4px"><span>${f[0]}</span><span class="mono" style="color:var(--navy);font-weight:600">${f[1]}</span></div><div style="height:22px;border-radius:6px;background:var(--sand);overflow:hidden"><div style="height:100%;width:${Math.round(f[1]/fmax*100)}%;background:linear-gradient(90deg,var(--teal),var(--gold));border-radius:6px"></div></div></div>`).join('');
   const bmax=d.barrios[0].ppm;
   $('#barchart').innerHTML=d.barrios.map(b=>`<div style="display:flex;align-items:center;gap:9px;margin:5px 0;font-size:12px"><span style="width:150px;color:var(--muted)">${b.name}</span><div style="flex:1;height:14px;background:var(--sand);border-radius:4px;overflow:hidden"><div style="height:100%;width:${Math.round(b.ppm/bmax*100)}%;background:var(--teal);border-radius:4px"></div></div><span class="mono" style="width:60px;text-align:right;color:var(--navy)">${b.ppm}€</span></div>`).join('');
-  $('#impact').innerHTML='<table><thead><tr><th>Métrica</th><th>Antes</th><th>Con Mediterra IA</th><th>Mejora</th></tr></thead><tbody>'+d.impacto.map(r=>`<tr><td>${r[0]}</td><td style="color:var(--muted)">${r[1]}</td><td style="font-weight:700;color:var(--navy)">${r[2]}</td><td style="color:var(--good);font-weight:600">▲</td></tr>`).join('')+'</tbody></table>';
+  $('#impact').innerHTML='<table><thead><tr><th>Métrica</th><th>Antes</th><th>Con Mobia</th><th>Mejora</th></tr></thead><tbody>'+d.impacto.map(r=>`<tr><td>${r[0]}</td><td style="color:var(--muted)">${r[1]}</td><td style="font-weight:700;color:var(--navy)">${r[2]}</td><td style="color:var(--good);font-weight:600">▲</td></tr>`).join('')+'</tbody></table>';
   const tt=d.tiers,tot=(tt.A||0)+(tt.B||0)+(tt.C||0)||1;const tc={A:'#bb4d3e',B:'#0690C3',C:'#867f70'};
   $('#tiers').innerHTML=['A','B','C'].map(t=>`<div style="margin:10px 0"><div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px"><span><b>Tier ${t}</b> · ${t==='A'?'caliente':t==='B'?'templado':'frío'}</span><span class="mono">${tt[t]||0}</span></div><div style="height:16px;border-radius:5px;background:var(--sand);overflow:hidden"><div style="height:100%;width:${Math.round((tt[t]||0)/tot*100)}%;background:${tc[t]};border-radius:5px"></div></div></div>`).join('');
   $('#feed').innerHTML=d.actividad.map(a=>`<div class="fitem"><span class="fdot" style="background:${actColor[a.type]||'#8aa0a6'}"></span><div style="flex:1"><div>${a.message}</div><div class="ftime mono">${a.created_at} · ${a.type}</div></div></div>`).join('')||'<div class="cdesc">Sin actividad.</div>';

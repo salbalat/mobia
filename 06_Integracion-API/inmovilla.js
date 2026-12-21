@@ -51,7 +51,7 @@ async function loadEnums() {
   return _enumCache;
 }
 
-/* ---- Mapeos Inmovilla -> formato Mediterra IA ---- */
+/* ---- Mapeos Inmovilla -> formato Mobia ---- */
 function mapInmueble(x, enums = { zonas: {}, tipos: {} }) {
   return {
     ref: x.ref ?? String(x.cod_ofer ?? ""),

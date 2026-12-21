@@ -1,5 +1,5 @@
 /*
- * telefonista.js — Recepcionista IA integrada en la plataforma Mediterra IA.
+ * telefonista.js — Recepcionista IA integrada en la plataforma Mobia.
  *  - Consulta al Catastro (servicios web libres, sin clave).
  *  - Webhook de la plataforma de voz Vapi (/api/vapi/tools).
  *  - Recados: se guardan como actividad (type 'recado') y se ven en el panel.

@@ -1,6 +1,6 @@
 # Conexión a la API de Inmovilla
 
-Capa que conecta Mediterra IA con datos reales de Inmovilla. Un navegador no puede
+Capa que conecta Mobia con datos reales de Inmovilla. Un navegador no puede
 llamar al CRM directamente (CORS y, sobre todo, el token no debe exponerse), así que
 hay un **proxy** que guarda el token en el servidor y entrega JSON limpio al front.
 

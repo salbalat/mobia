@@ -4,7 +4,7 @@
  * Modo real: define INMOVILLA_TOKEN (Ajustes → Token para API Rest) y MOCK_MODE=false.
  *
  * Base y rutas tomadas de la doc oficial (https://procesos.apinmo.com/api/v1/apidoc/).
- * Mediterra IA NO reemplaza a Inmovilla: lo enriquece. Toda escritura aquí refleja una
+ * Mobia NO reemplaza a Inmovilla: lo enriquece. Toda escritura aquí refleja una
  * acción que el agente ha aprobado en la interfaz.
  */
 const BASE = process.env.INMOVILLA_BASE || 'https://procesos.inmovilla.com/api/v1';

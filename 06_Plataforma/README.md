@@ -1,4 +1,4 @@
-# Mediterra IA — Plataforma operativa
+# Mobia — Plataforma operativa
 
 Plataforma de optimización inmobiliaria con IA para **Casas del Mediterráneo**.
 Full-stack, **sin dependencias externas**: backend en Node + base de datos SQLite integrada,

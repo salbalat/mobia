@@ -74,7 +74,7 @@ function componerCorreo(nuevos, { fecha, anterior }) {
     return `• ${o.zona ? o.zona.charAt(0).toUpperCase() + o.zona.slice(1) : 'Zona sin indicar'} · ${eur(o.precio_pedido)} · ${o.m2 || '?'} m² · ${dif} · ${o.portal || ''}\n  ${o.url}`;
   };
   const n = nuevos.length;
-  const asunto = `Mediterra · ${n} ${n === 1 ? 'particular nuevo' : 'particulares nuevos'} (${fecha})`;
+  const asunto = `Mobia · ${n} ${n === 1 ? 'particular nuevo' : 'particulares nuevos'} (${fecha})`;
   const texto = [
     `Buenos días.`, '',
     `El barrido de hoy ha encontrado ${n} ${n === 1 ? 'piso nuevo de particular' : 'pisos nuevos de particular'} que no estaban en el anterior (${anterior}).`,

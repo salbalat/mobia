@@ -41,7 +41,7 @@ Fuente: https://procesos.apinmo.com/api/v1/apidoc/ (Documentación API REST v1 I
 ### SEGUIMIENTOS
 - Gestión de seguimientos/acciones sobre clientes y propiedades (para estado de leads).
 
-## Mapeo a Mediterra IA (ver `inmovilla.js`)
+## Mapeo a Mobia (ver `inmovilla.js`)
 - **Cartera** ← `GET /propiedades/` (prospecto=0) + enums para zona/tipo.
 - **Leads** ← `GET /propiedades/` (leads, dateStart/dateEnd/page) → nombre, teléfono, canal (source), mensaje.
 - **Captación** ← `GET /propietarios/` (luego se calcula el Índice de Captación).

@@ -264,7 +264,7 @@ tr:hover td{background:var(--sand)}
         <div class="card"><h2>Embudo de captación</h2><div class="cdesc">Del detectado por IA al encargo firmado (últimos 30 días)</div><div id="funnel"></div></div>
         <div class="card"><h2>Precio medio por barrio (€/m²)</h2><div class="cdesc">Base del modelo de valoración · Valencia 2026</div><div id="barchart"></div></div>
       </div>
-      <div class="card"><h2>Impacto de la automatización</h2><div class="cdesc">Antes vs. después de Mediterra IA</div><div id="impact"></div></div>
+      <div class="card"><h2>Impacto de la automatización</h2><div class="cdesc">Antes vs. después de Mobia</div><div id="impact"></div></div>
     </section>
 
     <div class="note">Prototipo Fase 2 · datos simulados realistas de Valencia · Casas del Mediterráneo. En producción los datos provienen de Inmovilla (API), portales y fuentes públicas. Toda salida de IA es un borrador que el agente revisa y aprueba.</div>
@@ -515,7 +515,7 @@ $('#barchart').innerHTML=sorted.map(b=>`<div style="display:flex;align-items:cen
   <div style="flex:1;height:14px;background:var(--sand);border-radius:4px;overflow:hidden"><div style="height:100%;width:${Math.round(b.m2/bmax*100)}%;background:var(--teal);border-radius:4px"></div></div>
   <span class="mono" style="width:60px;text-align:right;color:var(--navy)">${b.m2}€</span></div>`).join('');
 const impact=[['Leads atendidos en <5 min','30%','90%'],['Captaciones mensuales','8','14'],['Horas admin/mes','50 h','10 h'],['Días medios en mercado','78','58']];
-$('#impact').innerHTML='<table><thead><tr><th>Métrica</th><th>Antes</th><th>Con Mediterra IA</th><th>Mejora</th></tr></thead><tbody>'+
+$('#impact').innerHTML='<table><thead><tr><th>Métrica</th><th>Antes</th><th>Con Mobia</th><th>Mejora</th></tr></thead><tbody>'+
   impact.map(r=>`<tr><td>${r[0]}</td><td style="color:var(--muted)">${r[1]}</td><td style="font-weight:700;color:var(--navy)">${r[2]}</td><td style="color:var(--good);font-weight:600">▲</td></tr>`).join('')+'</tbody></table>';
 
 /* ---------- leads (captación buyer-side) ---------- */

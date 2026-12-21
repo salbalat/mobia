@@ -10,3 +10,5 @@ build/
 # --- notas privadas de Claude Code en cada ordenador (aplicar-estructura) ---
 CLAUDE.local.md
 .claude/settings.local.json
+# carpetas de trabajo de Claude (no son del proyecto)
+.claude/worktrees/

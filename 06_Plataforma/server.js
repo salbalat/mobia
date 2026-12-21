@@ -1,5 +1,5 @@
 /*
- * Mediterra IA — host local. Sirve los frontends (public/) y delega /api/* en el
+ * Mobia — host local. Sirve los frontends (public/) y delega /api/* en el
  * MISMO handler que usa Vercel (api/index.js), para que local y producción sean idénticos.
  *
  * Persistencia: si defines SUPABASE_URL + SUPABASE_KEY (en .env o entorno) usa Supabase;
@@ -46,7 +46,7 @@ http.createServer((req, res) => {
   if (req.url.startsWith('/api/')) return handler(req, res);
   return serveStatic(req, res);
 }).listen(PORT, () => {
-  console.log(`\n  Mediterra IA — plataforma  [modo ${MODE} · datos: ${BACKEND}]`);
+  console.log(`\n  Mobia — plataforma  [modo ${MODE} · datos: ${BACKEND}]`);
   console.log(`  ▸ App del agente:  http://localhost:${PORT}/`);
   console.log(`  ▸ Panel dirección: http://localhost:${PORT}/direccion.html`);
   console.log(`  ▸ API:             http://localhost:${PORT}/api/health\n`);

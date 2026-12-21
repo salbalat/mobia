@@ -1,5 +1,5 @@
 /*
- * Mediterra IA — Proxy de datos
+ * Mobia — Proxy de datos
  * Guarda el token de Inmovilla en el servidor y expone JSON limpio al front.
  * Modo mock por defecto (datos simulados de Valencia); modo real con Inmovilla
  * cuando hay INMOVILLA_TOKEN y MOCK_MODE !== "true".
@@ -88,4 +88,4 @@ app.post("/api/valuation", (req,res)=>{
 });
 
 const PORT=process.env.PORT||4137;
-app.listen(PORT,()=>console.log(`Mediterra IA proxy en http://localhost:${PORT}  [modo ${MOCK?"mock":"inmovilla"}]`));
+app.listen(PORT,()=>console.log(`Mobia proxy en http://localhost:${PORT}  [modo ${MOCK?"mock":"inmovilla"}]`));

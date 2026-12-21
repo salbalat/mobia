@@ -1,5 +1,5 @@
 /*
- * Mediterra IA — Función serverless (Vercel).
+ * Mobia — Función serverless (Vercel).
  * API completa con persistencia (Supabase si hay env; memoria si no).
  * Reutiliza avm.js, scoring.js, inmovilla.js, whatsapp.js.
  */

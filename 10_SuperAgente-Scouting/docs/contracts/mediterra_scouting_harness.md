@@ -1,4 +1,4 @@
-# Mediterra Scouting Harness — Contrato
+# Mobia Scouting Harness — Contrato
 
 Estado: contrato del módulo `10_SuperAgente-Scouting`. Documenta lo que el código
 hace hoy. No define datos que no existan.

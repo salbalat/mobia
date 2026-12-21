@@ -1,4 +1,4 @@
-# 10_SuperAgente-Scouting — Mediterra IA
+# 10_SuperAgente-Scouting — Mobia
 
 Superagente de captación con **harness sobre datos reales**: detecta oportunidades
 inmobiliarias por canales legítimos, las criba, las puntúa con seis modelos y deja
