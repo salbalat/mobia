@@ -68,6 +68,13 @@ prueba('pueblo con apóstrofo y tilde: l\'Alfàs del Pi', () => {
   assert.ok(v[0].includes('https://www.fotocasa.es/es/comprar/viviendas/l-alfas-del-pi/todas-las-zonas/l'));
   assert.ok(!v.flat().some((u) => /[^\x00-\x7f' ]/.test(u)));
 });
+prueba('Jávea: se busca por su nombre en castellano y prueba los dos nombres juntos', () => {
+  assert.strictEqual(municipios.buscar('javea')[0].ine, '03082');
+  const v = ciudades.listados(municipios.porIne('03082')).venta.flat();
+  assert.ok(v.includes('https://www.fotocasa.es/es/comprar/viviendas/javea-xabia/todas-las-zonas/l'));
+  assert.ok(v.includes('https://www.pisos.com/venta/pisos-xabia_javea/'));
+  assert.ok(v.includes('https://es.wallapop.com/inmobiliaria/piso/javea'));
+});
 prueba('«Alicante capital» se reconoce como la ciudad (no como barrio)', () => {
   assert.ok(ciudades.esDe(municipios.porIne('03014'), 'Alicante Capital'));
   assert.ok(!ciudades.esDe(municipios.porIne('03014'), 'Centro'));

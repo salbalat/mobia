@@ -477,3 +477,11 @@ pasan el umbral. El prompt está guardado en `docs/PROMPTS.md`.
 - **Sin comprobar:** entrar con un usuario de verdad (lo ve Salvador); la copia nocturna y el barrido diario desde Mobia corren por primera vez el 22-12 (03:45 y 07:00).
 - **Ojo:** desde el próximo barrido, el asunto del aviso diario sale «Mobia · …» (commit `d5a336c`). El servicio no tiene destinatario del aviso puesto.
 - **Datos, enchufes y claves:** no se han movido (`~/datos/casasdelmediterraneo/`, `~/datos/mediterra-enchufe/`, caja `propio/casasdelmediterraneo/…`). La carpeta `~/Proyectos/CasasDelMediterraneo` queda como estaba, sin servicio.
+
+## 21-12-2026 — El Scouting encuentra Jávea y los municipios con dos nombres (hecho, con el OK de Salvador)
+
+- **Qué pasaba:** un barrido de prueba de Jávea (03082) trajo 0 anuncios. Solo constaba «Xàbia» y los portales la escriben de otra forma: fotocasa «javea-xabia», pisos.com «xabia_javea», wallapop «javea» (probado ese día, las tres con 200).
+- **Qué se cambió:** Jávea entra en la lista de nombres en castellano (`08_App-Acceso/src/municipios.js`) y, cuando un municipio tiene dos nombres, el Scouting prueba también los dos juntos en los dos órdenes, siempre después de las direcciones de antes (`10_SuperAgente-Scouting/src/ciudades.js`).
+- **Comprobado:** Valencia y Madrid, direcciones idénticas a las de antes; en 20 ciudades con dos nombres solo se añaden direcciones al final. Pruebas: ciudades 22 bien y 0 mal, scouting por ciudades «TODO OK», motor 16 OK. Barrido de prueba de Jávea (3 páginas por portal, guardado fuera del proyecto, sin correo): 282 anuncios (pisos.com 93, globaliza 76, wallapop 67, fotocasa 46), mediana 3.997 €/m².
+- **No entra:** Jávea no se ha añadido a las ciudades de la app (se elige en su pantalla). Habitaclia sigue bloqueando al servidor (403). Los demás municipios con dos nombres que no están en la lista de castellano: cuántos son, sin dato.
+- **Aviso:** wallapop trae anuncios que no son viviendas (el 21-12, en Madrid: un garaje y casas prefabricadas; su mediana salió en 925 €/m²). Sin arreglar.

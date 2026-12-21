@@ -36,7 +36,7 @@ const CASTELLANO = {
   '32054': 'Orense', '25120': 'Lérida', '17079': 'Gerona', '46220': 'Sagunto', '46131': 'Gandía',
   '46145': 'Játiva', '07040': 'Palma de Mallorca', '12135': 'Villarreal', '08101': 'Hospitalet de Llobregat',
   '03122': 'San Vicente del Raspeig', '03119': 'San Juan de Alicante', '12126': 'Vall de Uxó',
-  '03011': 'Alfaz del Pi', '46017': 'Alcira',
+  '03011': 'Alfaz del Pi', '46017': 'Alcira', '03082': 'Jávea',
 };
 
 /** Nombre en castellano de provincias con nombre oficial en otra lengua. */

@@ -43,6 +43,15 @@ function nombres(c) {
 }
 
 /**
+ * Los dos nombres juntos, en los dos órdenes: hay portales que escriben así los municipios
+ * bilingües (21-12-2026, Jávea: fotocasa «javea-xabia», pisos.com «xabia_javea»). Vacío si solo hay uno.
+ */
+function juntos(c) {
+  const ns = nombres(c);
+  return ns.length === 2 ? [`${ns[0]}-${ns[1]}`, `${ns[1]}-${ns[0]}`] : [];
+}
+
+/**
  * Listados de una ciudad: { venta: [[candidatas…], …], alquiler: [[…], …] }.
  * Cada elemento es un listado; dentro, sus direcciones candidatas en orden.
  */
@@ -51,19 +60,20 @@ function listados(c) {
   if (c.ine === '46250') return { venta: VALENCIA.venta.map((u) => [u]), alquiler: VALENCIA.alquiler.map((u) => [u]) };
 
   const ns = nombres(c);
+  const js = juntos(c); // van siempre al final: lo que ya funcionaba se prueba antes
   const prov = unicos([slug(c.provincia_castellano), slug(c.provincia)]);
   // Las capitales de provincia tienen dirección propia (sin los pueblos de alrededor).
-  const fc = c.capital ? [...ns.map((n) => `${n}-capital`), ...ns] : ns;
-  const pc = c.capital ? [...ns.map((n) => `${n.replace(/-/g, '_')}_capital`), ...ns.map((n) => n.replace(/-/g, '_')), ...ns] : unicos([...ns.map((n) => n.replace(/-/g, '_')), ...ns]);
+  const fc = [...(c.capital ? [...ns.map((n) => `${n}-capital`), ...ns] : ns), ...js];
+  const pc = c.capital ? [...ns.map((n) => `${n.replace(/-/g, '_')}_capital`), ...ns.map((n) => n.replace(/-/g, '_')), ...ns, ...js.map((n) => n.replace(/-/g, '_'))] : unicos([...ns.map((n) => n.replace(/-/g, '_')), ...ns, ...js.map((n) => n.replace(/-/g, '_'))]);
 
   const venta = [
     fc.map((s) => `https://www.fotocasa.es/es/comprar/viviendas/${s}/todas-las-zonas/l`),
     fc.map((s) => `https://www.fotocasa.es/es/comprar/viviendas/particulares/${s}/todas-las-zonas/pl`),
-    ns.map((s) => `https://www.habitaclia.com/viviendas-${s}.htm`),
+    [...ns, ...js].map((s) => `https://www.habitaclia.com/viviendas-${s}.htm`),
     prov.flatMap((p) => (c.capital ? ns.map((n) => `${n}-capital`) : ns)
       .map((s) => `https://www.habitaclia.com/comprar/viviendas/${p}-provincia/${s}/particulares/s`)),
     pc.map((s) => `https://www.pisos.com/venta/pisos-${s}/`),
-    ns.map((s) => `https://www.globaliza.com/venta/pisos/${s}`),
+    [...ns, ...js].map((s) => `https://www.globaliza.com/venta/pisos/${s}`),
     ns.map((s) => `https://es.wallapop.com/inmobiliaria/piso/${s}`),
     ns.map((s) => `https://es.wallapop.com/inmobiliaria/casas/${s}`),
     ns.map((s) => `https://es.wallapop.com/inmobiliaria/atico/${s}`),
@@ -85,4 +95,4 @@ function esDe(c, municipio) {
   return [c.nombre, c.castellano].filter(Boolean).some((n) => municipios.normal(n) === m);
 }
 
-module.exports = { listados, etiqueta, esDe, nombres, VALENCIA };
+module.exports = { listados, etiqueta, esDe, nombres, juntos, VALENCIA };
