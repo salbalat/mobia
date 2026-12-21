@@ -108,10 +108,21 @@ const PAGINAS = Number(process.env.SCOUT_PAGINAS || 1);
  * Rastrea una lista de listados (con sus páginas) y devuelve los anuncios parseados,
  * deduplicados por id: el mismo piso aparece en varias páginas y en varios portales.
  */
-async function recoger(urls, etiqueta, nPaginas = PAGINAS) {
+async function recoger(urls, etiqueta, nPaginas = PAGINAS, ciudad = null) {
   const rastreador = require('./src/fuentes/rastreador');
   const portales = require('./src/fuentes/portales');
   const vistos = new Map();
+  // Solo fotocasa y pisos.com dicen el municipio de cada anuncio de forma fiable (21-12-2026).
+  const sinOtroMunicipio = (lista, host) => {
+    if (!ciudad || !/fotocasa\.es|pisos\.com/.test(host)) return lista;
+    const dentro = lista.filter((o) => ciudades.esMunicipio(ciudad, o.municipio));
+    const fuera = lista.filter((o) => !dentro.includes(o));
+    if (fuera.length) {
+      const ej = [...new Set(fuera.map((o) => String(o.municipio).slice(0, 30)))].slice(0, 3).join(', ');
+      console.log(`   ${C.a}↳${C.r} ${host.padEnd(20)} ${fuera.length} de otro municipio descartados (dicen: ${ej})`);
+    }
+    return dentro;
+  };
 
   for (const item of urls) {
     // Cada listado puede traer varias direcciones candidatas (otra ciudad, otro portal):
@@ -142,6 +153,7 @@ async function recoger(urls, etiqueta, nPaginas = PAGINAS) {
         continue;
       }
       const p = portales.parsear(pag, res.html);
+      if (p.status === 'ok') p.oportunidades = sinOtroMunicipio(p.oportunidades, host);
       if (p.status !== 'ok' || (callarFallo && !p.oportunidades.length)) continue;
       paginasOk++;
       for (const o of p.oportunidades) if (!vistos.has(o.id)) { vistos.set(o.id, o); n++; }
@@ -164,6 +176,7 @@ async function recoger(urls, etiqueta, nPaginas = PAGINAS) {
           if (!res.ok) continue;
           const p = portales.parsear(z.url, res.html);
           if (p.status !== 'ok') continue;
+          p.oportunidades = sinOtroMunicipio(p.oportunidades, host);
           zonasOk++;
           for (const o of p.oportunidades) if (!vistos.has(o.id)) { vistos.set(o.id, o); nz++; }
         }
@@ -453,7 +466,7 @@ async function cmdExportar(args) {
   const grupos = [];
   for (const g of ciudadesDelBarrido()) {
     console.log(`\n${C.b}${g.nombre}${C.r}${g.ciudad ? ` ${C.dim}(${g.ciudad.provincia})${C.r}` : ''}`);
-    const venta = await recoger(g.venta, 'venta   ');
+    const venta = await recoger(g.venta, 'venta   ', undefined, g.ciudad);
     // «Madrid» o «Alicante capital» no es un barrio: como zona mezclaría toda la ciudad.
     if (g.ciudad) for (const o of venta) if (o.barrio && ciudades.esDe(g.ciudad, o.barrio)) o.barrio = null;
     // idealista por su API oficial, centrada en cada ciudad (Valencia: su centro de siempre).

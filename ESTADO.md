@@ -501,3 +501,11 @@ pasan el umbral. El prompt está guardado en `docs/PROMPTS.md`.
 - **Sí pasa en pisos.com:** «pisos-san_sebastian» trae San Amaro y «pisos-eivissa» trae Maó. Con el código actual, el Scouting daría esos anuncios como de Donostia o de Eivissa.
 - A Coruña en fotocasa respondió con «a-coruna-capital», no «a-coruna».
 - Nombres correctos de pisos.com para Donostia y Eivissa: sin dato (no contestó al pedir robots.txt).
+
+## 21-12-2026 — Filtro por municipio en el Scouting (hecho, con el OK de Salvador)
+
+- **Qué hace:** en fotocasa y pisos.com se descartan los anuncios que dicen ser de otro municipio (`cli.js`, función `sinOtroMunicipio`; `src/ciudades.js`, `esMunicipio`). Globaliza y wallapop no se filtran: no tienen municipio fiable. Los diagnósticos `rastrear` y `oportunidades` no pasan ciudad y no filtran.
+- **Segundos nombres:** «Iruña» para Pamplona y «Ibiza» para Eivissa, probados al final de la lista. Wallapop también prueba «donostia-san-sebastian».
+- **Barrido de prueba (4 ciudades, 3 páginas, aparte):** Jávea 92 en pisos.com; Pamplona sin descartes; Donostia descartó 30 de pisos.com (San Amaro, Cenlle); Eivissa descartó 60 (Maó, Sant Joan, Santa Pola y Madrid Capital). Los 90 de globaliza para Donostia son todos de Guipúzcoa.
+- **Pruebas:** 25 bien, 0 mal. Valencia y Madrid, direcciones iguales a las de antes.
+- **Sin arreglar:** wallapop y globaliza pueden traer anuncios de otros pueblos; no se filtran.

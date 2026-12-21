@@ -39,11 +39,16 @@ const unicos = (a) => [...new Set(a.filter(Boolean))];
 
 /** Formas del nombre que puede usar un portal: castellano primero, luego oficial. */
 function nombres(c) {
-  return unicos([c.castellano, c.nombre].map((n) => slug(n)));
+  return unicos([c.castellano, c.nombre, ...(ALTERNATIVOS[c.ine] || [])].map((n) => slug(n)));
 }
 
 /**
- * Los dos nombres juntos, en los dos órdenes: hay portales que escriben así los municipios
+ * Segundos nombres que escriben los portales y no están en la lista de castellano (21-12-2026).
+ * Se prueban al final; sirven para buscar y para que el portal acepte la dirección.
+ */
+const ALTERNATIVOS = { '31201': ['Iruña'], '07026': ['Ibiza'] };
+
+/** Los dos nombres juntos, en los dos órdenes: hay portales que escriben así los municipios
  * bilingües (21-12-2026, Jávea: fotocasa «javea-xabia», pisos.com «xabia_javea»). Vacío si solo hay uno.
  */
 function juntos(c) {
@@ -74,15 +79,39 @@ function listados(c) {
       .map((s) => `https://www.habitaclia.com/comprar/viviendas/${p}-provincia/${s}/particulares/s`)),
     pc.map((s) => `https://www.pisos.com/venta/pisos-${s}/`),
     [...ns, ...js].map((s) => `https://www.globaliza.com/venta/pisos/${s}`),
-    ns.map((s) => `https://es.wallapop.com/inmobiliaria/piso/${s}`),
-    ns.map((s) => `https://es.wallapop.com/inmobiliaria/casas/${s}`),
-    ns.map((s) => `https://es.wallapop.com/inmobiliaria/atico/${s}`),
+    [...ns, ...js].map((s) => `https://es.wallapop.com/inmobiliaria/piso/${s}`),
+    [...ns, ...js].map((s) => `https://es.wallapop.com/inmobiliaria/casas/${s}`),
+    [...ns, ...js].map((s) => `https://es.wallapop.com/inmobiliaria/atico/${s}`),
   ];
   const alquiler = [
     fc.map((s) => `https://www.fotocasa.es/es/alquiler/viviendas/${s}/todas-las-zonas/l`),
     pc.map((s) => `https://www.pisos.com/alquiler/pisos-${s}/`),
   ];
   return { venta: venta.map(unicos), alquiler: alquiler.map(unicos) };
+}
+
+/** Decodifica las entidades HTML que deja algún portal («Iru&#xF1;a» → «Iruña»). */
+function desescapar(t) {
+  return String(t).replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16)))
+    .replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(Number(d)))
+    .replace(/&amp;/g, '&');
+}
+
+/**
+ * ¿El municipio que dice un anuncio es esta ciudad? Solo para portales cuyo campo de municipio
+ * es fiable (fotocasa, pisos.com). Sin municipio, o con uno que no se reconoce como otro sitio,
+ * el anuncio se queda: lo que se descarta es lo que dice ser de OTRO municipio.
+ * Ejemplos del 21-12-2026: pisos.com «san_sebastian» traía San Amaro; «eivissa», Maó.
+ */
+function esMunicipio(c, municipio) {
+  if (!municipio) return true;
+  const txt = desescapar(municipio).split('/')[0].replace(/\bcapital\b/gi, '');
+  const s = slug(txt);
+  if (!s) return true;
+  const ns = nombres(c);
+  if (ns.includes(s)) return true;
+  // «Pamplona Iruña» (pisos.com) = los dos nombres juntos, en cualquier orden.
+  return ns.length === 2 && (s === `${ns[0]}-${ns[1]}` || s === `${ns[1]}-${ns[0]}`);
 }
 
 /** Nombre para enseñar: el castellano si lo hay («Alicante»), si no el oficial. */
@@ -95,4 +124,4 @@ function esDe(c, municipio) {
   return [c.nombre, c.castellano].filter(Boolean).some((n) => municipios.normal(n) === m);
 }
 
-module.exports = { listados, etiqueta, esDe, nombres, juntos, VALENCIA };
+module.exports = { listados, etiqueta, esDe, esMunicipio, nombres, juntos, VALENCIA };

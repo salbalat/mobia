@@ -75,6 +75,26 @@ prueba('Jávea: se busca por su nombre en castellano y prueba los dos nombres ju
   assert.ok(v.includes('https://www.pisos.com/venta/pisos-xabia_javea/'));
   assert.ok(v.includes('https://es.wallapop.com/inmobiliaria/piso/javea'));
 });
+prueba('municipio: se descarta lo que dice ser de otro pueblo (casos de 21-12-2026)', () => {
+  const donostia = municipios.porIne('20069'), eivissa = municipios.porIne('07026'), pamplona = municipios.porIne('31201');
+  assert.strictEqual(ciudades.esMunicipio(donostia, ' San Amaro'), false);
+  assert.strictEqual(ciudades.esMunicipio(eivissa, 'Maó'), false);
+  assert.strictEqual(ciudades.esMunicipio(municipios.porIne('28079'), 'Madrid Capital'), true);
+  assert.strictEqual(ciudades.esMunicipio(municipios.porIne('46250'), 'Valencia'), true);
+});
+prueba('municipio: se quedan los anuncios sin municipio y los nombres en dos lenguas', () => {
+  const donostia = municipios.porIne('20069'), eivissa = municipios.porIne('07026'), pamplona = municipios.porIne('31201');
+  assert.strictEqual(ciudades.esMunicipio(donostia, null), true);
+  assert.strictEqual(ciudades.esMunicipio(donostia, 'San Sebastián'), true);
+  assert.strictEqual(ciudades.esMunicipio(eivissa, 'Ibiza'), true);
+  assert.strictEqual(ciudades.esMunicipio(pamplona, ' Pamplona / Iruña'), true);
+  assert.strictEqual(ciudades.esMunicipio(pamplona, 'Pamplona Iru&#xF1;a'), true);
+  assert.strictEqual(ciudades.esMunicipio(pamplona, 'Iruña'), true);
+});
+prueba('Donostia en wallapop prueba también los dos nombres juntos', () => {
+  const v = ciudades.listados(municipios.porIne('20069')).venta.flat();
+  assert.ok(v.includes('https://es.wallapop.com/inmobiliaria/piso/donostia-san-sebastian'));
+});
 prueba('«Alicante capital» se reconoce como la ciudad (no como barrio)', () => {
   assert.ok(ciudades.esDe(municipios.porIne('03014'), 'Alicante Capital'));
   assert.ok(!ciudades.esDe(municipios.porIne('03014'), 'Centro'));
