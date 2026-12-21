@@ -515,3 +515,9 @@ pasan el umbral. El prompt está guardado en `docs/PROMPTS.md`.
 - **Qué confirmó Salvador:** que la app entera de Mobia (con su pantalla de acceso) se vea desde internet, por la dirección `mediterra.tailf13d1b.ts.net`. Lo dijo hoy en el cuadro de opciones, después de que se le avisara de que expone datos de clientes.
 - **Estado:** no activada. Funnel tiene que activarse en el nodo «mediterra» (100.102.234.52), que no es el servidor HomeAI y desde esta sesión no se puede tocar. Falta saber en qué equipo está ese nodo.
 - **Cuándo se considera hecho:** cuando la dirección responda desde fuera de Tailscale, con la pantalla de acceso. Hasta entonces, el dato de que es pública no vale.
+
+## 21-12-2026 — Base propia para Mobia (en marcha, con el OK de Salvador; el servicio aún no cambia)
+
+- **Casas del Mediterráneo** conserva su base, `~/datos/casasdelmediterraneo/mediterra.db`, y su copia de hoy en `copia-manual-21-12-2026/` (150 filas, integridad ok). Su código en `~/Proyectos/CasasDelMediterraneo` no se ha tocado: 277 ficheros de git, todos en disco.
+- **Mobia** tiene su base nueva, `~/datos/mobia/mobia.db` (copia de la de Casas de hoy, 150 filas). El servicio `mediterra` **todavía** escribe en la base de Casas: el cambio de esa línea se hace con un OK aparte.
+- **Copia nocturna de Mobia:** `mobia-copia.timer` a las 03:50, script `08_App-Acceso/servidor/copia-mobia.py`. Solo local: no sube nada a Dropbox. La copia de Casas sigue igual (y sí sube a Dropbox, cifrada).
