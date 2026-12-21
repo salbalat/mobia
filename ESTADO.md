@@ -509,3 +509,9 @@ pasan el umbral. El prompt está guardado en `docs/PROMPTS.md`.
 - **Barrido de prueba (4 ciudades, 3 páginas, aparte):** Jávea 92 en pisos.com; Pamplona sin descartes; Donostia descartó 30 de pisos.com (San Amaro, Cenlle); Eivissa descartó 60 (Maó, Sant Joan, Santa Pola y Madrid Capital). Los 90 de globaliza para Donostia son todos de Guipúzcoa.
 - **Pruebas:** 25 bien, 0 mal. Valencia y Madrid, direcciones iguales a las de antes.
 - **Sin arreglar:** wallapop y globaliza pueden traer anuncios de otros pueblos; no se filtran.
+
+## 21-12-2026 — Excepción de Salvador: la app entera, visible desde internet (confirmada hoy, pendiente de activar)
+
+- **Qué confirmó Salvador:** que la app entera de Mobia (con su pantalla de acceso) se vea desde internet, por la dirección `mediterra.tailf13d1b.ts.net`. Lo dijo hoy en el cuadro de opciones, después de que se le avisara de que expone datos de clientes.
+- **Estado:** no activada. Funnel tiene que activarse en el nodo «mediterra» (100.102.234.52), que no es el servidor HomeAI y desde esta sesión no se puede tocar. Falta saber en qué equipo está ese nodo.
+- **Cuándo se considera hecho:** cuando la dirección responda desde fuera de Tailscale, con la pantalla de acceso. Hasta entonces, el dato de que es pública no vale.

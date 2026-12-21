@@ -50,3 +50,4 @@
 - Antes, commit `d5a336c`: «Mediterra IA» → «Mobia» en 25 ficheros de demos, documentos y el asunto del aviso diario.
 - 2026-12-21 · Claude (skill poner-al-dia, con OK de Salvador: «Aplica todo») · ESTADO.md puesto al día para Mobia: título, fecha y «Dónde estás» nuevos; 10 apartados cerrados y las líneas cambiadas, enteros en `docs/archivo/ESTADO-2026-12-21.md`. ARCHITECTURE.md (nombre y ciclo de vida) y README.md (`.env` y pie) corregidos. No se ha borrado nada.
 - 2026-12-21 · Claude (con OK de Salvador: «Sí, hazlo entero») · Scouting: Jávea añadida a los nombres en castellano y direcciones con los dos nombres juntos para municipios bilingües; prueba nueva en probar-ciudades.js. Barrido de prueba de Jávea: 282 anuncios.
+- 2026-12-21 · Claude (con el «sí» de Salvador) · ESTADO: excepción de Salvador para ver la app entera desde internet; pendiente de activar en el nodo mediterra.
