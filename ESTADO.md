@@ -554,3 +554,14 @@ pasan el umbral. El prompt está guardado en `docs/PROMPTS.md`.
 - Correo a Pau → `docs/archivo/ESTADO-2026-12-12.md`
 - 26-sep · Barrido nuevo en producción → `docs/archivo/ESTADO-2026-12-12.md`
 - 03-10 · Fase A (pendientes): ¿hay datos reales guardados? — NO → `docs/archivo/ESTADO-2026-12-12.md`
+
+## 21-12-2026 — La app arranca desde la carpeta Mobia (hecho, con el OK de Salvador)
+
+- **Qué:** los 3 servicios (`mediterra`, `mediterra-copia`, `scouting-diario`) apuntan a `~/HomeAI-Consolidado/core/proyectos/Mobia` (la misma carpeta que `~/Proyectos/Mobia`). Lanzado `08_App-Acceso/servidor/pasar-a-mobia.sh` a las 11:33; salida «TODO BIEN».
+- **Copia de cómo estaban los servicios:** `~/datos/copias-servicios/20261221-113339/`. Para volver atrás: copiar esos 3 ficheros a `~/.config/systemd/user/`, `systemctl --user daemon-reload` y reiniciar `mediterra.service`.
+- **Antes del cambio:** copia de la app desde Mobia en el puerto 8731 con copia de la base: salud, portada, entrada, dirección, scouting y logo idénticos a la app viva; lo protegido, 401 en las dos.
+- **Comprobado después (11:33–11:35):** servicio activo desde `~/Proyectos/Mobia/08_App-Acceso`, 0 reinicios, 0 errores en el registro; `/api/health` ok (simulado, sqlite); `/`, `login`, `direccion` y `scouting` 200; `https://mediterra.tailf13d1b.ts.net/login.html` 200; temporizadores de copia (03:45) y barrido (07:00) en espera, ninguno fallado.
+- **Diferencia con antes:** la carpeta Mobia no tiene el `.env` que había en Casas del Mediterráneo (Supabase, Firebase, modo simulado). La sesión y los usuarios salen de la caja; la base es SQLite.
+- **Sin comprobar:** entrar con un usuario de verdad (lo ve Salvador); la copia nocturna y el barrido diario desde Mobia corren por primera vez el 22-12 (03:45 y 07:00).
+- **Ojo:** desde el próximo barrido, el asunto del aviso diario sale «Mobia · …» (commit `d5a336c`). El servicio no tiene destinatario del aviso puesto.
+- **Datos, enchufes y claves:** no se han movido (`~/datos/casasdelmediterraneo/`, `~/datos/mediterra-enchufe/`, caja `propio/casasdelmediterraneo/…`). La carpeta `~/Proyectos/CasasDelMediterraneo` queda como estaba, sin servicio.

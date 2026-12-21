@@ -44,3 +44,7 @@
 - `casas-mediterraneo-ia/`: copia tal cual del repo `salbalat/casas-mediterraneo-ia` (master a153997): maquetas, presentaciones, dashboard y documentos.
 - `docs/capturas/`: capturas de lo hecho en el proyecto (Mobia, portal y app de compradores, fichas dentro del Workspace).
 - La app (08_App-Acceso), la app móvil (11_App-Compradores), scouting, telefonista y el resto ya venían de CasasDelMediterraneo 7bc4420.
+
+## 2026-12-21 — Arranque pasado a Mobia
+- Salva eligió «Sí, pásalo a Mobia» tras ver la prueba de la copia. `pasar-a-mobia.sh` lanzado a las 11:33: «TODO BIEN». Detalle y vuelta atrás en `ESTADO.md` (apartado del 21-12).
+- Antes, commit `d5a336c`: «Mediterra IA» → «Mobia» en 25 ficheros de demos, documentos y el asunto del aviso diario.
