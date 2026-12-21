@@ -61,7 +61,7 @@ Plataforma de optimización inmobiliaria con IA.
 │   ├── supabase/
 │   │   ├── schema.sql         # DB schema
 │   │   └── hardening.sql      # Security hardening
-│   ├── .env                   # Environment vars
+│   ├── (.env)                 # No está en Mobia: en el servidor las claves salen de la caja
 │   ├── vercel.json            # Vercel config
 │   └── server.js              # Dev server
 └── 07_Automatizacion-n8n/     # n8n workflows
@@ -90,5 +90,5 @@ Las contraseñas reales no se escriben en el repositorio.
 
 ---
 
-**Proyecto:** Casas del Mediterráneo · Valencia
-**Última actualización:** 17-12-2026
+**Proyecto:** Mobia · Valencia
+**Última actualización:** 21-12-2026

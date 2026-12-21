@@ -1,29 +1,25 @@
-# Casas del Mediterráneo — Mediterra IA — ESTADO (este documento MANDA)
+# Mobia — ESTADO (este documento MANDA)
 
 > **Antes de tocar, probar o "arreglar" nada: LEE este ESTADO.md y el git** (`git branch -a`, `git log --all --oneline`).
 > No rehagas de cero lo que ya existe: casi siempre está en otra rama o en el historial. Consolidar por fusión.
 
-Última actualización: 2026-09-21 (al final: «Campañas (canvas)» + incidente de cuota Firestore; antes: integraciones, scouting, Firestore) · base del 2026-08-28 (autogenerado desde git + README reales; **revisar y completar lo marcado "por confirmar"**).
+Última actualización: 21-12-2026 (puesta al día: «Dónde estás» nuevo y 10 apartados cerrados al archivo). Base del 2026-08-28, autogenerada desde git y README en el proyecto Casas del Mediterráneo.
 
-## Dónde estás (puesto al día el 12-12-2026; cada línea dice de qué apartado sale)
+## Dónde estás (puesto al día el 21-12-2026; cada línea dice de dónde sale)
 
-- **Último entregable:** Fase 1, «precio oficial de zona» del motor común en la ficha, activada en vivo con tu OK del 25-10 (apartado «25-10», commit `a28310f`); los dos ESTADO se juntaron el 17-11 (commit `7e34258`).
-- **En marcha:** la app en el servidor por Tailscale, `http://100.89.139.18:8330` (apartado del servidor propio). El servicio, la copia nocturna y el barrido diario estaban activos según `systemctl` del 12-12.
-- **Siguiente paso:** Fase 2 (maqueta 3D, camino C), sin construir: primero compilar la app de captura en el iPhone y luego el escaneo de un piso por ti. Si ya escaneaste alguno: sin dato.
-- **Pendiente tuyo o de la agencia:** compartir «mediterra» con Cristina y Pau; buzón de la agencia en la caja; correo de la directora para el aviso; `INMOVILLA_TOKEN`; credenciales de la API de idealista; borrar `med_*` de Firestore y la copia de Supabase; rama `claude/rebrand-solaris` sin fusionar.
-- **Aviso vivo:** la contraseña de demo de dirección se quitó del README el 17-12, pero sigue en el historial de git: hay que cambiarla en la caja del servidor (`mia_users`).
-- **Sin dato:** quién fusionó el 24-10 a las 23:06:44.
-- **Ojo:** «Última actualización 2026-09-21» y los apartados «Stack y despliegue» y «Dónde corre» (Vercel y Supabase, ya apagados) están desfasados; el README se puso al día el 17-12, este ESTADO todavía no.
-- **Lo archivado:** 4 apartados cerrados están enteros en `docs/archivo/ESTADO-2026-12-12.md`, con su índice al final de este fichero.
+- **Qué es hoy:** proyecto propio «Mobia» desde el 19-12-2026, copia de Casas del Mediterráneo (repo `salbalat/CasasDelMediterraneo`, versión `7bc4420`) con nombre, logo y diseño Mobia (README y `MOBILE_CODEX_LOG.md`, 19-12).
+- **Último entregable:** la app arranca desde la carpeta Mobia y el nombre «Mobia» está también en demos, documentos y el asunto del aviso diario (commits `d5a336c` y `c1649a0`; apartado «21-12-2026», al final).
+- **En marcha:** `http://100.89.139.18:8330` y la puerta «mediterra» de Tailscale. Comprobado el 21-12: `/api/health` ok (simulado, sqlite) y 200 en las dos.
+- **Siguiente paso:** sin dato para Mobia. El último escrito es la Fase 2 (maqueta 3D, camino C), plan aprobado y sin construir (apartado «24-10 · Fase 2»).
+- **Pendiente tuyo o de la agencia** (lista del 12-12, no comprobada el 21-12): compartir «mediterra» con Cristina y Pau; buzón de la agencia en la caja; correo de la directora para el aviso; `INMOVILLA_TOKEN`; credenciales de la API de idealista; borrar `med_*` de Firestore y la copia de Supabase.
+- **Aviso vivo:** la contraseña de demo de dirección se quitó del README el 17-12, pero sigue en el historial de git de `salbalat/CasasDelMediterraneo`: hay que cambiarla en la caja del servidor (`mia_users`).
+- **Sin comprobar:** entrar con un usuario de verdad tras el cambio de arranque; la copia nocturna y el barrido diario desde Mobia corren por primera vez el 22-12 (03:45 y 07:00).
+- **Ojo 1:** los commits y ramas que citan los apartados anteriores al 19-12 son del repositorio de Casas del Mediterráneo. Comprobado el 21-12 en Mobia: de 6 ramas citadas (`master`, `claude/servidor-propio`, `claude/rebrand-solaris`…) no está ninguna, y `6656f6c`, `a28310f` y `7e34258` no existen aquí.
+- **Ojo 2:** «Stack y despliegue», «Dónde corre» y el README dicen que la app de Vercel está apagada, pero el 21-12 `https://mediterra-app.vercel.app/login.html` responde 200 (título «Mediterra IA», `/api/health` con `backend: nube-ue`). El apartado «18-12-2026 · Scouting en Vercel» dice que Salvador pidió volver a tenerla en Vercel. Si debe seguir encendida: sin dato.
+- **Lo archivado:** `docs/archivo/ESTADO-2026-12-12.md` (4 apartados) y `docs/archivo/ESTADO-2026-12-21.md` (10 apartados y el «Dónde estás» del 12-12), con su índice al final de este fichero.
 
 ## Qué es
 Plataforma de **optimización inmobiliaria con IA** para Casas del Mediterráneo (Valencia), bajo el nombre **Mediterra IA**. Incluye AVM (valoración de inmuebles), dual scoring (captación de propietarios + lead scoring de compradores), auto-respuesta a leads en <5 min y arquitectura mock-first (se activa con token). El proyecto está organizado por módulos: `01_Plan`, `02_Prototipo`, `03_Panel-Direccion`, `05_Presentacion`, `06_Plataforma` (demo Node.js + SQLite), `07_Automatizacion-n8n`, `08_App-Acceso` (app principal en producción) y `09_Recepcionista-IA`.
-
-## Estado y ramas
-- Rama principal: `master` (con `remotes/origin/master`).
-- Ramas adicionales presentes en local: `claude/adoring-leakey-4a907a` (también en `remotes/origin/`), `claude/inversiones-project-9e04d0`, `claude/okmeisson-platform-e04ddf`. Qué contiene cada una respecto a `master`: por confirmar.
-- Último commit: `6656f6c` — "orden: eliminar 06_Integracion-API.zip (duplicado exacto de la carpeta 06_Integracion-API/)" (fecha por confirmar; el log no trae fechas).
-- Actividad reciente: montaje de un **recepcionista IA / telefonista** con integración de **Catastro**, voz con **Vapi**, transferencia en vivo y notificaciones de recado, e integrado en la plataforma Mediterra IA (`06_Plataforma`); despliegue en **Vercel** del módulo `09_Recepcionista-IA`. Antes: import de la plataforma Mediterra-IA "ready for production" y limpieza de temporales de Office.
 
 ## Stack y despliegue
 - **Backend:** Node.js serverless en **Vercel**.
@@ -43,12 +39,6 @@ Plataforma de **optimización inmobiliaria con IA** para Casas del Mediterráneo
 - DocuSign va como **mock**.
 - Se eliminó `06_Integracion-API.zip` por ser duplicado exacto de la carpeta `06_Integracion-API/`.
 - Otros descartes: por confirmar. Existe además un `VERSIONES.md` en el repo que conviene leer.
-
-## Pendiente / próximos pasos
-- Revisar qué aportan las ramas `claude/inversiones-project-9e04d0` y `claude/okmeisson-platform-e04ddf` (no fusionadas visiblemente) antes de tocar nada — puede haber trabajo ahí.
-- Confirmar estado real del recepcionista IA en producción y de las integraciones (cuáles siguen en mock y cuáles activas con token).
-
----
 
 ## Integraciones de datos externas (2026-09-20)
 
@@ -91,11 +81,6 @@ Plataforma de **optimización inmobiliaria con IA** para Casas del Mediterráneo
 
 ### Fotocasa / Habitaclia / Milanuncios (Adevinta)
 - API para profesionales orientada a **publicar**, no a buscar. No sirve para scouting.
-
-## Módulo 10_SuperAgente-Scouting (2026-09-20)
-Superagente de captación con harness sobre datos reales. Ver
-`10_SuperAgente-Scouting/README.md` y su contrato en
-`10_SuperAgente-Scouting/docs/contracts/mediterra_scouting_harness.md`.
 
 ## Scouting integrado en el MVP y DESPLEGADO (2026-09-20, tarde)
 
@@ -248,38 +233,6 @@ pasan el umbral. El prompt está guardado en `docs/PROMPTS.md`.
   a mano cuando ya son cinco.
 - Nota: el login de demo estaba en texto plano en el README. Quitado el 17-12-2026; falta cambiarlo en el servidor.
 
-## 02-10 · La app pasa al servidor de Salvador — fase 1: base de datos propia (rama `claude/servidor-propio`)
-- Motivo: correo de Business Adapter (asesoría de protección de datos de la agencia, 01-10) pidiendo
-  tareas, datos, subencargados y transferencias. Comprobado el 02-10: los datos están en Firestore
-  (Madrid), pero las funciones de Vercel corren en Washington (`x-vercel-id: cdg1::iad1`).
-  Decisión de Salvador (02-10): **la app y sus datos pasan a su servidor (España)**, acceso de la
-  agencia **solo por Tailscale** (no SSH, no Funnel). Documento para la asesoría (Claude Docs):
-  https://claude.ai/code/artifact/bf33a713-5dcc-4b90-b85f-e2ee11be45f1
-- Hecho en esta fase: `api/_sqlite.js` (fichero SQLite, se activa con `MIA_SQLITE=<ruta>` y manda
-  sobre Firestore/Supabase). La lógica del almacén es la misma que la de Firestore
-  (`crearAlmacen` en `api/_firestore.js`). Campañas también. En Vercel no hay `MIA_SQLITE`: nada cambia.
-- Verificado: `node probar-sqlite.js` 28/28 (fichero temporal con datos de prueba, persistencia tras
-  reiniciar); `probar-firestore.js` 13/13 y `probar-campanas-firestore.js` 8/8 contra Firestore real
-  (sin rastro); `server.js` con `MIA_SQLITE` → login, oportunidades, leads, panel, campañas y scouting.
-- Siguientes fases (cada una con visto bueno): 2 copiar datos de Firestore al servidor y dejarlo como
-  servicio; 3 copia diaria a Dropbox; 4 acceso Tailscale limitado al puerto de la app; 5 apagar Vercel.
-
-## 02-10 · Servidor propio — fase 2: datos copiados y app encendida en el servidor
-- **Datos**: `copiar-firestore-a-servidor.js` (solo LEE Firestore) → `~/datos/casasdelmediterraneo/mediterra.db`
-  (carpeta 700, fuera de los repos: el guardián no la sube). 105 registros (activities 26, leads 16, meta 1,
-  opportunities 46, properties 16), comprobados registro a registro: CUADRA TODO. En Firestore no había
-  campañas ni usuarios (los usuarios van en `MIA_USERS`). Firestore queda intacto.
-- **Servicio**: `mediterra.service` (usuario; copia en `08_App-Acceso/servidor/`), arranca con
-  `arrancar-en-servidor.mjs`, que pide `SESSION_SECRET` y `MIA_USERS` a la caja
-  (`propio/casasdelmediterraneo/session_secret` y `.../mia_users`, esta guardada el 02-10 desde el `.env`
-  por orden expresa de Salvador). Sin `.env` nuevo.
-- **Acceso**: escucha SOLO en la IP de Tailscale `http://100.89.139.18:8330` (`HOST` nuevo en `server.js`).
-  Comprobado: por 127.0.0.1 y por la red de casa no responde; sin Funnel.
-- **Verificado**: login real `direccion` → 46 oportunidades / 16 leads / 16 inmuebles; panel de dirección
-  en captura; tras reiniciar el servicio, la actividad de login sigue guardada.
-- Ojo: el servicio corre desde el worktree `.claude/worktrees/servidor-propio` (rama sin fusionar).
-  Al fusionar en `master` hay que cambiar `WorkingDirectory`.
-
 ## 02-10 · Servidor propio — fase 3: copia de seguridad diaria
 - `08_App-Acceso/servidor/copia.py` + `mediterra-copia.timer` (cada noche a las 03:45; copias en `servidor/`).
   1) copia en caliente de SQLite + `integrity_check`; 2) una por día de la semana en
@@ -349,17 +302,6 @@ pasan el umbral. El prompt está guardado en `docs/PROMPTS.md`.
   de 142. **Barrido real del 04-10 (lanzado a mano por el servicio): OK en 4 min 18 s, 1.085 anuncios, 151 de
   particular, 77 nuevos** respecto al 26-09; la app lo enseña. Próximo automático: 05-10 07:00.
 
-## 07-10 · Página «Seguridad y RGPD» en la app (solo dirección)
-- `public/seguridad.html` + `api/_seguridad.js`; rutas `GET /api/seguridad` y `PATCH /api/seguridad/rgpd/:id`
-  (403 para agentes). Enlace en el menú de Workspace, Campañas, Scouting y Panel dirección (solo dirección).
-- Comprobaciones en vivo (red privada, datos en el servidor, datos reales sí/no, copias, último barrido, CRM, buzón).
-  Tabla de 13 obligaciones del RGPD con estado editable (colección `rgpd`; se guarda quién y cuándo). Punto de partida
-  = informe del 07-10 (https://claude.ai/code/artifact/501dda91-3710-47da-8cc6-f156cfed9cb0). **Desde hoy manda la
-  tabla de la app**; el documento queda como informe de esa fecha (no se sincronizan).
-- Verificado: `probar-seguridad.js` 16/16; `probar-correo.js`, `probar-sqlite.js` y `probar-alertas.js` TODO OK.
-  App real reiniciada: 6 en verde (red privada, servidor propio, sin datos reales, 6 copias, barrido de hoy con 1.065
-  anuncios, CRM sin conectar) y buzón «sin configurar».
-
 ## 07-10 · Avisos de Milanuncios por correo en el barrido diario
 - Milanuncios NO se rastrea (bloquea a los programas con 403 + captcha y sus condiciones lo prohíben; no se disfraza).
   Entra por sus **avisos de búsquedas guardadas**: `cli.js exportar` ya los leía del buzón, pero el barrido diario no
@@ -371,17 +313,6 @@ pasan el umbral. El prompt está guardado en `docs/PROMPTS.md`.
   Con los barridos reales del 06 y 07-10 (sin rastrear): «sin buzón configurado, no se leen»; 26 particulares nuevos.
 - Pendiente (agencia/Salvador): buzón para los avisos en la caja; guardar en Milanuncios las búsquedas con aviso por
   correo a ese buzón; validar el lector con el PRIMER aviso real (solo se ha probado con avisos sintéticos).
-
-## 07-10 · Del anuncio a la campaña en un clic (Scouting → Campañas)
-- En Scouting, cada anuncio de **particular** tiene «＋ A campaña»: elige una campaña activa o «Nueva campaña de
-  captación» (se crea sola). Entra en «Pendiente de envío», origen `scouting`, **sin datos de la persona** (los anuncios
-  no los traen): nombre «Particular · calle · zona», nota con precio, mercado del barrio, diferencia, m² y portal, y el
-  enlace al anuncio en la ficha. Mismo anuncio no se duplica; solo anuncios de particular del barrido actual; si lo pasa
-  un agente queda asignado a él. Scouting marca «✓ en campaña «…»».
-- `POST /api/scouting/a-campana`, `GET /api/scouting/en-campanas`; `anadirDesdeScouting` y `anunciosEnCampanas` en
-  `api/_campanas.js` (dedup por URL del anuncio).
-- Verificado: `probar-scouting-campana.js` 12/12; `probar-correo.js`, `probar-sqlite.js`, `probar-seguridad.js` OK.
-  Capturas con una copia de prueba de la app y el barrido real del 07-10 (en la app real no se ha creado ninguna campaña).
 
 ## 07-10 · Scouting: historial de precio y posibles repetidos
 - `10_SuperAgente-Scouting/historial.js` (lo lanza `alertas-diarias.js` tras el barrido; también `node historial.js`):
@@ -412,17 +343,6 @@ pasan el umbral. El prompt está guardado en `docs/PROMPTS.md`.
 - Verificado: `probar-inmovilla.js` 19/19 con un Inmovilla de mentira (0 escrituras recibidas por los 5 caminos + Campañas;
   rutas por expediente según la documentación). Resto de pruebas de la app y del scouting: TODO OK.
 
-## 09-10 · Panel de dirección: resumen de captación de particulares (datos reales)
-- Recuadro nuevo arriba del Panel: particulares del último barrido, nuevos, han bajado de precio, pasados a campañas
-  (origen `scouting`) e interesados; embudo por etapa, tabla por agente y barras de particulares nuevos por barrido
-  (últimos 7). Botones a Scouting (`?nuevos=1` abre ya filtrado) y a Campañas. `GET /api/captacion` (solo dirección),
-  `api/_captacion.js`.
-- «Túnel de ventas» y «Embudo de captación» marcados «datos de prueba» (salen de los datos de prueba; el embudo
-  además multiplica cifras). No se han quitado. Ojo: los KPI de arriba del Panel y «Control del equipo comercial»
-  también salen de los datos de prueba (sin marcar todavía: no estaba en lo aprobado).
-- Verificado: `probar-captacion.js` 7/7 (cifras conocidas; el contacto de CSV no cuenta; agentes 403). App real
-  (09-10): 150 particulares, 22 nuevos, 9 han bajado, 0 en campañas; barras 26 · 77 · 7 · 33 · 26 · 39 · 22. Resto OK.
-
 ## 11-10 · «Segunda opinión oficial» del motor inmobiliario en Scouting — NO (decisión de Salvador)
 - Encargo de la sesión «Motor OSINT inmobiliario internacional» (`~/Proyectos/MotorInmobiliario/docs/FASE-3.md`).
   Probado con el barrido real: solo 21 de 146 particulares traen calle y número; de 6 direcciones, 2 con respuesta,
@@ -431,14 +351,6 @@ pasan el umbral. El prompt está guardado en `docs/PROMPTS.md`.
   que la app ya no está en Vercel sino en el servidor.
 - Aviso legal recibido de esa sesión (sin comprobar aquí): los avisos legales de fotocasa, habitaclia y pisos.com
   prohíben la reutilización comercial de sus anuncios sin autorización. Afecta a los barridos diarios del 04-10.
-
-## 11-10 · Panel de dirección: todo lo de prueba, marcado
-- Etiqueta «datos de prueba» también en: las 4 cifras de arriba (línea «Cifras de demostración: escritas a mano en el
-  programa o calculadas con los datos de prueba»), «Control del equipo comercial» (los 4 agentes y sus cifras son de
-  prueba), «Impacto de la automatización» y «Mix de leads». Con «Túnel de ventas» y «Embudo de captación», 6 marcas.
-  Sin quitar nada. «Precio medio por barrio» (valores de referencia de «informe de mercado del proyecto», fuente sin
-  comprobar) y «Actividad reciente» (mezcla real y de prueba) quedan como estaban, por decisión del 11-10.
-- Verificado con captura del Panel real: 6 etiquetas en su sitio; «Captación de particulares · datos reales» sin etiqueta.
 
 ## 24-10 · Fase 1: precio oficial de zona del motor común en la ficha (segunda opinión)
 - Decisión de Salvador (24-10): reabrir SOLO para la ficha lo que el 11-10 se decidió no hacer en Scouting. Aprobada la
@@ -515,16 +427,6 @@ pasan el umbral. El prompt está guardado en `docs/PROMPTS.md`.
 - Sin tocar: `src/avm.js`, Scouting, `direccion.html`, la demo 3D, `origin/master`. Las ramas `claude/beautiful-chaplygin-8e62f9`
   y `claude/heuristic-kirch-f82047` siguen con los dos apuntes de ESTADO viejos (uno falso): decidir si reescribirlas o dejarlas.
 
-## 17-11-2026 · Las dos versiones de este ESTADO, juntadas
-- Los commits `50150a6` y `ec39aee` entraron en GitHub el 29-10 con la petición nº 2 (`67361f6`) y hoy se juntan con el
-  apunte del 25-10 (`3a91f07`), que estaba en el servidor sin subir. Salvador confirma el 17-11-2026 que su OK fue el
-  del 25-10. Por eso, donde el apunte del 25-10 dice que esos dos commits no están en `master` y que `origin/master`
-  sigue en `8618931`, vale para ese día; desde hoy sí están.
-- Quién fusionó y reinició el servicio el 24-10 a las 23:06:44 sigue sin saberse.
-- El apunte viejo de la Fase 1, «**Pendiente (decisión de Salvador)**: el servicio corre desde `master` (no desde este
-  worktree); el bloque NO está en vivo hasta fusionar la rama `claude/beautiful-chaplygin-8e62f9` en `master` y reiniciar
-  `mediterra.service`», queda sustituido por el de «ACTIVADO» de más arriba: dejó de ser cierto el 24-10 a las 23:06:44.
-
 ## 18-12-2026 · Scouting en cualquier ciudad de España (pedido de Salvador)
 - En Scouting, dirección elige hasta 5 ciudades o pueblos de los 8.132 municipios del INE (buscador sin tildes, nombre
   oficial o castellano: «Alicante» encuentra Alacant). Se guardan en `~/scouting-barridos/ciudades.json`
@@ -550,6 +452,16 @@ pasan el umbral. El prompt está guardado en `docs/PROMPTS.md`.
 
 ## Archivo (lo ya hecho, entero y sin tocar)
 
+- Estado y ramas → `docs/archivo/ESTADO-2026-12-21.md`
+- Pendiente / próximos pasos → `docs/archivo/ESTADO-2026-12-21.md`
+- Módulo 10_SuperAgente-Scouting (2026-09-20) → `docs/archivo/ESTADO-2026-12-21.md`
+- 02-10 · La app pasa al servidor de Salvador — fase 1: base de datos propia (rama `claude/servidor-propio`) → `docs/archivo/ESTADO-2026-12-21.md`
+- 02-10 · Servidor propio — fase 2: datos copiados y app encendida en el servidor → `docs/archivo/ESTADO-2026-12-21.md`
+- 07-10 · Página «Seguridad y RGPD» en la app (solo dirección) → `docs/archivo/ESTADO-2026-12-21.md`
+- 07-10 · Del anuncio a la campaña en un clic (Scouting → Campañas) → `docs/archivo/ESTADO-2026-12-21.md`
+- 09-10 · Panel de dirección: resumen de captación de particulares (datos reales) → `docs/archivo/ESTADO-2026-12-21.md`
+- 11-10 · Panel de dirección: todo lo de prueba, marcado → `docs/archivo/ESTADO-2026-12-21.md`
+- 17-11-2026 · Las dos versiones de este ESTADO, juntadas → `docs/archivo/ESTADO-2026-12-21.md`
 - [RESUELTO esa misma noche: ver «Persistencia en Firestore»] Producción NO dejaba entrar: Supabase pausado → `docs/archivo/ESTADO-2026-12-12.md`
 - Correo a Pau → `docs/archivo/ESTADO-2026-12-12.md`
 - 26-sep · Barrido nuevo en producción → `docs/archivo/ESTADO-2026-12-12.md`

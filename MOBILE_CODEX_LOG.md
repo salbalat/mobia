@@ -48,3 +48,4 @@
 ## 2026-12-21 — Arranque pasado a Mobia
 - Salva eligió «Sí, pásalo a Mobia» tras ver la prueba de la copia. `pasar-a-mobia.sh` lanzado a las 11:33: «TODO BIEN». Detalle y vuelta atrás en `ESTADO.md` (apartado del 21-12).
 - Antes, commit `d5a336c`: «Mediterra IA» → «Mobia» en 25 ficheros de demos, documentos y el asunto del aviso diario.
+- 2026-12-21 · Claude (skill poner-al-dia, con OK de Salvador: «Aplica todo») · ESTADO.md puesto al día para Mobia: título, fecha y «Dónde estás» nuevos; 10 apartados cerrados y las líneas cambiadas, enteros en `docs/archivo/ESTADO-2026-12-21.md`. ARCHITECTURE.md (nombre y ciclo de vida) y README.md (`.env` y pie) corregidos. No se ha borrado nada.

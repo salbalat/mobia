@@ -1,10 +1,10 @@
-# Arquitectura — CasasDelMediterraneo
+# Arquitectura — Mobia
 
 ## Identidad arquitectónica
 
 - Tipo: `product`
 - Capacidad: `real_estate_optimization`
-- Ciclo de vida: `paused`
+- Ciclo de vida: `active` (servicio `mediterra` activo desde la carpeta Mobia; comprobado el 21-12-2026)
 - Fuente de verdad de estado: `ESTADO.md`
 - Relaciones: `factoria`
 
