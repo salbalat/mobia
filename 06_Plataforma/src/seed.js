@@ -53,7 +53,7 @@ function buildDataset() {
     const val = valuation({ barrio, m2, estado, planta, asc, ext, hab }).value;
     opportunities.push({
       id: i, owner: pickFrom(rnd, NAMES) + ' ' + pickFrom(rnd, APE), barrio,
-      calle: pickFrom(rnd, CALLES[barrio]), num: ri(rnd, 2, 140), m2, hab, estado, planta, asc, ext,
+      calle: pickFrom(rnd, CALLES[barrio] || [barrio]), num: ri(rnd, 2, 140), m2, hab, estado, planta, asc, ext,
       score, val, phone: '6' + ri(rnd, 10, 79) + ' ' + ri(rnd, 100, 899) + ' ' + ri(rnd, 100, 899),
       signals: JSON.stringify(sigs), status: 'nueva', cod_cli: null,
     });
