@@ -178,8 +178,9 @@ button.acamp:hover{background:#0577a1}
       <button class="chip" id="chNuevos" style="display:none" title="Particulares que no estaban en el barrido anterior">🔔 Nuevos</button>
       <button class="chip" id="chBajan" style="display:none" title="Anuncios cuyo precio hemos visto bajar entre barridos">↓ Han bajado</button>
       <button class="chip" id="chSinRep" style="display:none" title="Uno por grupo de posibles repetidos: primero el de particular, si no el más barato">Sin repetidos</button>
+      <select id="provincia" style="display:none" aria-label="Provincia"><option value="">Todas las provincias</option></select>
       <select id="ciudad" style="display:none"><option value="">Todas las ciudades</option></select>
-      <select id="zona"><option value="">Todas las zonas</option></select>
+      <select id="zona" aria-label="Zona"><option value="">Todas las zonas</option></select>
       <select id="orden">
         <option value="dif">Mayor diferencia</option>
         <option value="ahorro">Mayor ahorro</option>
@@ -205,7 +206,8 @@ const eur = n => n == null ? '—' : n.toLocaleString('es-ES') + ' €';
 const esc = s => String(s??'').replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const cap = s => s ? s.charAt(0).toUpperCase() + s.slice(1) : '';
 const ETIQ = {revisar_ya:'Revisar antes', oportunidad:'Oportunidad', a_vigilar:'A vigilar', captable:'Particular · captable', precio_de_mercado:'En precio de mercado', caro:'Por encima del mercado', sin_referencia:'Sin comparables en su barrio'};
-let D = null, filtro = 'todas', zona = '', orden = 'dif', ciudad = '';
+let D = null, filtro = 'todas', zona = '', orden = 'dif', ciudad = '', provincia = '';
+const provinciaDe = n => ((D.ciudades || []).find(c => c.nombre === n) || {}).provincia_castellano || '';
 // Ciudades (18-12): cualquier municipio de España. Anuncios de barridos antiguos = Valencia.
 const ciudadDe = o => o.ciudad || (D.ciudades && D.ciudades.length === 1 ? D.ciudades[0].nombre : 'Valencia');
 // Alertas diarias (04-10): particulares que no estaban en el barrido anterior.
@@ -242,6 +244,7 @@ function tags(o){
 
 function pinta(){
   let v = D.data.filter(o => (filtro === 'todas' || o.clase === filtro) && (!zona || o.zona === zona) && (!ciudad || ciudadDe(o) === ciudad)
+    && (!provincia || provinciaDe(ciudadDe(o)) === provincia)
     && (filtroAn === 'todos' || (filtroAn === 'particular' ? o.anunciante === 'particular' : o.anunciante !== 'particular'))
     && (!soloNuevos || NUEVOS.has(o.url))
     && (!soloBajan || (HIST[o.url] && HIST[o.url].cambio_eur < 0))
@@ -511,17 +514,30 @@ async function iniciarBarrido(user){
   } catch {}
 
   const sel = document.getElementById('zona');
+  const selP = document.getElementById('provincia');
+  const selC = document.getElementById('ciudad');
+  const provincias = [...new Set((D.ciudades || []).map(c => c.provincia_castellano || c.provincia).filter(Boolean))].sort();
+  const nombresC = [...new Set([...(D.ciudades || []).map(c => c.nombre), ...D.data.map(ciudadDe)])];
+  // Primero provincia, luego ciudad y zona: cada lista sale solo de lo que queda elegido arriba.
+  const pintaCiudades = () => {
+    const cs = nombresC.filter(c => !provincia || provinciaDe(c) === provincia);
+    selC.innerHTML = '<option value="">Todas las ciudades</option>' + cs.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
+    if (!cs.includes(ciudad)) ciudad = ''; selC.value = ciudad;
+  };
   const pintaZonas = () => {
-    const zs = [...new Set(D.data.filter(o => !ciudad || ciudadDe(o) === ciudad).map(o => o.zona).filter(Boolean))].sort();
+    const zs = [...new Set(D.data.filter(o => (!ciudad || ciudadDe(o) === ciudad) && (!provincia || provinciaDe(ciudadDe(o)) === provincia)).map(o => o.zona).filter(Boolean))].sort();
     sel.innerHTML = '<option value="">Todas las zonas</option>' + zs.map(z => `<option value="${esc(z)}">${esc(cap(z))}</option>`).join('');
     if (!zs.includes(zona)) zona = ''; sel.value = zona;
   };
+  if (provincias.length > 1) {
+    selP.style.display = '';
+    selP.innerHTML += provincias.map(p => `<option value="${esc(p)}">${esc(p)}</option>`).join('');
+    selP.addEventListener('change', e => { provincia = e.target.value; ciudad = ''; pintaCiudades(); pintaZonas(); window.pintaKpis(); pinta(); });
+  }
+  pintaCiudades();
   pintaZonas();
-  const selC = document.getElementById('ciudad');
-  const nombresC = [...new Set([...(D.ciudades || []).map(c => c.nombre), ...D.data.map(ciudadDe)])];
   if (nombresC.length > 1) {
     selC.style.display = '';
-    selC.innerHTML += nombresC.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
     selC.addEventListener('change', e => { ciudad = e.target.value; pintaZonas(); window.pintaKpis(); pinta(); });
   }
 

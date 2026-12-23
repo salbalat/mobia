@@ -104,12 +104,21 @@ function listar(filtros = {}) {
     total: j.oportunidades.length,
     zonas: [...new Set(j.oportunidades.map((o) => o.zona))].sort(),
     // Barridos de antes del 18-12 no traen ciudad: eran todos de Valencia capital.
-    ciudades: j.ciudades || [{ nombre: ciudadUnica(j), universo: j.universo, mediana_m2: j.mediana_ciudad_m2 }],
+    ciudades: conProvincia(j.ciudades || [{ nombre: ciudadUnica(j), universo: j.universo, mediana_m2: j.mediana_ciudad_m2 }]),
     data: v,
     aviso: 'Precio de oferta contra precio de oferta: cada inmueble se compara con la '
          + 'mediana de €/m² de los anuncios vivos en su mismo barrio. No es una tasación '
          + 'y no refleja precios de cierre.',
   };
+}
+
+/** Añade la provincia en castellano (la del catálogo de municipios) a cada ciudad del barrido. */
+function conProvincia(lista) {
+  const municipios = require('./municipios');
+  return lista.map((c) => {
+    const m = c.ine ? municipios.porIne(c.ine) : null;
+    return { ...c, provincia_castellano: m ? m.provincia_castellano : (c.provincia || null) };
+  });
 }
 
 /** Ciudad de un barrido antiguo (sin el campo «ciudad»): siempre fue Valencia capital. */
@@ -121,7 +130,7 @@ function ciudadesDelBarrido() {
   if (!r.ok) return { status: 'sin_datos', generado: null, ciudades: [] };
   const j = r.datos;
   return { status: 'ok', generado: j.generado,
-    ciudades: j.ciudades || [{ nombre: ciudadUnica(j), universo: j.universo, mediana_m2: j.mediana_ciudad_m2 }] };
+    ciudades: conProvincia(j.ciudades || [{ nombre: ciudadUnica(j), universo: j.universo, mediana_m2: j.mediana_ciudad_m2 }]) };
 }
 
 /** Resumen corto para una tarjeta del panel, sin cargar la lista entera. */
