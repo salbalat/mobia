@@ -108,7 +108,7 @@ td{padding:10px;border-bottom:1px solid var(--line)}tr:hover td{background:var(-
 .modal .mb{padding:20px 22px}.modal .grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
 .modal .full{grid-column:1/-1}
 .main.ancho{max-width:none;padding:0}
-.migas{display:flex;align-items:center;gap:10px;padding:12px 24px;border-bottom:1px solid var(--line,#d9e3ea);font-size:13.5px;color:#6b7b80;background:var(--paper,#fff);position:sticky;top:0;z-index:5}
+.migas{display:flex;align-items:center;gap:10px;padding:12px 24px;border-bottom:1px solid var(--line,#d6e2ea);font-size:13.5px;color:#66808f;background:var(--paper,#fff);position:sticky;top:0;z-index:5}
 .migas b{color:var(--navy);font-weight:600}
 .migas .volver{all:unset;cursor:pointer;color:var(--teal);font-weight:600;padding:4px 8px;border-radius:7px}.migas .volver:hover{background:rgba(0,0,0,.05)}
 #subMarco{display:block;width:100%;height:calc(100vh - 47px);border:0}
@@ -264,7 +264,7 @@ async function loadRadar(){
 function renderFilters(){
   const used=[...new Set(oppsCache.map(o=>o.barrio))];
   const fs=['Todos',...BARRIOS.map(b=>b.name).filter(n=>used.includes(n))].slice(0,9);
-  $('#filters').innerHTML=`<div class="search"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#6b7b80" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg><input id="q" placeholder="Buscar propietario o calle…"></div>`+
+  $('#filters').innerHTML=`<div class="search"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#66808f" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg><input id="q" placeholder="Buscar propietario o calle…"></div>`+
     fs.map(f=>`<button class="chip ${f===curFilter?'on':''}" data-f="${f}">${f}</button>`).join('');
   $('#filters').querySelectorAll('.chip').forEach(c=>c.onclick=()=>{curFilter=c.dataset.f;renderFilters();fetchOpps()});
   $('#q').oninput=()=>{clearTimeout(window._qt);window._qt=setTimeout(fetchOpps,180)};
