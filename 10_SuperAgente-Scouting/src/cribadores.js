@@ -4,8 +4,11 @@
  * con el motivo. Nada se descarta en silencio (regla del contrato).
  */
 
-/** Municipios donde opera Mobia. Ajustar con el cliente. */
-const ZONA_OPERATIVA = (process.env.SCOUT_ZONA || 'VALENCIA')
+/**
+ * Municipios donde se restringe Mobia. Vacío (por defecto) = sin restricción: cualquier
+ * municipio de España pasa. Se puede poner una lista con SCOUT_ZONA (separada por comas).
+ */
+const ZONA_OPERATIVA = (process.env.SCOUT_ZONA || '')
   .split(',').map((s) => s.trim().toUpperCase()).filter(Boolean);
 
 // Residencial en castellano (Catastro) y los tipos que publican los portales,
@@ -22,6 +25,7 @@ const CRIBADORES = [
   {
     slug: 'zona_operativa',
     fn: (op) => {
+      if (!ZONA_OPERATIVA.length) return [true, 'sin restricción de zona'];
       const m = (op.municipio || '').toUpperCase();
       if (!m) return [false, 'sin municipio: no se puede comprobar la zona'];
       const dentro = ZONA_OPERATIVA.some((z) => m.includes(z));
