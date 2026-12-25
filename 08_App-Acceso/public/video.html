@@ -99,16 +99,16 @@ textarea{width:100%;min-height:90px;resize:vertical}
     <div class="rejilla">
       <div class="card">
         <h2>1 · Inmueble</h2>
-        <input type="text" id="q" placeholder="buscar referencia, barrio o tipo" oninput="pintaLista()" style="width:100%;margin-bottom:8px">
+        <input type="text" id="q" placeholder="buscar referencia, barrio o tipo" oninput="pintaLista()" style="width:100%;margin-bottom:8px" aria-label="Buscar inmueble">
         <div class="lista" id="lista"><div class="vacio" style="padding:20px">Cargando cartera…</div></div>
         <h2 style="margin-top:16px">2 · Lo que la cartera no dice</h2>
         <div class="campo"><label>Operación</label><div class="chips" id="op"></div></div>
-        <div class="campo dos"><div><label>Habitaciones</label><input id="hab" type="text" inputmode="numeric"></div><div><label>Baños</label><input id="banos" type="text" inputmode="numeric"></div><div><label>m² (cartera)</label><input id="m2" type="text" disabled></div></div>
+        <div class="campo dos"><div><label>Habitaciones</label><input id="hab" type="text" inputmode="numeric" aria-label="Habitaciones"></div><div><label>Baños</label><input id="banos" type="text" inputmode="numeric" aria-label="Baños"></div><div><label>m² (cartera)</label><input id="m2" type="text" disabled aria-label="Superficie en m²"></div></div>
         <div class="campo"><label>Lo que tiene (sale una cosa en cada foto)</label><div class="chips" id="rasgos"></div></div>
-        <div class="campo"><label>Texto del final (opcional)</label><input id="contacto" type="text" placeholder="p. ej. el teléfono o la web de la agencia" style="width:100%"></div>
+        <div class="campo"><label>Texto del final (opcional)</label><input id="contacto" type="text" placeholder="p. ej. el teléfono o la web de la agencia" style="width:100%" aria-label="Contacto para el vídeo"></div>
         <h2>3 · Fotos</h2>
-        <div class="campo"><input id="archivos" type="file" accept="image/*" multiple onchange="anadirFotos(this.files)"><div class="fotos" id="fotos"></div><div class="sub" style="font-size:12px;color:var(--muted);margin-top:6px">Entre 3 y 12 fotos, en el orden en que salen. La primera es la portada.</div></div>
-        <div class="campo dos" style="grid-template-columns:1fr 1fr"><div><label>Segundos por foto</label><select id="seg"><option>2</option><option selected>3</option><option>4</option></select></div><div><label>Música (opcional)</label><input id="musica" type="file" accept="audio/*" style="width:100%;font-size:11px"></div></div>
+        <div class="campo"><input id="archivos" type="file" accept="image/*" multiple onchange="anadirFotos(this.files)" aria-label="Fotos del inmueble"><div class="fotos" id="fotos"></div><div class="sub" style="font-size:12px;color:var(--muted);margin-top:6px">Entre 3 y 12 fotos, en el orden en que salen. La primera es la portada.</div></div>
+        <div class="campo dos" style="grid-template-columns:1fr 1fr"><div><label>Segundos por foto</label><select id="seg" aria-label="Segundos por foto"><option>2</option><option selected>3</option><option>4</option></select></div><div><label>Música (opcional)</label><input id="musica" type="file" accept="audio/*" style="width:100%;font-size:11px" aria-label="Música del vídeo"></div></div>
         <div class="sub" style="font-size:12px;color:var(--muted);margin-bottom:12px">La música la pones tú: usa una que tengas derecho a usar. Sin música, el vídeo sale mudo y en Instagram le puedes añadir una de su biblioteca.</div>
         <button class="btn" id="bGen" onclick="montar()" disabled>Montar vídeo</button>
       </div>

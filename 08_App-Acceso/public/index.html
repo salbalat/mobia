@@ -168,13 +168,13 @@ td{padding:10px;border-bottom:1px solid var(--line)}tr:hover td{background:var(-
       <div class="row">
         <div class="card" style="flex:1.1"><h2>Datos del inmueble</h2><div class="cdesc">Ajusta los parámetros y la valoración se recalcula al instante.</div>
           <div class="form">
-            <div class="fld"><label>Barrio</label><select id="f_barrio"></select></div>
-            <div class="fld"><label>Superficie (m²)</label><input id="f_m2" type="number" value="95" min="25" max="400"></div>
-            <div class="fld"><label>Habitaciones</label><select id="f_hab"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select></div>
-            <div class="fld"><label>Planta</label><select id="f_planta"><option>Bajo</option><option selected>Intermedia</option><option>Ático</option></select></div>
-            <div class="fld"><label>Estado</label><select id="f_estado"><option>A reformar</option><option selected>Buen estado</option><option>Reformado / nuevo</option></select></div>
-            <div class="fld"><label>Ascensor</label><select id="f_asc"><option selected>Sí</option><option>No</option></select></div>
-            <div class="fld"><label>Exterior / luz</label><select id="f_ext"><option selected>Exterior luminoso</option><option>Interior</option></select></div>
+            <div class="fld"><label>Barrio</label><select id="f_barrio" aria-label="Barrio"></select></div>
+            <div class="fld"><label>Superficie (m²)</label><input id="f_m2" type="number" value="95" min="25" max="400" aria-label="Superficie mínima en m²"></div>
+            <div class="fld"><label>Habitaciones</label><select id="f_hab" aria-label="Habitaciones"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select></div>
+            <div class="fld"><label>Planta</label><select id="f_planta" aria-label="Planta"><option>Bajo</option><option selected>Intermedia</option><option>Ático</option></select></div>
+            <div class="fld"><label>Estado</label><select id="f_estado" aria-label="Estado"><option>A reformar</option><option selected>Buen estado</option><option>Reformado / nuevo</option></select></div>
+            <div class="fld"><label>Ascensor</label><select id="f_asc" aria-label="Ascensor"><option selected>Sí</option><option>No</option></select></div>
+            <div class="fld"><label>Exterior / luz</label><select id="f_ext" aria-label="Exterior"><option selected>Exterior luminoso</option><option>Interior</option></select></div>
             <div class="fld"><label>&nbsp;</label><button class="btn gold block" id="genInforme">Generar informe</button></div>
           </div>
         </div>
@@ -209,9 +209,9 @@ td{padding:10px;border-bottom:1px solid var(--line)}tr:hover td{background:var(-
         <h2>Consulta por referencia catastral</h2>
         <div class="cdesc">Escribe la referencia (14 o 20 dígitos). Provincia y municipio vienen puestos en Valencia; cámbialos si el inmueble está en otro sitio.</div>
         <div class="form">
-          <div class="fld"><label>Provincia</label><input id="cat-prov" value="VALENCIA"></div>
-          <div class="fld"><label>Municipio</label><input id="cat-mun" value="VALENCIA"></div>
-          <div class="fld" style="grid-column:1/-1"><label>Referencia catastral</label><input id="cat-rc" placeholder="Ej.: 5719501YJ2751H0001RD"></div>
+          <div class="fld"><label>Provincia</label><input id="cat-prov" value="VALENCIA" aria-label="Provincia catastral"></div>
+          <div class="fld"><label>Municipio</label><input id="cat-mun" value="VALENCIA" aria-label="Municipio catastral"></div>
+          <div class="fld" style="grid-column:1/-1"><label>Referencia catastral</label><input id="cat-rc" placeholder="Ej.: 5719501YJ2751H0001RD" aria-label="Referencia catastral"></div>
           <div class="fld"><label>&nbsp;</label><button class="btn gold block" id="catBtn">Consultar Catastro</button></div>
         </div>
       </div>
@@ -264,7 +264,7 @@ async function loadRadar(){
 function renderFilters(){
   const used=[...new Set(oppsCache.map(o=>o.barrio))];
   const fs=['Todos',...BARRIOS.map(b=>b.name).filter(n=>used.includes(n))].slice(0,9);
-  $('#filters').innerHTML=`<div class="search"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#66808f" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg><input id="q" placeholder="Buscar propietario o calle…"></div>`+
+  $('#filters').innerHTML=`<div class="search"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#66808f" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg><input id="q" placeholder="Buscar propietario o calle…" aria-label="Buscar propietario o calle"></div>`+
     fs.map(f=>`<button class="chip ${f===curFilter?'on':''}" data-f="${f}">${f}</button>`).join('');
   $('#filters').querySelectorAll('.chip').forEach(c=>c.onclick=()=>{curFilter=c.dataset.f;renderFilters();fetchOpps()});
   $('#q').oninput=()=>{clearTimeout(window._qt);window._qt=setTimeout(fetchOpps,180)};
@@ -306,7 +306,7 @@ async function openOpp(id){
       <div class="script">"Hola ${o.owner.split(' ')[0]}, soy Ana de Mobia. Llevamos casi 30 años vendiendo en ${o.barrio} y ahora mismo tenemos compradores buscando un ${o.hab} habitaciones en la zona. Si alguna vez se plantea vender su vivienda de ${o.calle}, puedo prepararle una valoración gratuita y sin compromiso. ¿Le viene bien que le llame esta semana?"</div>
       <div class="kv" style="margin-top:14px"><span class="k">Teléfono</span><span class="v mono">${o.phone}</span></div>
       <div class="sec-t">Vendedor asignado</div>
-      <div style="display:flex;gap:8px"><select id="o_agent" style="flex:1;font-size:13.5px;padding:9px 11px;border:1px solid var(--line);border-radius:9px;background:#fff">${agentOptions(o.agent_id)}</select><button class="btn gold" id="o_as">Asignar</button></div>
+      <div style="display:flex;gap:8px"><select id="o_agent" style="flex:1;font-size:13.5px;padding:9px 11px;border:1px solid var(--line);border-radius:9px;background:#fff" aria-label="Agente de la oportunidad">${agentOptions(o.agent_id)}</select><button class="btn gold" id="o_as">Asignar</button></div>
       <div class="dactions" style="margin-top:12px">
         <button class="btn block" id="d_cap" ${o.status==='captada'?'disabled':''}>${o.status==='captada'?'✓ En Inmovilla':'Añadir a Inmovilla'}</button>
         <button class="btn gold block" id="d_call">Programar llamada</button>
@@ -382,7 +382,7 @@ async function openLead(id){
       <div class="kv" style="margin-top:14px"><span class="k">Teléfono</span><span class="v mono">${l.phone}</span></div>
       <div class="kv"><span class="k">Presupuesto</span><span class="v">${eur(l.budget)}</span></div>
       <div class="sec-t">Vendedor asignado</div>
-      <div style="display:flex;gap:8px"><select id="l_agent" style="flex:1;font-size:13.5px;padding:9px 11px;border:1px solid var(--line);border-radius:9px;background:#fff">${agentOptions(l.agent_id)}</select><button class="btn gold" id="l_as">Asignar</button></div>
+      <div style="display:flex;gap:8px"><select id="l_agent" style="flex:1;font-size:13.5px;padding:9px 11px;border:1px solid var(--line);border-radius:9px;background:#fff" aria-label="Agente del lead">${agentOptions(l.agent_id)}</select><button class="btn gold" id="l_as">Asignar</button></div>
       <button class="btn block" style="margin-top:12px" id="l_wa">${l.responded?'Reenviar WhatsApp':'Enviar WhatsApp'}</button>
       <button class="btn ghost block" style="margin-top:9px" id="l_vi">Agendar visita</button>
       <button class="btn block" style="margin-top:9px;background:var(--good)" id="l_close">✓ Marcar operación cerrada</button>

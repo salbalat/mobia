@@ -103,9 +103,9 @@ textarea{width:100%;min-height:90px;resize:vertical}
     </div>
 
     <div class="barra">
-      <select id="selCamp" onchange="cambiarCampana()"></select>
-      <input type="text" id="q" placeholder="buscar nombre, email, teléfono" oninput="pinta()" style="min-width:240px">
-      <select id="fProb" onchange="pinta()"><option value="">Toda posibilidad</option></select><select id="fAg" onchange="cargarContactos()" style="display:none"><option value="">Todos los agentes</option></select>
+      <select id="selCamp" onchange="cambiarCampana()" aria-label="Campaña"></select>
+      <input type="text" id="q" placeholder="buscar nombre, email, teléfono" oninput="pinta()" style="min-width:240px" aria-label="Buscar contacto">
+      <select id="fProb" onchange="pinta()" aria-label="Probabilidad"><option value="">Toda posibilidad</option></select><select id="fAg" onchange="cargarContactos()" style="display:none" aria-label="Agente"><option value="">Todos los agentes</option></select>
       <span id="infoCamp" style="color:var(--muted);font-size:12.5px"></span>
     </div>
 
@@ -120,38 +120,38 @@ textarea{width:100%;min-height:90px;resize:vertical}
   <button class="x" onclick="cerrarDrawer()">✕</button>
   <h2 id="dNombre">—</h2><div class="sub" id="dSub"></div>
   <div id="dAnuncio" style="display:none;margin:-6px 0 12px;font-size:12.5px"></div>
-  <div class="campo"><label>Etapa</label><select id="dEtapa" onchange="guardar({etapa:this.value})"></select></div>
+  <div class="campo"><label>Etapa</label><select id="dEtapa" onchange="guardar({etapa:this.value})" aria-label="Etapa"></select></div>
   <div class="campo"><label>Posibilidad de compra</label><div class="chips" id="dProb"></div></div>
-  <div class="campo"><label>Agente responsable</label><select id="dAg" onchange="guardar({agente_id:this.value||null})" style="width:100%"><option value="">Sin asignar</option></select></div>
+  <div class="campo"><label>Agente responsable</label><select id="dAg" onchange="guardar({agente_id:this.value||null})" style="width:100%" aria-label="Agente responsable"><option value="">Sin asignar</option></select></div>
   <div class="campo"><label>Contacto</label>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px"><input type="text" id="dEmail" placeholder="email" onchange="guardar({email:this.value})"><input type="text" id="dTel" placeholder="teléfono" onchange="guardar({telefono:this.value})"></div></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px"><input type="text" id="dEmail" placeholder="email" onchange="guardar({email:this.value})" aria-label="Correo del contacto"><input type="text" id="dTel" placeholder="teléfono" onchange="guardar({telefono:this.value})" aria-label="Teléfono del contacto"></div></div>
   <div class="campo"><label>Aviso de preventa — lo envía la persona con un clic</label>
     <div class="acc"><a id="aMail" target="_blank" rel="noopener">✉ Correo</a><a id="aWa" target="_blank" rel="noopener">WhatsApp</a>
       <button onclick="accion('email','Correo de preventa enviado')">He enviado el correo</button><button onclick="accion('whatsapp','WhatsApp de preventa enviado')">He enviado el WhatsApp</button>
       <button id="bPortal" onclick="abrirEnvio()" style="grid-column:1/-1;background:var(--teal);color:#fff;border-color:var(--teal)">✉ Enviar desde el portal</button></div>
     <div id="dPortalNota" style="color:var(--muted);font-size:12px"></div></div>
-  <div class="campo"><label>Nota del agente</label><textarea id="dNota" onchange="guardar({nota:this.value})"></textarea></div>
+  <div class="campo"><label>Nota del agente</label><textarea id="dNota" onchange="guardar({nota:this.value})" aria-label="Nota del agente"></textarea></div>
   <div class="hist" id="dHist"></div>
   <div style="margin-top:14px"><button class="btn sec sm" onclick="borrar()">Quitar de la campaña</button></div>
 </div>
 
 <div class="modal" id="mCamp"><div class="box"><button class="x" onclick="cerrarModal('mCamp')">✕</button><h2>Nueva campaña</h2>
-  <div class="campo"><label>Nombre</label><input type="text" id="cNombre" style="width:100%" placeholder="p. ej. Promoción Malilla septiembre"></div>
-  <div class="campo"><label>Promoción / inmueble</label><input type="text" id="cPromo" style="width:100%"></div>
-  <div class="campo"><label>Asunto del correo enviado (para reconocer las respuestas)</label><input type="text" id="cAsunto" style="width:100%"></div>
-  <div class="campo"><label>Fecha de envío</label><input type="date" id="cFecha"></div>
-  <div class="campo"><label>Texto del aviso de preventa (correo y WhatsApp)</label><textarea id="cTexto">Hola {nombre}, soy {agente} de Mobia. Gracias por tu interés en {promocion}: está en preventa y en los próximos días te enviaré más información. ¿Te llamo o prefieres que te lo mande por aquí?</textarea></div>
+  <div class="campo"><label>Nombre</label><input type="text" id="cNombre" style="width:100%" placeholder="p. ej. Promoción Malilla septiembre" aria-label="Nombre de la campaña"></div>
+  <div class="campo"><label>Promoción / inmueble</label><input type="text" id="cPromo" style="width:100%" aria-label="Promoción"></div>
+  <div class="campo"><label>Asunto del correo enviado (para reconocer las respuestas)</label><input type="text" id="cAsunto" style="width:100%" aria-label="Asunto del aviso"></div>
+  <div class="campo"><label>Fecha de envío</label><input type="date" id="cFecha" aria-label="Fecha de envío"></div>
+  <div class="campo"><label>Texto del aviso de preventa (correo y WhatsApp)</label><textarea id="cTexto" aria-label="Texto del aviso">Hola {nombre}, soy {agente} de Mobia. Gracias por tu interés en {promocion}: está en preventa y en los próximos días te enviaré más información. ¿Te llamo o prefieres que te lo mande por aquí?</textarea></div>
   <button class="btn" onclick="crearCampana()">Crear</button></div></div>
 
 <div class="modal" id="mImport"><div class="box"><button class="x" onclick="cerrarModal('mImport')">✕</button><h2>Importar contactos</h2>
   <p style="color:var(--muted);font-size:13px;margin-bottom:10px">Pega la lista exportada del mailing de Inmovilla o de Outlook. Vale con cabecera (<span class="mono">nombre;email;telefono;enviado</span>) o sin ella. Los que ya estén no se duplican. Si trae fecha de envío, entran como «Enviado».</p>
-  <textarea id="iCsv" style="min-height:180px" placeholder="nombre;email;telefono;enviado&#10;Ana Pérez;ana@ejemplo.com;600111222;2026-09-18"></textarea>
+  <textarea id="iCsv" style="min-height:180px" placeholder="nombre;email;telefono;enviado&#10;Ana Pérez;ana@ejemplo.com;600111222;2026-09-18" aria-label="Contactos en CSV"></textarea>
   <div style="margin-top:10px;display:flex;gap:8px;align-items:center"><button class="btn" onclick="importar()">Importar</button><span id="iRes" style="color:var(--muted);font-size:13px"></span></div></div></div>
 
 <div class="modal" id="mEnviar"><div class="box"><button class="x" onclick="cerrarModal('mEnviar')">✕</button><h2>Enviar desde el portal</h2>
   <p style="color:var(--muted);font-size:13px;margin-bottom:10px">Sale desde el buzón de la agencia (<span id="eDesde" class="mono"></span>) a <b id="ePara"></b>. Revisa el texto antes de enviar.</p>
-  <div class="campo"><label>Asunto</label><input type="text" id="eAsunto" style="width:100%"></div>
-  <div class="campo"><label>Texto</label><textarea id="eTexto" style="min-height:170px"></textarea></div>
+  <div class="campo"><label>Asunto</label><input type="text" id="eAsunto" style="width:100%" aria-label="Asunto del correo"></div>
+  <div class="campo"><label>Texto</label><textarea id="eTexto" style="min-height:170px" aria-label="Texto del correo"></textarea></div>
   <div style="margin-top:10px;display:flex;gap:8px;align-items:center"><button class="btn" id="eBtn" onclick="enviarPortal()">Enviar</button><span id="eRes" style="color:var(--muted);font-size:13px"></span></div></div></div>
 
 <script>

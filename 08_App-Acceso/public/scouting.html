@@ -179,9 +179,9 @@ button.acamp:hover{background:#0577a1}
       <button class="chip" id="chBajan" style="display:none" title="Anuncios cuyo precio hemos visto bajar entre barridos">↓ Han bajado</button>
       <button class="chip" id="chSinRep" style="display:none" title="Uno por grupo de posibles repetidos: primero el de particular, si no el más barato">Sin repetidos</button>
       <select id="provincia" style="display:none" aria-label="Provincia"><option value="">Todas las provincias</option></select>
-      <select id="ciudad" style="display:none"><option value="">Todas las ciudades</option></select>
+      <select id="ciudad" style="display:none" aria-label="Ciudad"><option value="">Todas las ciudades</option></select>
       <select id="zona" aria-label="Zona"><option value="">Todas las zonas</option></select>
-      <select id="orden">
+      <select id="orden" aria-label="Orden">
         <option value="dif">Mayor diferencia</option>
         <option value="ahorro">Mayor ahorro</option>
         <option value="precio">Menor precio</option>
@@ -197,7 +197,7 @@ button.acamp:hover{background:#0577a1}
 
 <div class="modal" id="mACamp"><div class="box"><button class="x" onclick="cerrarACamp()" aria-label="Cerrar">✕</button><h2>Pasar a una campaña</h2>
   <div style="color:var(--muted);font-size:13px" id="acAnuncio"></div>
-  <select id="acSel"></select>
+  <select id="acSel" aria-label="Anunciante"></select>
   <div style="display:flex;gap:10px;align-items:center"><button class="btn" id="acBtn" onclick="pasarACamp()">Añadir a la campaña</button><span id="acRes" style="font-size:13px;color:var(--muted)"></span></div>
   <div style="color:var(--muted);font-size:12px;margin-top:12px">Entra sin datos de la persona: solo lo público del anuncio. Si el particular te da teléfono o correo, apúntalo en su ficha de Campañas.</div>
 </div></div>

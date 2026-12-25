@@ -102,11 +102,11 @@ tr:hover td{background:var(--paper)}
     <div class="card"><h2>🏠 Catastro</h2>
       <div class="cdesc">Informe oficial de un inmueble (uso, superficie, año). Disponible también para los vendedores en su workspace.</div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px">
-        <input id="cat-prov" value="VALENCIA" title="Provincia" style="width:120px;padding:9px 11px;border:1px solid var(--line);border-radius:9px;font-size:13px" />
-        <input id="cat-mun" value="VALENCIA" title="Municipio" style="width:120px;padding:9px 11px;border:1px solid var(--line);border-radius:9px;font-size:13px" />
+        <input id="cat-prov" value="VALENCIA" title="Provincia" style="width:120px;padding:9px 11px;border:1px solid var(--line);border-radius:9px;font-size:13px" / aria-label="Provincia catastral">
+        <input id="cat-mun" value="VALENCIA" title="Municipio" style="width:120px;padding:9px 11px;border:1px solid var(--line);border-radius:9px;font-size:13px" / aria-label="Municipio catastral">
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
-        <input id="cat-rc" placeholder="Referencia catastral" class="mono" style="flex:1;min-width:200px;padding:9px 11px;border:1px solid var(--line);border-radius:9px;font-size:13px" />
+        <input id="cat-rc" placeholder="Referencia catastral" class="mono" style="flex:1;min-width:200px;padding:9px 11px;border:1px solid var(--line);border-radius:9px;font-size:13px" / aria-label="Referencia catastral">
         <button id="catBtn" style="padding:9px 16px;border:0;border-radius:9px;background:var(--teal);color:#fff;font-weight:600;cursor:pointer">Consultar</button>
       </div>
       <div id="cat-out" style="font-size:13px"><span class="cdesc">Ej.: 5719501YJ2751H0001RD</span></div>
@@ -117,7 +117,7 @@ tr:hover td{background:var(--paper)}
     <div id="campanasPanel" style="color:var(--muted);font-size:13px">Cargando…</div></div>
 
   <div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h2>Actividad reciente</h2>
-    <select id="actFilter" style="padding:7px 11px;border:1px solid var(--line);border-radius:9px;font-size:13px;background:#fff;color:var(--navy)"><option value="">Todos los agentes</option></select></div>
+    <select id="actFilter" style="padding:7px 11px;border:1px solid var(--line);border-radius:9px;font-size:13px;background:#fff;color:var(--navy)" aria-label="Filtrar actividad"><option value="">Todos los agentes</option></select></div>
     <div class="cdesc">Quién hace qué y cuándo (captaciones, respuestas a leads, visitas, altas…)</div><div class="feed" id="feed"></div></div>
 </div>
 <div class="scrim" id="scrim" onclick="closeDrawer()"></div>
@@ -241,7 +241,7 @@ async function loadPipeline(){const p=await api('/pipeline');renderFunnel($('#fu
 function closeDrawer(){$('#drawer').classList.remove('show');$('#scrim').classList.remove('show')}
 async function reasignarDesde(agentActual,tipo,id){
   const options=AGENTS.filter(a=>a.id!==agentActual).map(a=>`<option value="${a.id}">${a.name}</option>`).join('');
-  const html=`<div style="padding:16px"><h3>Reasignar ${tipo}</h3><select id="newAgent" style="width:100%;padding:8px;margin:12px 0">${options}</select><div style="display:flex;gap:8px"><button class="btn" onclick="confirmarReasignar('${tipo}',${id},document.getElementById('newAgent').value)">Asignar</button><button class="btn ghost" onclick="closeModal()">Cancelar</button></div></div>`;
+  const html=`<div style="padding:16px"><h3>Reasignar ${tipo}</h3><select id="newAgent" style="width:100%;padding:8px;margin:12px 0" aria-label="Agente nuevo">${options}</select><div style="display:flex;gap:8px"><button class="btn" onclick="confirmarReasignar('${tipo}',${id},document.getElementById('newAgent').value)">Asignar</button><button class="btn ghost" onclick="closeModal()">Cancelar</button></div></div>`;
   $('#modal').innerHTML=html;$('#modal').classList.add('show');
 }
 function closeModal(){$('#modal').classList.remove('show');$('#modal').innerHTML=''}
