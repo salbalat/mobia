@@ -154,7 +154,7 @@ function copiar(btn){ navigator.clipboard.writeText(btn.dataset.copia).then(()=>
   const [est, car] = await Promise.all([fetch('/api/redes/estado').then(r=>r.json()), fetch('/api/properties').then(r=>r.json())]);
   REDES = est.redes || {};
   chips('redes', Object.entries(REDES).map(([k,v])=>[k,v.nombre]), true, Object.keys(REDES));
-  if (est.ia !== 'claude') { const n = document.getElementById('nota'); n.style.display=''; n.textContent = 'La IA no está activada en este servidor: los textos salen de una plantilla fija. Para que los redacte la IA hay que poner la clave ANTHROPIC_API_KEY en el servicio.'; }
+  if (est.ia !== 'claude') { const n = document.getElementById('nota'); n.style.display=''; n.textContent = 'Los textos salen de una plantilla fija: la redacción automática con IA no está activada en este momento.'; }
   cartera = car.data || []; pintaLista();
 })();
 </script>

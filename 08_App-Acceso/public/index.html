@@ -145,6 +145,7 @@ td{padding:10px;border-bottom:1px solid var(--line)}tr:hover td{background:var(-
     <section id="view-radar">
       <div class="top"><div><h1>Radar de captación</h1><div class="sub">Propietarios con alta probabilidad de vender — antes de que salgan a portales</div></div>
         <div class="date"><span class="pill live"><span class="dot"></span><span id="modePill">IA activa</span></span><br><span id="today"></span></div></div>
+      <div id="avisoDatos" class="note" role="status" style="display:none;text-align:left;border:1px solid var(--line);border-radius:9px;margin:0 0 12px"><b>Datos de prueba.</b> Los propietarios y las cifras de esta pantalla son simulados, no clientes reales.</div>
       <div class="kpis" id="kpis"></div>
       <div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><h2>Oportunidades priorizadas</h2><button class="btn sm" id="addOpp">+ Añadir oportunidad</button></div>
         <div class="cdesc">Ordenadas por Índice de Captación. Haz clic en una para ver la valoración, las señales y el guion de contacto.</div>
@@ -252,6 +253,7 @@ async function loadRadar(){
   const d=await api('/dashboard');
   $('#modePill').textContent=d.mode==='inmovilla'?'Inmovilla conectado':'IA activa';
   $('#modeNote').textContent='modo '+d.mode;
+  $('#avisoDatos').style.display=d.mode==='simulado'?'':'none';
   const k=d.kpis;
   $('#kpis').innerHTML=[
     kpiCard('Oportunidades activas',k.oportunidadesActivas,'▲ captación pre-mercado'),
