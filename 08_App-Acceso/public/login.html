@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet" />
 <style>
-:root{--navy:#1c2b36;--navy2:#24394a;--teal:#0b78a8;--teal2:#2a9cc9;--gold:#0f8a8f;--gold-soft:#c9d9e3;--paper:#f5f8fa;--line:#d6e2ea;--muted:#66808f;--bad:#bb4d3e;--head:'Roboto','Helvetica Neue',Helvetica,Arial,sans-serif}
+:root{--navy:#1c2b36;--navy2:#24394a;--teal:#0b78a8;--teal2:#2a9cc9;--gold:#0f8a8f;--gold-soft:#c9d9e3;--paper:#f5f8fa;--line:#d6e2ea;--muted:#557080;--bad:#bb4d3e;--head:'Roboto','Helvetica Neue',Helvetica,Arial,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:var(--head);background:var(--navy);color:#fff;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;position:relative;overflow:hidden}
 body:after{content:"";position:absolute;right:-120px;top:-120px;width:360px;height:360px;border-radius:50%;background:var(--teal);opacity:.13}
@@ -24,7 +24,7 @@ input{width:100%;font-size:15px;padding:11px 13px;border:1px solid var(--line);b
 input:focus{outline:none;border-color:var(--teal)}
 button{width:100%;background:var(--teal);color:#fff;border:none;font-size:15px;font-weight:600;padding:12px;border-radius:10px;cursor:pointer;transition:.15s}
 button:hover{background:var(--teal2)}button:disabled{opacity:.6;cursor:default}
-.err{background:rgba(187,77,62,.12);color:var(--bad);font-size:13px;padding:9px 12px;border-radius:9px;margin-bottom:14px;display:none}
+.err{background:rgba(187,77,62,.12);color:#a84538;font-size:13px;padding:9px 12px;border-radius:9px;margin-bottom:14px;display:none}
 .foot{text-align:center;font-size:11.5px;color:var(--muted);margin-top:16px}
 .who{text-align:center;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:8px}
 .chips{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin-bottom:16px}
@@ -39,7 +39,7 @@ button:hover{background:var(--teal2)}button:disabled{opacity:.6;cursor:default}
   <div class="box">
     <div class="logo"><img src="/mobia-logo.svg" alt="Mobia"></div>
     <h1>Acceso a la plataforma</h1>
-    <div class="err" id="err"></div>
+    <div class="err" id="err" role="alert" aria-live="assertive"></div>
     <div class="who">¿Quién entra?</div>
     <div class="chips">
       <button type="button" class="chip dir" data-u="direccion">Dirección</button>
@@ -49,10 +49,10 @@ button:hover{background:var(--teal2)}button:disabled{opacity:.6;cursor:default}
       <button type="button" class="chip" data-u="marta">Marta B.</button>
     </div>
     <form id="f">
-      <label>Usuario</label>
-      <input id="u" autocomplete="username" autocapitalize="off" autofocus placeholder="elige arriba o escribe">
-      <label>Contraseña</label>
-      <input id="p" type="password" autocomplete="current-password" placeholder="••••••••">
+      <label for="u">Usuario</label>
+      <input id="u" name="username" autocomplete="username" autocapitalize="off" autofocus placeholder="elige arriba o escribe">
+      <label for="p">Contraseña</label>
+      <input id="p" name="password" type="password" autocomplete="current-password" placeholder="••••••••">
       <button id="btn" type="submit">Entrar</button>
     </form>
     <div class="foot">Mobia · Valencia</div>
@@ -65,7 +65,9 @@ document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{
 });
 $('#f').onsubmit=async e=>{
   e.preventDefault();
-  const btn=$('#btn');btn.disabled=true;btn.textContent='Entrando…';$('#err').style.display='none';
+  const btn=$('#btn');$('#err').style.display='none';
+  if(!$('#u').value.trim()||!$('#p').value){$('#err').textContent='Escribe el usuario y la contraseña.';$('#err').style.display='block';return}
+  btn.disabled=true;btn.textContent='Entrando…';
   try{
     const r=await fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:$('#u').value,password:$('#p').value})});
     const j=await r.json();
