@@ -359,6 +359,21 @@ async function cmdOportunidades(args) {
   console.log();
 }
 
+/**
+ * Quita los anuncios repetidos: misma dirección, precio y m² (el mismo piso publicado dos veces,
+ * con dos enlaces). Se queda el primero. Aprobado por Salvador el 26-12-2026; no toca las casas.
+ */
+function sinRepetidos(lista) {
+  const vistos = new Set();
+  return lista.filter((o) => {
+    if (!o.direccion) return true;
+    const clave = `${o.direccion}|${o.precio_pedido}|${o.m2}`;
+    if (vistos.has(clave)) return false;
+    vistos.add(clave);
+    return true;
+  });
+}
+
 /** Saca las oportunidades a JSON, con enlace al anuncio, para trabajarlas fuera. */
 /**
  * Filas del export para los anuncios de UNA ciudad. Los comparables (medianas por barrio)
@@ -491,6 +506,7 @@ async function cmdExportar(args) {
   if (al.status === 'ok') repartir(al.oportunidades);
   console.log(`${al.status === 'ok' ? C.v + '●' : C.a + '○'}${C.r} venta    ${'alertas por correo'.padEnd(20)} ${al.status === 'ok' ? al.nota : al.status + ': ' + al.nota}`);
 
+  for (const g of grupos) g.venta = sinRepetidos(g.venta);
   const filas = [];
   const resumen = [];
   for (const g of grupos) {
