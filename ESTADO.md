@@ -540,3 +540,13 @@ pasan el umbral. El prompt está guardado en `docs/PROMPTS.md`.
 - **Ahora:** botones «Todas» y uno por ciudad del barrido, con su número de anuncios. Cambian la lista, los barrios, los recuadros y el aviso de «muy barato». Sin ciudad elegida y con «Mayor diferencia», sale un anuncio de cada ciudad por turno.
 - **Prueba:** `08_App-Acceso/probar-scouting-pantalla.js` (navegador, datos inventados; fallaba antes del arreglo). Comprobado con datos reales en Vercel (ordenador y móvil) y en la app del servidor.
 - **Visto y sin tocar:** en móvil la pantalla es 8 px más ancha que la ventana (ya pasaba antes); Workspace tiene 14 barrios fijos, todos de Valencia (`src/avm.js`).
+
+## 27-12-2026 · Panel de Dirección y Workspace: elegir ciudad
+
+- **Pedido y aprobado por Salvador** (27-12, «Sí, constrúyelo»). Código en `933e054`.
+- **Panel de Dirección:** «Precio pedido por barrio (€/m²)» con botones Todas / Valencia / Madrid / Jávea. Al entrar, las ciudades juntas.
+- **Workspace → Valoración IA:** se elige ciudad y luego barrio; al entrar no hay ninguno elegido. Los comparables son anuncios reales del barrio, con enlace (antes eran inventados).
+- **De dónde sale el precio:** `08_App-Acceso/src/precios-barrio.js`, mediana de €/m² de lo que PIDEN los anuncios del último barrido, no de lo que se paga. Con menos de 5 anuncios con metros, el barrio no sale. Junta el mismo barrio escrito con y sin tildes. El 27-12: 19 barrios en Valencia, 22 en Madrid y 4 zonas en Jávea.
+- **Sin cambios:** la web pública, Compradores y las fichas de prueba siguen con los 14 barrios fijos de Valencia (`src/avm.js`).
+- **Comprobado:** 12 pruebas pasan (nueva: `probar-precios-barrio.js`); visto en Vercel y en el servidor, en ordenador y en móvil.
+- **Falta:** el botón «Generar informe» se sale unos píxeles de su tarjeta en el móvil (visto el 27-12, sin tocar).

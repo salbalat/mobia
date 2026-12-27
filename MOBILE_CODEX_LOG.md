@@ -53,3 +53,4 @@
 - 2026-12-21 · Claude (con el «sí» de Salvador) · ESTADO: excepción de Salvador para ver la app entera desde internet; pendiente de activar en el nodo mediterra.
 - 27-12-2026 · Scouting en Vercel: se publica solo tras el barrido de las 7:00 y queda de solo lectura (detalle en ESTADO.md).
 - 27-12-2026 · Scouting: botones para elegir ciudad y recuadros por ciudad (detalle en ESTADO.md).
+- 27-12-2026 · Panel de Dirección y Workspace: elegir ciudad, con precios por barrio del barrido (detalle en ESTADO.md).
