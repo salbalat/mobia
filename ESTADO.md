@@ -563,3 +563,15 @@ pasan el umbral. El prompt está guardado en `docs/PROMPTS.md`.
 - **Sin comprobar:** la publicación automática de las 7:00 con los dos ficheros nuevos (primera vez, 28-12).
 
 - **Vercel, sin campañas** (Salvador, 27-12: «Sí, quítalo»): en la copia de Vercel no salen «Pasar a campaña» (Radar) ni «＋ A campaña» (Scouting), y el servidor de allí se niega a guardarlo, porque esa copia no tiene base de datos y se perdía. En la app del servidor siguen los dos. La pantalla Campañas de Vercel no se ha tocado.
+
+## 27-12-2026 · Panel de Dirección solo con datos reales
+
+- **Pedido por Salvador** («arregla las cifras de ejemplo del Panel de Dirección») y aprobado en el cuadro («Sí, constrúyelo»).
+- **Comprobado antes:** los 16 leads, 16 inmuebles y 46 oportunidades de la base son los de `src/seed.js`; el ROI, el «4 min» y casi todo «Impacto» estaban escritos a mano en `api/index.js`.
+- **Ahora, arriba:** anuncios vigilados, particulares a quien llamar, compradores apuntados y campañas (el 27-12: 1.986, 31, 2 y 0). En Vercel solo las dos primeras: esa copia no guarda compradores ni campañas.
+- **Quitado de la pantalla, sin borrar datos:** ROI, Impacto de la automatización, Embudo de captación, Control del equipo comercial (con la ficha de cada agente y reasignar), Túnel de ventas, Mix de leads y el filtro por agente de la actividad. Las rutas `/api/agents-report`, `/api/pipeline` y `/api/agent/:id` siguen, sin pantalla que las use.
+- **Volverán** cuando haya leads y agentes reales (hoy falta `INMOVILLA_TOKEN`).
+- **Siguen con datos inventados, sin tocar:** Leads, Mi cartera y las demás pantallas que leen esos 16 leads e inmuebles.
+- **Comprobado:** 14 pruebas pasan (nueva: `probar-panel.js`); visto en Vercel y en el servidor, en ordenador y en móvil.
+- **Sin arreglar, ya pasaba antes:** en el móvil el menú de arriba del Panel se sale unos 490 px.
+- **Ojo al publicar:** `publicar-en-vercel.mjs` da el OK mirando el barrido y el Radar; si solo cambia una pantalla, puede decir OK unos segundos antes de que Vercel enseñe la nueva.
