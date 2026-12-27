@@ -71,20 +71,18 @@ async function autoRespond(db, lead) {
   return { reply, wa, contacto, resp_min };
 }
 
+/** Panel de Dirección: solo lo que sale del barrido y de lo apuntado en la app (27-12-2026). null = esta copia no lo guarda. */
 async function dashboard(db) {
-  const [opps, leads] = [await db.listOpportunities(), await db.listLeads()];
-  const hot = opps.filter((o) => o.score >= 75);
-  const pctResp = leads.length ? Math.round(leads.filter((l) => l.responded).length / leads.length * 100) : 0;
-  const captadas = opps.filter((o) => o.status === 'captada').length;
-  const tiers = { A: 0, B: 0, C: 0 }; leads.forEach((l) => (tiers[l.tier] = (tiers[l.tier] || 0) + 1));
-  const porBarrio = {}; opps.forEach((o) => (porBarrio[o.barrio] = (porBarrio[o.barrio] || 0) + 1));
+  const copia = almacenScouting.soloLectura();
+  const r = radar.listar();
   return {
     mode: MODE, backend: db.backend,
-    kpis: { captacionesMes: 14 + captadas, captacionesAntes: 8, tiempoRespuesta: '4 min', tiempoAntes: '3 h', horasAdmin: '10 h', horasAntes: '50 h', roi: '340%', payback: '2 meses', leadsHoy: leads.length, pctResp, oportunidadesActivas: opps.filter((o) => o.score >= 55).length, valorPotencial: hot.reduce((a, o) => a + (o.val || 0), 0) },
-    funnel: [['Detectadas por IA', opps.length * 9 + 6], ['Contactadas', Math.round(opps.length * 4)], ['Valoración hecha', Math.round(opps.length * 2.1)], ['Encargo firmado', 14 + captadas]],
-    tiers, barrios: [...BARRIOS].sort((a, b) => b.ppm - a.ppm), porBarrio: Object.entries(porBarrio).sort((a, b) => b[1] - a[1]),
-    impacto: [['Leads atendidos en <5 min', '30%', pctResp + '%'], ['Captaciones mensuales', '8', String(14 + captadas)], ['Tiempo de respuesta', '3 h', '4 min'], ['Horas de administración / mes', '50 h', '10 h'], ['CAC medio por lead', '345 €', '214 €']],
-    actividad: await db.listActivities(),
+    kpis: {
+      generado: r.generado || null, anuncios: scouting.listar({}).total ?? null, a_quien_llamar: r.data?.length ?? null,
+      compradores: copia || typeof db.listCompradores !== 'function' ? null : (await db.listCompradores()).length,
+      campanas: copia ? null : (await campanasMod.campanas().listarCampanas()).length,
+    },
+    actividad: (await db.listActivities(41)).filter((a) => a.type !== 'seed').slice(0, 40),
   };
 }
 
@@ -209,7 +207,7 @@ module.exports = async (req, res) => {
     if (!user) return send(res, 401, { error: 'No autenticado' });
     const isDir = user.role === 'direccion';
     // Scouting desde la nube de la UE (Vercel): se trae el último barrido antes de usarlo.
-    if (['scouting', 'captacion', 'seguridad', 'precios-barrio', 'valuation', 'radar'].includes(r[0])) { try { await scouting.refrescar(); } catch (e) { console.error('scouting nube', e.message); } }
+    if (['scouting', 'captacion', 'seguridad', 'precios-barrio', 'valuation', 'radar', 'dashboard'].includes(r[0])) { try { await scouting.refrescar(); } catch (e) { console.error('scouting nube', e.message); } }
 
     /* ---------- Resumen de captación de particulares (solo dirección; datos reales) ---------- */
     if (r[0] === 'captacion' && m === 'GET') {
