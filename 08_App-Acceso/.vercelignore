@@ -11,6 +11,8 @@ Iniciar-Plataforma.command
 # fichero la pantalla /scouting.html sale vacia en produccion.
 !data/oportunidades.json
 !data/ciudades.json
+!data/nuevos-actual.json
+!data/historial-actual.json
 servidor/
 probar-*.js
 .env*

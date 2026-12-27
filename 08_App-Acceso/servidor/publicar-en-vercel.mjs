@@ -23,7 +23,8 @@ const BARRIDOS = process.env.SCOUT_BARRIDOS_DIR || path.join(os.homedir(), 'scou
 const BASE = process.env.MIA_VERCEL_DIR || path.join(os.homedir(), 'datos', 'mobia-vercel');
 const PAQUETE = path.join(BASE, 'paquete');
 const URL_APP = 'https://mediterra-app.vercel.app';
-const FICHEROS = { 'oportunidades.json': 'actual.json', 'ciudades.json': 'ciudades.json' };
+const FICHEROS = { 'oportunidades.json': 'actual.json', 'ciudades.json': 'ciudades.json',
+  'nuevos-actual.json': 'nuevos-actual.json', 'historial-actual.json': 'historial-actual.json' }; // los motivos del Radar
 const arg = (a) => process.argv.includes(a);
 
 const leer = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
@@ -66,7 +67,7 @@ function renovarCodigo() {
 }
 
 /** Entra como una persona y mira que Vercel enseña este barrido. */
-async function verEnVercel(generado, n, nombres) {
+async function verEnVercel(generado, n, nombres, conMotivo) {
   const { clave } = await import(path.join(os.homedir(), '.config', 'claves', 'lib', 'claves.mjs'));
   const password = String(clave('propio/casasdelmediterraneo/vero_clave')).trim();
   const r = await fetch(URL_APP + '/api/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ username: 'vero', password }) });
@@ -75,9 +76,11 @@ async function verEnVercel(generado, n, nombres) {
   const ver = async (ruta) => (await fetch(URL_APP + ruta, { headers: { cookie } })).json();
   const s = await ver('/api/scouting');
   const c = await ver('/api/scouting/ciudades');
+  const radar = await ver('/api/radar');
   if (s.generado !== generado || s.total !== n) throw new Error(`subido, pero Vercel enseña ${s.total} anuncios de ${s.generado}`);
   const vistas = (c.ciudades || []).map((x) => x.castellano || x.nombre);
   if (vistas.join() !== nombres.join()) throw new Error('subido, pero Vercel enseña las ciudades ' + vistas.join(', '));
+  if (radar.data?.length !== conMotivo) throw new Error(`subido, pero el Radar de Vercel enseña ${radar.data?.length} particulares y aquí salen ${conMotivo}`);
 }
 
 async function main() {
@@ -99,14 +102,17 @@ async function main() {
     for (const [d, b] of Object.entries(previos)) if (b) fs.writeFileSync(enPaquete(d), b);
     throw new Error('Vercel no aceptó la subida: ' + String(e.stderr || e.message).trim().split('\n').slice(-2).join(' ').slice(0, 300));
   }
+  // El Radar de Vercel tiene que dar lo mismo que el código del paquete con los datos que se acaban de subir.
+  for (const [v, f] of [['SCOUTING_JSON', 'oportunidades.json'], ['SCOUTING_NUEVOS_JSON', 'nuevos-actual.json'], ['SCOUTING_HISTORIAL_JSON', 'historial-actual.json']]) process.env[v] = enPaquete(f);
+  const conMotivo = require(path.join(PAQUETE, 'src', 'radar.js')).listar().data.length;
   // Vercel tarda un poco en pasar a la versión nueva (visto el 27-12): se mira cada 10 s, hasta 3 minutos.
   for (const fin = Date.now() + 180000; ;) {
-    try { await verEnVercel(hoy.generado, n, nombres); break; } catch (e) {
+    try { await verEnVercel(hoy.generado, n, nombres, conMotivo); break; } catch (e) {
       if (Date.now() > fin) throw e;
       await new Promise((r) => setTimeout(r, 10000));
     }
   }
-  apuntar(true, 'Vercel enseña ' + resumen, { anuncios: n, generado: hoy.generado });
+  apuntar(true, `Vercel enseña ${resumen}; ${conMotivo} particulares en el Radar`, { anuncios: n, generado: hoy.generado });
 }
 
 main().catch((e) => {
