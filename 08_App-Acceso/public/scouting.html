@@ -95,6 +95,13 @@ button.acamp{font:inherit;font-size:12.5px;color:#fff;background:var(--teal);bor
 button.acamp:hover{background:#0577a1}
 .rep{font-size:11.5px;color:var(--muted);max-width:220px;text-align:right}.rep a{color:var(--teal)}
 .encamp{font-size:11.5px;color:var(--good);font-weight:500}
+.ciudbot{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px}
+.ciudbot .tit{font-family:var(--head);font-weight:600;font-size:14px;color:var(--navy);margin-right:4px}
+.ciudbot button{font-family:var(--head);font-weight:600;font-size:14px;color:var(--navy);background:#fff;border:1px solid var(--line);border-radius:22px;padding:0 18px;min-height:44px;cursor:pointer}
+.ciudbot button:hover{border-color:var(--teal)}
+.ciudbot button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.ciudbot button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.ciudbot small{font-weight:400;font-size:12.5px;margin-left:4px}
 .ciud{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 14px}
 .ciud .fila{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .ciud .tit{font-family:var(--head);font-weight:600;font-size:13px;color:var(--navy);margin-right:4px}
@@ -149,6 +156,8 @@ button.acamp:hover{background:#0577a1}
       </div>
       <div class="date"><span id="estado"></span><br><span id="cuando"></span></div>
     </div>
+
+    <div class="ciudbot" id="ciudBotones" role="group" aria-label="Ver los anuncios de" style="display:none"></div>
 
     <div class="ciud" id="ciud" style="display:none">
       <div class="fila">
@@ -246,19 +255,29 @@ function tags(o){
   return t.map(([k,x]) => '<span class="tag ' + k + '">' + x + '</span>').join('');
 }
 
+const deAnunciante = o => filtroAn === 'todos' || (filtroAn === 'particular' ? o.anunciante === 'particular' : o.anunciante !== 'particular');
+const deSitio = o => (!ciudad || ciudadDe(o) === ciudad) && (!provincia || provinciaDe(ciudadDe(o)) === provincia);
+// Sin ciudad elegida, un anuncio de cada ciudad por turno: si no, la de mayores diferencias (Valencia) tapa a las demás.
+function mezclar(v){
+  const g = new Map();
+  for (const o of v) { const c = ciudadDe(o); if (!g.has(c)) g.set(c, []); g.get(c).push(o); }
+  const colas = [...g.values()], out = [];
+  for (let i = 0; out.length < v.length; i++) for (const q of colas) if (q[i]) out.push(q[i]);
+  return out;
+}
+
 function pinta(){
-  let v = D.data.filter(o => (filtro === 'todas' || o.clase === filtro) && (!zona || o.zona === zona) && (!ciudad || ciudadDe(o) === ciudad)
-    && (!provincia || provinciaDe(ciudadDe(o)) === provincia)
-    && (filtroAn === 'todos' || (filtroAn === 'particular' ? o.anunciante === 'particular' : o.anunciante !== 'particular'))
+  let v = D.data.filter(o => (filtro === 'todas' || o.clase === filtro) && (!zona || o.zona === zona) && deSitio(o) && deAnunciante(o)
     && (!soloNuevos || NUEVOS.has(o.url))
     && (!soloBajan || (HIST[o.url] && HIST[o.url].cambio_eur < 0))
     && (!sinRepetidos || !OCULTOS.has(o.url)));
   v.sort((a,b) => orden === 'ahorro' ? b.ahorro_eur - a.ahorro_eur
     : orden === 'precio' ? a.precio_pedido - b.precio_pedido
     : (b.diferencia_pct ?? -999) - (a.diferencia_pct ?? -999));
+  if (!ciudad && orden === 'dif') v = mezclar(v);
   // Viendo «Todos», los particulares van primero: son los captables.
   if (filtroAn === 'todos') v.sort((a,b) => (b.anunciante === 'particular') - (a.anunciante === 'particular'));
-  const nPart = D.data.filter(o => o.anunciante === 'particular').length;
+  const nPart = D.data.filter(o => deSitio(o) && o.anunciante === 'particular').length;
   const nota = document.getElementById('notaModo');
   if (nota) nota.textContent = D.modo === 'todos'
     ? 'Radar completo: están todos los anuncios del barrido, también los que piden precio de mercado o más. A los de barrios sin comparables suficientes no se les pone precio de mercado.'
@@ -455,7 +474,8 @@ async function iniciarBarrido(user){
     + ' Rastreado en ' + (portales.length > 1 ? portales.slice(0, -1).join(', ') + ' y ' + portales.at(-1) : portales[0]) + '.';
 
   // Los KPIs siguen al filtro de anunciante: con «Particulares» (por defecto) cuentan solo particulares.
-  const kpiBase = D.data.filter(o => filtroAn === 'todos' || (filtroAn === 'particular' ? o.anunciante === 'particular' : o.anunciante !== 'particular'));
+  // Y a la ciudad elegida.
+  const enSitio = D.data.filter(deSitio), kpiBase = enSitio.filter(deAnunciante);
   const ahorro = kpiBase.reduce((a,o) => a + (o.ahorro_eur||0), 0);
   const nPartTotal = D.data.filter(o => o.anunciante==='particular').length;
   const nOport = kpiBase.filter(o => o.clase === 'oportunidad').length;
@@ -464,20 +484,65 @@ async function iniciarBarrido(user){
     : cs.length > 1 ? { nombre: 'ciudad', mediana_m2: null, varias: true }
     : { nombre: (cs[0] && cs[0].nombre) || 'ciudad', mediana_m2: D.mediana_m2 };
   document.getElementById('kpis').innerHTML = `
-    <div class="kpi"><div class="lab">${filtroAn==='particular'?'Particulares':filtroAn==='agencia'?'De agencia':'Total'}</div><div class="val">${kpiBase.length}</div><div class="delta">de ${D.universo} anuncios revisados</div></div>
+    <div class="kpi"><div class="lab">${filtroAn==='particular'?'Particulares':filtroAn==='agencia'?'De agencia':'Total'}</div><div class="val">${kpiBase.length}</div><div class="delta">de ${ciudad || provincia ? enSitio.length : D.universo} anuncios revisados</div></div>
     <div class="kpi"><div class="lab">Bajo mercado</div><div class="val">${kpiBase.filter(o=>o.diferencia_pct!=null && o.diferencia_pct>=7).length}</div><div class="delta">con comparables de su zona</div></div>
     <div class="kpi"><div class="lab">Diferencia total</div><div class="val">${Math.round(ahorro/1000).toLocaleString('es-ES')}k €</div><div class="delta">frente al mercado de cada zona</div></div>
     <div class="kpi"><div class="lab">Mediana ${esc(medC.nombre || 'ciudad')}</div><div class="val">${medC.mediana_m2 == null ? '—' : medC.mediana_m2.toLocaleString('es-ES')}</div><div class="delta">${medC.varias ? 'elige una ciudad para ver la suya' : '€/m²' + (D.prima_reformado ? ' · prima reformado ×' + D.prima_reformado : '')}</div></div>`;
+    const rojas = document.getElementById('nRojas');
+    if (rojas) rojas.textContent = enSitio.filter(o => o.clase === 'revisar_ya').length;
+    pintaBotones();
   };
-  window.pintaKpis();
+  const sel = document.getElementById('zona');
+  const selP = document.getElementById('provincia');
+  const selC = document.getElementById('ciudad');
+  const provincias = [...new Set((D.ciudades || []).map(c => c.provincia_castellano || c.provincia).filter(Boolean))].sort();
+  const nombresC = [...new Set([...(D.ciudades || []).map(c => c.nombre), ...D.data.map(ciudadDe)])];
+  // Primero provincia, luego ciudad y zona: cada lista sale solo de lo que queda elegido arriba.
+  const pintaCiudades = () => {
+    const cs = nombresC.filter(c => !provincia || provinciaDe(c) === provincia);
+    selC.innerHTML = '<option value="">Todas las ciudades</option>' + cs.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
+    if (!cs.includes(ciudad)) ciudad = ''; selC.value = ciudad;
+  };
+  const pintaZonas = () => {
+    const zs = [...new Set(D.data.filter(o => (!ciudad || ciudadDe(o) === ciudad) && (!provincia || provinciaDe(ciudadDe(o)) === provincia)).map(o => o.zona).filter(Boolean))].sort();
+    sel.innerHTML = '<option value="">Todas las zonas</option>' + zs.map(z => `<option value="${esc(z)}">${esc(cap(z))}</option>`).join('');
+    if (!zs.includes(zona)) zona = ''; sel.value = zona;
+  };
+  if (provincias.length > 1) {
+    selP.style.display = '';
+    selP.innerHTML += provincias.map(p => `<option value="${esc(p)}">${esc(p)}</option>`).join('');
+    selP.addEventListener('change', e => { provincia = e.target.value; ciudad = ''; pintaCiudades(); pintaZonas(); window.pintaKpis(); pinta(); });
+  }
+  pintaCiudades();
+  pintaZonas();
+  if (nombresC.length > 1) {
+    selC.style.display = '';
+    selC.addEventListener('change', e => { ciudad = e.target.value; pintaZonas(); window.pintaKpis(); pinta(); });
+  }
+  // Botones de ciudad: uno por ciudad del barrido, con los anuncios que hay de ella para el anunciante elegido.
+  const botones = document.getElementById('ciudBotones');
+  function pintaBotones() {
+    if (nombresC.length < 2) return;
+    const cuenta = c => D.data.filter(o => deAnunciante(o) && (!c || ciudadDe(o) === c)).length;
+    botones.style.display = '';
+    botones.innerHTML = '<span class="tit">Ver anuncios de</span>' + ['', ...nombresC].map(c =>
+      `<button type="button" data-ciudad="${esc(c)}" aria-pressed="${c === ciudad && !(provincia && !c)}">${esc(c || 'Todas')} <small>${cuenta(c)}</small></button>`).join('');
+  }
+  botones.addEventListener('click', e => {
+    const b = e.target.closest('[data-ciudad]'); if (!b) return;
+    ciudad = b.dataset.ciudad;
+    if (!ciudad || (provincia && provinciaDe(ciudad) !== provincia)) { provincia = ''; selP.value = ''; }
+    pintaCiudades(); pintaZonas(); window.pintaKpis(); pinta();
+    botones.querySelector(`[aria-pressed="true"]`)?.focus();
+  });
 
-  const nRojas = D.data.filter(o => o.clase === 'revisar_ya').length;
   document.getElementById('avisos').innerHTML =
     (D.caducado ? '<div class="nota warn"><span>⚠</span><span><b>Datos de hace ' + D.antiguedad_dias +
       ' días.</b> Vuelve a lanzar el rastreo antes de llamar a nadie: los anuncios cambian.</span></div>' : '') +
     '<div class="nota"><span>⚠</span><span><b>Lo muy barato casi siempre tiene motivo.</b> ' +
-    nRojas + ' de estos inmuebles bajan más del 25 % de su zona y van marcados en rojo: ' +
+    '<span id="nRojas"></span> de estos inmuebles bajan más del 25 % de su zona y van marcados en rojo: ' +
     'antes de llamar hay que comprobar cargas, ocupación, nuda propiedad y estado real.</span></div>';
+  window.pintaKpis();
 
   try { EN_CAMP = await (await fetch('/api/scouting/en-campanas')).json(); } catch {}
   try {
@@ -515,34 +580,6 @@ async function iniciarBarrido(user){
         : '<div class="nota info"><span>🔔</span><span>' + (N.nota || 'Sin particulares nuevos respecto al barrido anterior.') + '</span></div>');
     }
   } catch {}
-
-  const sel = document.getElementById('zona');
-  const selP = document.getElementById('provincia');
-  const selC = document.getElementById('ciudad');
-  const provincias = [...new Set((D.ciudades || []).map(c => c.provincia_castellano || c.provincia).filter(Boolean))].sort();
-  const nombresC = [...new Set([...(D.ciudades || []).map(c => c.nombre), ...D.data.map(ciudadDe)])];
-  // Primero provincia, luego ciudad y zona: cada lista sale solo de lo que queda elegido arriba.
-  const pintaCiudades = () => {
-    const cs = nombresC.filter(c => !provincia || provinciaDe(c) === provincia);
-    selC.innerHTML = '<option value="">Todas las ciudades</option>' + cs.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
-    if (!cs.includes(ciudad)) ciudad = ''; selC.value = ciudad;
-  };
-  const pintaZonas = () => {
-    const zs = [...new Set(D.data.filter(o => (!ciudad || ciudadDe(o) === ciudad) && (!provincia || provinciaDe(ciudadDe(o)) === provincia)).map(o => o.zona).filter(Boolean))].sort();
-    sel.innerHTML = '<option value="">Todas las zonas</option>' + zs.map(z => `<option value="${esc(z)}">${esc(cap(z))}</option>`).join('');
-    if (!zs.includes(zona)) zona = ''; sel.value = zona;
-  };
-  if (provincias.length > 1) {
-    selP.style.display = '';
-    selP.innerHTML += provincias.map(p => `<option value="${esc(p)}">${esc(p)}</option>`).join('');
-    selP.addEventListener('change', e => { provincia = e.target.value; ciudad = ''; pintaCiudades(); pintaZonas(); window.pintaKpis(); pinta(); });
-  }
-  pintaCiudades();
-  pintaZonas();
-  if (nombresC.length > 1) {
-    selC.style.display = '';
-    selC.addEventListener('change', e => { ciudad = e.target.value; pintaZonas(); window.pintaKpis(); pinta(); });
-  }
 
   document.getElementById('pie').innerHTML = D.aviso +
     ' Mínimo 3 comparables por barrio; sin muestra suficiente el inmueble no se evalúa. ' +
