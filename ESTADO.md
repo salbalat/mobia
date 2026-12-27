@@ -523,3 +523,13 @@ pasan el umbral. El prompt está guardado en `docs/PROMPTS.md`.
 - **Copia nocturna de Mobia:** `mobia-copia.timer` a las 03:50, script `08_App-Acceso/servidor/copia-mobia.py`. Solo local: no sube nada a Dropbox. La copia de Casas sigue igual (y sí sube a Dropbox, cifrada).
 - **Cambio hecho (21-12-2026, con tu OK):** el servicio `mediterra` usa `~/datos/mobia/mobia.db`. Antes de escribirla, la línea de `~/.config/systemd/user/mediterra.service` era la base de Casas; copia de la unidad anterior: `mediterra.service.antes-21-12-2026` (en la misma carpeta). Comprobado tras reiniciar: `/api/health` ok, `/`, `/login.html` y `/scouting.html` 200; el proceso lee la base de Mobia; la base de Casas no cambió (mismo sha256 antes y después).
 - **Desde ahora, Mobia y Casas tienen datos distintos:** lo que se escriba en Mobia no llega a Casas, y al revés. La base de Casas queda como estaba a las 15:17.
+
+## 27-12-2026 — Scouting en Vercel se publica solo cada mañana (hecho, con el OK de Salvador)
+
+- **Qué:** cuando `scouting-diario.service` acaba bien, `scouting-vercel.service` ejecuta `08_App-Acceso/servidor/publicar-en-vercel.mjs`: comprueba el barrido, lo sube a https://mediterra-app.vercel.app y entra con el usuario `vero` para ver que enseña el de hoy.
+- **No publica** si el barrido no es de hoy, falta alguna ciudad o trae menos de la mitad de anuncios que el publicado: Vercel se queda con lo anterior. Resultado: `~/datos/mobia-vercel/ultimo.json`.
+- **El código de Vercel** es el del paquete `~/datos/mobia-vercel/paquete`. Un cambio en la app NO sale solo: hay que confirmarlo en git y lanzar `node servidor/publicar-en-vercel.mjs --codigo`.
+- **Vercel es de solo lectura en Scouting** (`MIA_COPIA_LECTURA` en `vercel.json`): sin «Rastrear ahora» ni elegir ciudades. Las `MIA_NUBE_*` se quitaron de Vercel el 26-12: la nube no respondía y no dejaba entrar. El resto de la app en Vercel va con datos de demostración en memoria.
+- **Comprobado el 27-12:** 1.986 anuncios, Madrid 768 (150 de particulares), mediana 6.282 €/m², en pantalla de ordenador y móvil. Sin comprobar: el encadenado real a las 7:00 (primera vez, el 28-12).
+- **Para apagarlo:** quitar `~/.config/systemd/user/scouting-diario.service.d/vercel.conf` y `systemctl --user daemon-reload`.
+- **Pendiente:** los recuadros de arriba de Scouting suman todas las ciudades aunque se elija una (solo cambia la mediana).

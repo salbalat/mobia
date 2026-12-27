@@ -99,7 +99,13 @@ async function main() {
     for (const [d, b] of Object.entries(previos)) if (b) fs.writeFileSync(enPaquete(d), b);
     throw new Error('Vercel no aceptó la subida: ' + String(e.stderr || e.message).trim().split('\n').slice(-2).join(' ').slice(0, 300));
   }
-  await verEnVercel(hoy.generado, n, nombres);
+  // Vercel tarda un poco en pasar a la versión nueva (visto el 27-12): se mira cada 10 s, hasta 3 minutos.
+  for (const fin = Date.now() + 180000; ;) {
+    try { await verEnVercel(hoy.generado, n, nombres); break; } catch (e) {
+      if (Date.now() > fin) throw e;
+      await new Promise((r) => setTimeout(r, 10000));
+    }
+  }
   apuntar(true, 'Vercel enseña ' + resumen, { anuncios: n, generado: hoy.generado });
 }
 
