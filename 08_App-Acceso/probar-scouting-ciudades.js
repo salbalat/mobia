@@ -95,6 +95,14 @@ app.listen(0, '127.0.0.1', async () => {
   ok(await vig.vuelta({ lanzar: () => {} }) === 'lanzado', 'y el servidor la ve allí');
   for (const k of ['MIA_NUBE_URL', 'MIA_NUBE_KEY', 'MIA_NUBE_TOKEN']) delete process.env[k];
 
+  // ---- Copia de Vercel sin nube (27-12): solo enseña; ni guarda ciudades ni pide barridos ----
+  ok((await dirc('/scouting/ciudades')).body.solo_lectura === false, 'en el servidor no es de solo lectura');
+  process.env.MIA_COPIA_LECTURA = '1';
+  ok((await dirc('/scouting/ciudades')).body.solo_lectura === true && (await dirc('/scouting/barrido')).body.solo_lectura === true, 'copia de Vercel: avisa de que solo enseña');
+  ok((await dirc('/scouting/ciudades', { method: 'PUT', body: { ciudades: ['41091'] } })).status === 409, 'copia de Vercel: no guarda ciudades');
+  ok((await dirc('/scouting/barrido', { method: 'POST' })).status === 409, 'copia de Vercel: no pide barridos');
+  delete process.env.MIA_COPIA_LECTURA;
+
   app.close(); fs.rmSync(dir, { recursive: true, force: true });
   console.log(process.exitCode ? '\nHAY FALLOS' : '\nTODO OK');
   process.exit(process.exitCode || 0);

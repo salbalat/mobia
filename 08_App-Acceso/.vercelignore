@@ -1,4 +1,4 @@
-data/
+data/*
 *.db
 *.db-wal
 *.db-shm
@@ -10,3 +10,7 @@ Iniciar-Plataforma.command
 # El rastreo de scouting SI se despliega: lo lee src/scouting.js y sin el
 # fichero la pantalla /scouting.html sale vacia en produccion.
 !data/oportunidades.json
+!data/ciudades.json
+servidor/
+probar-*.js
+.env*

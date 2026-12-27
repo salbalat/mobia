@@ -17,7 +17,9 @@ const path = require('node:path');
 const COL = 'scouting';
 const DIR = () => process.env.SCOUT_BARRIDOS_DIR || path.join(os.homedir(), 'scouting-barridos');
 const FICHEROS = {
-  ciudades: () => process.env.SCOUT_CIUDADES_JSON || path.join(DIR(), 'ciudades.json'),
+  // En la copia de Vercel va dentro del paquete (la pone servidor/publicar-en-vercel.mjs).
+  ciudades: () => process.env.SCOUT_CIUDADES_JSON
+    || (soloLectura() ? path.join(__dirname, '..', 'data', 'ciudades.json') : path.join(DIR(), 'ciudades.json')),
   peticion: () => process.env.SCOUT_PETICION_JSON || path.join(DIR(), 'peticion.json'),
   estado: () => process.env.SCOUT_ESTADO_JSON || path.join(DIR(), 'estado-barrido.json'),
   actual: () => process.env.SCOUTING_JSON || path.join(DIR(), 'actual.json'),
@@ -31,6 +33,8 @@ function nube() {
   try { return require('../api/_nube')._internals; } catch { return null; }
 }
 const backend = () => (nube() ? 'nube-ue' : 'ficheros');
+/** Copia de Vercel sin nube: enseña el barrido publicado; ni elige ciudades ni pide barridos (vercel.json). */
+const soloLectura = () => process.env.MIA_COPIA_LECTURA === '1' && !nube();
 
 async function leer(nombre) {
   const n = nube();
@@ -54,4 +58,4 @@ async function guardar(nombre, valor) {
   return valor;
 }
 
-module.exports = { leer, guardar, backend, FICHEROS, DIR };
+module.exports = { leer, guardar, backend, soloLectura, FICHEROS, DIR };

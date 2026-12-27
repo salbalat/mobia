@@ -323,7 +323,7 @@ async function iniciarCiudades(user){
   let E;
   try { const r = await fetch('/api/scouting/ciudades'); if (!r.ok) return; E = await r.json(); } catch { return; }
   caja.style.display = '';
-  const puede = user.role === 'direccion';
+  const puede = user.role === 'direccion' && !E.solo_lectura;   // la copia de Vercel solo enseña
   let elegidas = E.ciudades.slice(), guardadas = E.ciudades.map(c => c.ine).join(',');
   const enBarrido = new Set(((E.barrido && E.barrido.ciudades) || []).map(c => c.nombre));
   const nombre = c => c.castellano || c.nombre;
@@ -332,8 +332,8 @@ async function iniciarCiudades(user){
   if (puede) { document.getElementById('ciudBusca').style.display = ''; btn.style.display = ''; }
   const notaBase = () => {
     const faltan = elegidas.filter(c => !enBarrido.has(nombre(c))).map(nombre);
-    return (faltan.length ? '🕖 ' + faltan.join(', ') + (faltan.length === 1 ? ' entrará' : ' entrarán') + ' en el próximo barrido (a las 7:00, o ya con «Rastrear ahora»). ' : '')
-      + (puede ? `Hasta ${E.max} ciudades; cada una alarga el barrido unos 10 minutos.` : 'Las elige dirección.');
+    return (faltan.length ? '🕖 ' + faltan.join(', ') + (faltan.length === 1 ? ' entrará' : ' entrarán') + ' en el próximo barrido (a las 7:00' + (E.solo_lectura ? '' : ', o ya con «Rastrear ahora»') + '). ' : '')
+      + (puede ? `Hasta ${E.max} ciudades; cada una alarga el barrido unos 10 minutos.` : E.solo_lectura ? 'Se eligen en la app del servidor. Aquí se ve el barrido de cada mañana.' : 'Las elige dirección.');
   };
   const pintaC = () => {
     chips.innerHTML = elegidas.map(c => `<span class="cc" title="${esc(c.provincia_castellano || c.provincia)}${c.capital ? ' · capital' : ''}">${esc(nombre(c))}${enBarrido.has(nombre(c)) ? '' : ' <small>· pendiente</small>'}${puede && elegidas.length > 1 ? ` <button data-q="${c.ine}" aria-label="Quitar ${esc(nombre(c))}">✕</button>` : ''}</span>`).join('');
@@ -390,7 +390,7 @@ async function iniciarBarrido(user){
   const btn = document.getElementById('barrerAhora'), nota = document.getElementById('barridoNota');
   const hora = iso => new Date(iso).toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
   const dia = iso => { const d = new Date(iso), h = new Date(); return d.toDateString() === h.toDateString() ? 'hoy' : d.toLocaleDateString('es-ES', { day: 'numeric', month: 'short' }); };
-  let t = null, estabaActivo = false;
+  let t = null, estabaActivo = false, soloLectura = false;
   const pinta = e => {
     const activo = e.pendiente || e.en_marcha;
     btn.disabled = activo;
@@ -403,8 +403,7 @@ async function iniciarBarrido(user){
     estabaActivo = activo;
     clearTimeout(t); if (activo) t = setTimeout(mirar, 20000);
   };
-  const mirar = async () => { try { const r = await fetch('/api/scouting/barrido'); if (r.ok) pinta(await r.json()); } catch {} };
-  if (user.role === 'direccion') btn.style.display = '';
+  const mirar = async () => { try { const r = await fetch('/api/scouting/barrido'); if (r.ok) { const e = await r.json(); soloLectura = !!e.solo_lectura; if (!soloLectura) pinta(e); } } catch {} };
   btn.addEventListener('click', async () => {
     btn.disabled = true;
     try {
@@ -414,7 +413,7 @@ async function iniciarBarrido(user){
       pinta(j);
     } catch { nota.textContent = '⚠ No se pudo pedir el barrido (sin conexión).'; btn.disabled = false; }
   });
-  mirar();
+  mirar().finally(() => { if (user.role === 'direccion' && !soloLectura) btn.style.display = ''; });
 }
 
 (async () => {

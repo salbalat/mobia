@@ -1,0 +1,12 @@
+[Unit]
+Description=Mobia - publica en Vercel el barrido de Scouting de esta mañana
+After=network-online.target
+
+[Service]
+Type=oneshot
+# 27-12-2026, OK de Salvador. Lo lanza scouting-diario.service al acabar bien (scouting-diario-vercel.conf).
+WorkingDirectory=%h/HomeAI-Consolidado/core/proyectos/Mobia/08_App-Acceso
+Environment=PATH=%h/.local/bin:/usr/local/bin:/usr/bin:/bin
+ExecStart=%h/.local/bin/node servidor/publicar-en-vercel.mjs
+TimeoutStartSec=15min
+UMask=0077

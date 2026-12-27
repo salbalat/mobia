@@ -266,7 +266,10 @@ module.exports = async (req, res) => {
       /* Ciudades del barrido (18-12-2026): cualquier municipio de España. Elegirlas solo cambia
          qué rastrea el barrido de la mañana en el servidor; desde aquí no se rastrea nada. */
       if (r[1] === 'municipios' && m === 'GET') return send(res, 200, { data: municipios.buscar(url.searchParams.get('q') || '') });
-      if (r[1] === 'ciudades' && m === 'GET') return send(res, 200, { ...(await municipios.elegidasCompartidas()), barrido: scouting.ciudadesDelBarrido() });
+      if (r[1] === 'ciudades' && m === 'GET') return send(res, 200, { ...(await municipios.elegidasCompartidas()), barrido: scouting.ciudadesDelBarrido(), solo_lectura: almacenScouting.soloLectura() });
+      if (almacenScouting.soloLectura() && m !== 'GET' && ['ciudades', 'barrido'].includes(r[1])) {
+        return send(res, 409, { error: 'Esto se hace en la app del servidor: esta copia solo enseña el último barrido.' });
+      }
       if (r[1] === 'ciudades' && m === 'PUT') {
         if (user.role !== 'direccion') return send(res, 403, { error: 'Solo dirección puede cambiar las ciudades del barrido.' });
         try {
@@ -279,7 +282,7 @@ module.exports = async (req, res) => {
       /* Rastrear ahora (18-12-2026, Salvador: «en cualquier momento»). La app solo DEJA LA PETICIÓN;
          el servidor la recoge en unos minutos (10_SuperAgente-Scouting/vigilar-peticiones.js), barre al
          ritmo de siempre y sube el resultado. Aquí no se rastrea nada. */
-      if (r[1] === 'barrido' && m === 'GET') return send(res, 200, await estadoBarrido());
+      if (r[1] === 'barrido' && m === 'GET') return send(res, 200, { ...(await estadoBarrido()), solo_lectura: almacenScouting.soloLectura() });
       if (r[1] === 'barrido' && m === 'POST') {
         if (user.role !== 'direccion') return send(res, 403, { error: 'Solo dirección puede lanzar un barrido.' });
         const e = await estadoBarrido();
