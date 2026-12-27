@@ -54,4 +54,4 @@ function barrio(ciudad, nombre, m2, cuantos = 4) {
   return { ppm: b.ppm, n: b.n, comparables };
 }
 
-module.exports = { resumen, barrio, MINIMO };
+module.exports = { resumen, barrio, nombrar, MINIMO };

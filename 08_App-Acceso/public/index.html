@@ -113,6 +113,13 @@ td{padding:10px;border-bottom:1px solid var(--line)}tr:hover td{background:var(-
 .migas .volver{all:unset;cursor:pointer;color:var(--teal);font-weight:600;padding:4px 8px;border-radius:7px}.migas .volver:hover{background:rgba(0,0,0,.05)}
 #subMarco{display:block;width:100%;height:calc(100vh - 47px);border:0}
 @media(max-width:880px){.app{grid-template-columns:1fr}.side{position:static;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center}.side .spacer{display:none}.nav{flex-direction:row;flex-wrap:wrap}.kpis{grid-template-columns:repeat(2,1fr)}.form{grid-template-columns:1fr}}
+#view-radar .chip{display:inline-flex;align-items:center;min-height:42px;padding:0 16px;font-size:13.5px;font-weight:600;color:var(--navy)}
+#view-radar .chip[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+#view-radar .chip:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+#view-radar .opp{grid-template-columns:1fr auto 170px;cursor:default}
+#view-radar .acc{display:grid;gap:8px}#view-radar .acc .cdesc{margin:0}
+#view-radar .acc .btn{display:flex;align-items:center;justify-content:center;min-height:44px;box-sizing:border-box;margin:0;text-decoration:none}
+@media(max-width:700px){#view-radar .opp{grid-template-columns:1fr auto}#view-radar .acc{grid-column:1/-1;grid-template-columns:1fr 1fr;align-items:center}}
 </style>
 </head>
 <body>
@@ -143,14 +150,11 @@ td{padding:10px;border-bottom:1px solid var(--line)}tr:hover td{background:var(-
 
   <main class="main">
     <section id="view-radar">
-      <div class="top"><div><h1>Radar de captación</h1><div class="sub">Propietarios con alta probabilidad de vender — antes de que salgan a portales</div></div>
-        <div class="date"><span class="pill live"><span class="dot"></span><span id="modePill">IA activa</span></span><br><span id="today"></span></div></div>
-      <div id="avisoDatos" class="note" role="status" style="display:none;text-align:left;border:1px solid var(--line);border-radius:9px;margin:0 0 12px"><b>Datos de prueba.</b> Los propietarios y las cifras de esta pantalla son simulados, no clientes reales.</div>
-      <div class="kpis" id="kpis"></div>
-      <div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><h2>Oportunidades priorizadas</h2><button class="btn sm" id="addOpp">+ Añadir oportunidad</button></div>
-        <div class="cdesc">Ordenadas por Índice de Captación. Haz clic en una para ver la valoración, las señales y el guion de contacto.</div>
-        <div class="filters" id="filters"></div><div id="opplist">Cargando…</div>
-        <div class="legend"><span><i class="sw" style="background:#3a8f5b"></i>Índice alto (≥75) · contactar hoy</span><span><i class="sw" style="background:#c98a2b"></i>Medio (55–74)</span><span><i class="sw" style="background:#8aa5b4"></i>Bajo (&lt;55)</span></div>
+      <div class="top"><div><h1>Radar de captación</h1><div class="sub">Particulares que anuncian su casa y tienen un motivo para llamarles hoy</div></div>
+        <div class="date"><span id="today"></span></div></div>
+      <div class="card"><h2>A quién llamar</h2>
+        <div class="cdesc" id="radarNota"></div>
+        <div class="filters" id="filters" role="group" aria-label="Ciudad"></div><div id="opplist">Cargando…</div>
       </div>
     </section>
 
@@ -239,108 +243,48 @@ const $=s=>document.querySelector(s);
 const api=(p,o)=>fetch('/api'+p,o).then(r=>r.json());
 const eur=n=>'€'+Math.round(n).toLocaleString('es-ES');
 const eurk=n=>'€'+Math.round(n/1000).toLocaleString('es-ES')+'k';
-const scoreColor=s=>s>=75?'#3a8f5b':s>=55?'#c98a2b':'#8aa5b4';
 const tierColor=t=>t==='A'?'#bb4d3e':t==='B'?'#0b78a8':'#66808f';
 function toast(msg){const t=$('#toast');t.innerHTML='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7fd3a0" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>'+msg;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),3000)}
 function kpiCard(lab,val,delta,cls){return `<div class="kpi"><div class="lab">${lab}</div><div class="val">${val}</div><div class="delta ${cls||'up'}">${delta||''}</div></div>`}
 function closeDrawer(){$('#drawer').classList.remove('show');$('#scrim').classList.remove('show')}
 
-let BARRIOS=[],curFilter='Todos',oppsCache=[],AGENTS=[];
+let BARRIOS=[],AGENTS=[];
 const agentName=id=>{const a=AGENTS.find(x=>x.id===id);return a?a.name:'Sin asignar'};
 const agentOptions=sel=>AGENTS.map(a=>`<option value="${a.id}" ${a.id===sel?'selected':''}>${a.name}</option>`).join('');
 
-/* ---------- RADAR ---------- */
+/* ---------- RADAR ----------
+   Particulares reales del último barrido con algún motivo para llamarles (src/radar.js). */
+let RADAR=null,radarCiudad='',EN_CAMP={};
 async function loadRadar(){
-  const d=await api('/dashboard');
-  $('#modePill').textContent=d.mode==='inmovilla'?'Inmovilla conectado':'IA activa';
-  $('#modeNote').textContent='modo '+d.mode;
-  $('#avisoDatos').style.display=d.mode==='simulado'?'':'none';
-  const k=d.kpis;
-  $('#kpis').innerHTML=[
-    kpiCard('Oportunidades activas',k.oportunidadesActivas,'▲ captación pre-mercado'),
-    kpiCard('Para contactar hoy',oppsCache.filter(o=>o.score>=75).length||'—','Índice ≥ 75'),
-    kpiCard('Captaciones / mes',k.captacionesMes,'▲ desde '+k.captacionesAntes+' sin IA'),
-    kpiCard('Valor potencial',eurk(k.valorPotencial),'cartera captable'),
-  ].join('');
-  renderFilters();renderOpps();
+  [RADAR,EN_CAMP]=await Promise.all([api('/radar').catch(()=>null),api('/scouting/en-campanas').catch(()=>({}))]);
+  pintaRadar();
 }
-function renderFilters(){
-  const used=[...new Set(oppsCache.map(o=>o.barrio))];
-  const fs=['Todos',...BARRIOS.map(b=>b.name).filter(n=>used.includes(n))].slice(0,9);
-  $('#filters').innerHTML=`<div class="search"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#66808f" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg><input id="q" placeholder="Buscar propietario o calle…" aria-label="Buscar propietario o calle"></div>`+
-    fs.map(f=>`<button class="chip ${f===curFilter?'on':''}" data-f="${f}">${f}</button>`).join('');
-  $('#filters').querySelectorAll('.chip').forEach(c=>c.onclick=()=>{curFilter=c.dataset.f;renderFilters();fetchOpps()});
-  $('#q').oninput=()=>{clearTimeout(window._qt);window._qt=setTimeout(fetchOpps,180)};
+function pintaRadar(){
+  if(!RADAR||RADAR.status!=='ok'){$('#radarNota').textContent='';$('#filters').innerHTML='';$('#opplist').innerHTML=`<div class="cdesc">${escH(RADAR&&RADAR.nota||'No se ha podido leer el barrido.')}</div>`;return}
+  const de=c=>RADAR.data.filter(o=>!c||o.ciudad===c),n=RADAR.data.length;
+  $('#radarNota').textContent=`${n} de los ${RADAR.particulares} particulares del barrido del ${new Date(RADAR.generado).toLocaleDateString('es-ES',{day:'numeric',month:'long'})}. Los anuncios no traen teléfono: se contacta desde el portal.`;
+  $('#filters').innerHTML=['',...RADAR.ciudades].map(c=>`<button type="button" class="chip" data-f="${escH(c)}" aria-pressed="${c===radarCiudad}">${escH(c||'Todas')} (${de(c).length})</button>`).join('');
+  $('#opplist').innerHTML=de(radarCiudad).map(o=>`
+    <div class="opp">
+      <div><div class="nm">${escH(o.barrio?(o.barrio.startsWith(o.ciudad)?o.barrio:o.barrio+', '+o.ciudad):o.ciudad+', barrio sin indicar')}</div>
+        <div class="meta">${[o.direccion,o.m2&&o.m2+' m²',o.habitaciones&&o.habitaciones+' hab',o.portal,o.tambien_en.length&&'posible repetido en '+o.tambien_en.join(', ')].filter(Boolean).map(escH).join(' · ')}</div>
+        ${o.motivos.map(m=>`<span class="tag">${escH(m)}</span>`).join(' ')}</div>
+      <div class="val"><div class="e">${o.precio?eur(o.precio):'—'}</div><div class="sm">precio que pide</div></div>
+      <div class="acc"><a class="btn ghost" href="${escH(o.url)}" target="_blank" rel="noopener">Ver anuncio</a>
+        ${EN_CAMP[o.url]?`<span class="cdesc">En campaña «${escH(EN_CAMP[o.url].join('», «'))}»</span>`:`<button type="button" class="btn" data-camp="${escH(o.url)}">Pasar a campaña</button>`}</div>
+    </div>`).join('')||'<div class="cdesc">Hoy no hay particulares con motivo para llamar en esta ciudad.</div>';
 }
-async function fetchOpps(){
-  const q=($('#q')&&$('#q').value)||'';
-  const r=await api(`/opportunities?barrio=${encodeURIComponent(curFilter)}&q=${encodeURIComponent(q)}`);
-  oppsCache=r.data;renderOpps();
-}
-function renderOpps(){
-  $('#opplist').innerHTML=oppsCache.map(o=>`
-    <div class="opp" onclick="openOpp(${o.id})">
-      <div class="score" style="background:${scoreColor(o.score)}"><span class="n">${o.score}</span><span class="t">ÍNDICE</span></div>
-      <div><div class="nm">${o.owner} ${o.status==='captada'?'<span class="tag" style="background:rgba(58,143,91,.14);color:#3a8f5b">captada</span>':''}</div>
-        <div class="meta">${o.calle}, ${o.num} · ${o.barrio} · ${o.m2} m² · ${o.hab} hab · 👤 ${agentName(o.agent_id)}</div>
-        <span class="tag">${o.signals[0]?o.signals[0].t:''}${o.signals.length>1?' +'+(o.signals.length-1):''}</span></div>
-      <div class="val"><div class="e">${eur(o.val)}</div><div class="sm">valor estimado IA</div></div>
-    </div>`).join('')||'<div class="cdesc">Sin resultados.</div>';
-}
-async function openOpp(id){
-  const {data:o}=await api('/opportunities/'+id);
-  const maxw=Math.max(...o.signals.map(s=>s.w));
-  $('#drawer').innerHTML=`
-    <div class="dhead"><span class="x" onclick="closeDrawer()">×</span><h2>${o.owner}</h2><div class="ad">${o.calle}, ${o.num} · ${o.barrio}</div></div>
-    <div class="dbody">
-      <div class="gauge"><div class="miniscore" style="background:${scoreColor(o.score)}"><span style="font-size:22px;font-family:'JetBrains Mono'">${o.score}</span><span style="font-size:8px">ÍNDICE</span></div>
-        <div style="flex:1"><div style="font-weight:600;font-size:14px;color:var(--navy)">${o.score>=75?'Prioridad alta — contactar hoy':o.score>=55?'Seguimiento esta semana':'Vigilar'}</div>
-        <div class="cdesc" style="margin:2px 0 0">Probabilidad de venta a corto plazo</div></div></div>
-      <div class="sec-t">Señales detectadas por la IA</div>
-      <div class="signals">${o.signals.map(s=>`<div><div class="sig"><span style="flex:1">${s.t}</span><span class="mono" style="color:var(--teal);font-size:12px">+${s.w}</span></div><div class="sigbar"><i style="width:${Math.round(s.w/maxw*100)}%"></i></div><div class="cdesc" style="margin:3px 0 0;font-size:11.5px">${s.desc||''}</div></div>`).join('')}</div>
-      <div class="sec-t">Valoración estimada</div>
-      <div class="kv"><span class="k">Valor de mercado (IA)</span><span class="v">${eur(o.val)}</span></div>
-      <div class="kv"><span class="k">Rango</span><span class="v">${eur(o.val*0.93)} – ${eur(o.val*1.07)}</span></div>
-      <div class="kv"><span class="k">€/m² aplicado</span><span class="v">${eur(o.val/o.m2)}/m²</span></div>
-      <div class="kv"><span class="k">Inmueble</span><span class="v">${o.m2} m² · ${o.hab} hab · ${o.planta} · ${o.asc==='Sí'?'con ascensor':'sin ascensor'}</span></div>
-      <div class="sec-t" id="refoficial-t" style="display:none">Precio oficial de zona · segunda opinión</div>
-      <div id="refoficial" style="display:none;font-size:12.5px;color:var(--muted)">Consultando el motor…</div>
-      <div class="sec-t">Guion de contacto sugerido</div>
-      <div class="script">"Hola ${o.owner.split(' ')[0]}, soy Ana de Mobia. Llevamos casi 30 años vendiendo en ${o.barrio} y ahora mismo tenemos compradores buscando un ${o.hab} habitaciones en la zona. Si alguna vez se plantea vender su vivienda de ${o.calle}, puedo prepararle una valoración gratuita y sin compromiso. ¿Le viene bien que le llame esta semana?"</div>
-      <div class="kv" style="margin-top:14px"><span class="k">Teléfono</span><span class="v mono">${o.phone}</span></div>
-      <div class="sec-t">Vendedor asignado</div>
-      <div style="display:flex;gap:8px"><select id="o_agent" style="flex:1;font-size:13.5px;padding:9px 11px;border:1px solid var(--line);border-radius:9px;background:#fff" aria-label="Agente de la oportunidad">${agentOptions(o.agent_id)}</select><button class="btn gold" id="o_as">Asignar</button></div>
-      <div class="dactions" style="margin-top:12px">
-        <button class="btn block" id="d_cap" ${o.status==='captada'?'disabled':''}>${o.status==='captada'?'✓ En Inmovilla':'Añadir a Inmovilla'}</button>
-        <button class="btn gold block" id="d_call">Programar llamada</button>
-      </div>
-      <button class="btn block" style="margin-top:9px;background:#24394a" onclick="enviarFirma('opportunity',${o.id},'encargo','Hoja de encargo')">📄 Enviar hoja de encargo a firmar</button>
-      <button class="btn ghost block" style="margin-top:9px;color:var(--bad);border-color:var(--bad)" onclick="delOpp(${o.id})">Eliminar oportunidad</button>
-    </div>`;
-  $('#d_cap').onclick=async()=>{const r=await api('/opportunities/'+id+'/capture',{method:'POST'});if(r.ok){toast('Añadido a Inmovilla · '+r.cod_cli);closeDrawer();fetchOpps();loadRadar()}};
-  $('#d_call').onclick=async()=>{await api('/opportunities/'+id+'/call',{method:'POST'});toast('Recordatorio de llamada creado en la agenda');closeDrawer();fetchOpps()};
-  $('#o_as').onclick=async()=>{const r=await api('/opportunities/'+id+'/assign',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({agent_id:$('#o_agent').value})});toast('Oportunidad asignada a '+r.agent.name);closeDrawer();fetchOpps()};
-  $('#drawer').classList.add('show');$('#scrim').classList.add('show');
-  cargarRefOficial(id);
-}
-async function cargarRefOficial(id){
-  const box=$('#refoficial'),tit=$('#refoficial-t');
-  if(!box||!tit) return;
-  tit.style.display='';box.style.display='';box.innerHTML='Consultando el motor…';
-  let res=null; try{res=await api('/opportunities/'+id+'/referencia-oficial');}catch(e){res=null;}
-  const d=res&&res.data;
-  if(!d||!d.disponible){tit.style.display='none';box.style.display='none';return;}
-  if(d.error||!d.ok||!(d.referencias&&d.referencias.length)){box.innerHTML='<span style="color:var(--muted)">El motor no contestó. Inténtalo más tarde.</span>';return;}
-  const pct=n=>(n>=0?'+':'')+n+'%';
-  const rows=d.referencias.map(r=>`<div style="border-bottom:1px solid var(--line);padding:7px 0">
-      <div style="display:flex;justify-content:space-between;gap:8px"><span style="font-weight:600;color:var(--navy)">${r.eur_m2?eur(r.eur_m2)+'/m²':'—'}</span><span class="mono">${r.valor?eur(r.valor):''}</span></div>
-      <div style="color:var(--muted);font-size:11.5px">${r.fuente} · ${r.ambito}${r.periodo?' · '+r.periodo:''}${r.diferencia_pct!=null?' · IA '+pct(r.diferencia_pct):''}</div>
-    </div>`).join('');
-  box.innerHTML=`<div style="color:var(--muted);font-size:11.5px;margin-bottom:6px">España no tasa la vivienda: referencias oficiales de zona, cada una por separado (no se promedian).${d.ambito_fallback?' Dirección no localizada: media del municipio.':''} «IA %» = cuánto se separa nuestra valoración de cada referencia.</div>`
-    +rows
-    +(d.confianza?`<div style="color:var(--muted);font-size:11.5px;margin-top:6px">Confianza ${d.confianza.nivel}: ${d.confianza.motivo}</div>`:'')
-    +(d.referencias[0]&&d.referencias[0].descargado?`<div style="color:var(--muted);font-size:11px;margin-top:3px">Fuentes oficiales (Ministerio de Vivienda, Registradores) · datos descargados ${d.referencias[0].descargado}</div>`:'');
-}
+$('#filters').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;radarCiudad=b.dataset.f;pintaRadar();$('#filters [aria-pressed="true"]').focus()});
+$('#opplist').addEventListener('click',async e=>{
+  const b=e.target.closest('[data-camp]');if(!b)return;const url=b.dataset.camp;
+  const cs=((await api('/campanas').catch(()=>({}))).data||[]).filter(c=>c.estado!=='cerrada');
+  openForm('Pasar a campaña',[{k:'campana',label:'Campaña',type:'select',full:true,opts:[]}],async d=>{
+    const r=await api('/scouting/a-campana',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d.campana==='nueva'?{url,nueva:true}:{url,campana_id:+d.campana})});
+    if(!r.ok)return toast('No se ha añadido: '+escH(r.error||'error'));
+    toast((r.nuevo?'Añadido a «':'Ya estaba en «')+escH(r.campana.nombre)+'»');loadRadar();
+  });
+  $('#m_campana').innerHTML=cs.map(c=>`<option value="${c.id}">${escH(c.nombre)}</option>`).join('')+'<option value="nueva">Nueva campaña de captación</option>';
+});
 
 /* ---------- LEADS ---------- */
 let leadsCache=[];
@@ -457,7 +401,6 @@ function openForm(title,fields,onSave){
 modal.onclick=e=>{if(e.target===modal)closeModal()};
 const BARRIO_OPTS=()=>BARRIOS.map(b=>b.name);
 async function delProp(id,e){e&&e.stopPropagation();if(!confirm('¿Eliminar este inmueble de la cartera?'))return;await api('/properties/'+id,{method:'DELETE'});toast('Inmueble eliminado');loadCartera()}
-async function delOpp(id){if(!confirm('¿Eliminar esta oportunidad?'))return;await api('/opportunities/'+id,{method:'DELETE'});toast('Oportunidad eliminada');closeDrawer();fetchOpps();loadRadar()}
 async function delLead(id){if(!confirm('¿Eliminar este lead?'))return;await api('/leads/'+id,{method:'DELETE'});toast('Lead eliminado');closeDrawer();loadLeads()}
 function wireCrud(){
   $('#addProp').onclick=()=>openForm('Añadir inmueble a cartera',[
@@ -468,17 +411,6 @@ function wireCrud(){
     {k:'price',label:'Precio € (vacío = IA)',t:'number',ph:'auto'},
     {k:'dias',label:'Días en mercado',t:'number',val:0},
   ],async d=>{await api('/properties',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});toast('Inmueble añadido a cartera');loadCartera()});
-  $('#addOpp').onclick=()=>openForm('Añadir oportunidad de captación',[
-    {k:'owner',label:'Propietario',full:true,ph:'Nombre y apellidos'},
-    {k:'barrio',label:'Barrio',type:'select',opts:BARRIO_OPTS(),val:'Russafa'},
-    {k:'calle',label:'Calle',ph:'Carrer de…'},
-    {k:'num',label:'Número',t:'number',val:1},
-    {k:'phone',label:'Teléfono',ph:'6XX XXX XXX'},
-    {k:'m2',label:'Superficie (m²)',t:'number',val:90},
-    {k:'hab',label:'Habitaciones',type:'select',opts:['1','2','3','4','5'],val:'3'},
-    {k:'estado',label:'Estado',type:'select',opts:['A reformar','Buen estado','Reformado / nuevo'],val:'Buen estado'},
-    {k:'planta',label:'Planta',type:'select',opts:['Bajo','Intermedia','Ático'],val:'Intermedia'},
-  ],async d=>{await api('/opportunities',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});toast('Oportunidad añadida');fetchOpps();loadRadar()});
   $('#addLead').onclick=async()=>{const props=(await api('/properties')).data;
     openForm('Registrar lead entrante',[
       {k:'first',label:'Nombre',ph:'Nombre'},{k:'last',label:'Apellidos',ph:'Apellidos'},
@@ -585,7 +517,8 @@ let ME=null;
   $('#today').textContent=new Date().toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
   BARRIOS=(await api('/barrios')).data;AGENTS=(await api('/agents')).data;
   PRECIOS=(await api('/precios-barrio').catch(()=>({}))).ciudades||[];
-  wireAVM();wireCrud();await fetchOpps();await loadRadar();await loadLeads();await loadFirmas();
+  api('/health').then(h=>{if(h.mode)$('#modeNote').textContent='modo '+h.mode}).catch(()=>{});
+  wireAVM();wireCrud();await loadRadar();await loadLeads();await loadFirmas();
 })();
 </script>
 </body>
