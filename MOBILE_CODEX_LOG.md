@@ -54,3 +54,4 @@
 - 27-12-2026 · Scouting en Vercel: se publica solo tras el barrido de las 7:00 y queda de solo lectura (detalle en ESTADO.md).
 - 27-12-2026 · Scouting: botones para elegir ciudad y recuadros por ciudad (detalle en ESTADO.md).
 - 27-12-2026 · Panel de Dirección y Workspace: elegir ciudad, con precios por barrio del barrido (detalle en ESTADO.md).
+- 27-12-2026 · Radar de captación: particulares reales del barrido con motivo para llamar, por ciudad (detalle en ESTADO.md).

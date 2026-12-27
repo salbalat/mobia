@@ -550,3 +550,14 @@ pasan el umbral. El prompt está guardado en `docs/PROMPTS.md`.
 - **Sin cambios:** la web pública, Compradores y las fichas de prueba siguen con los 14 barrios fijos de Valencia (`src/avm.js`).
 - **Comprobado:** 12 pruebas pasan (nueva: `probar-precios-barrio.js`); visto en Vercel y en el servidor, en ordenador y en móvil.
 - **Falta:** el botón «Generar informe» se sale unos píxeles de su tarjeta en el móvil (visto el 27-12, sin tocar).
+
+## 27-12-2026 · Radar de captación con particulares reales
+
+- **Pedido por Salvador** («arregla el radar de captación») y aprobado en el cuadro («Sí, constrúyelo»).
+- **Qué pasaba:** abría sin errores, pero enseñaba 46 propietarios inventados (`src/seed.js`), todos de barrios de Valencia, con índice y cifras de ejemplo.
+- **Ahora:** particulares del último barrido con algún motivo para llamarles, con botones Todas / Valencia / Madrid / Jávea, enlace al anuncio y «Pasar a campaña» (`08_App-Acceso/src/radar.js`, ruta `/api/radar`).
+- **Motivos:** ha bajado de precio; pide al menos un 7 % menos que su barrio (con 5 anuncios o más para comparar); nuevo en el último barrido; 120 días o más anunciado. El 27-12: 31 de 392 (15 Valencia, 4 Madrid, 12 Jávea).
+- **Quitado de la pantalla, sin borrar datos:** los propietarios inventados, el índice, las cifras de ejemplo, la ficha lateral y el botón «Añadir oportunidad». Siguen en la base y en `/api/opportunities`; el Panel de Dirección aún hace cuentas con ellos.
+- **Vercel:** el programa que publica sube ahora también `nuevos-actual.json` e `historial-actual.json`, y comprueba que el Radar de allí da el mismo número que el paquete.
+- **Comprobado:** 13 pruebas pasan (nueva: `probar-radar.js`); visto en Vercel y en el servidor, en ordenador y en móvil. «Pasar a campaña» se probó entero solo en la app de prueba; en las publicadas se abrió y se cerró sin guardar.
+- **Sin comprobar:** la publicación automática de las 7:00 con los dos ficheros nuevos (primera vez, 28-12).
