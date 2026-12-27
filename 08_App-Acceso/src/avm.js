@@ -22,11 +22,10 @@ const PLANTAS = { 'Bajo': 0.94, 'Intermedia': 1.0, 'Ático': 1.10 };
 const barrioPpm = (name) => (BARRIOS.find((b) => b.name === name) || { ppm: 2500 }).ppm;
 
 /**
- * Calcula la valoración de un inmueble.
+ * Calcula la valoración de un inmueble. `base` (€/m²) sustituye al precio fijo del barrio.
  * @returns {{value,min,max,ppm,base,factors}}
  */
-function valuation({ barrio, m2, estado = 'Buen estado', planta = 'Intermedia', asc = 'Sí', ext = 'Exterior luminoso', hab }) {
-  const base = barrioPpm(barrio);
+function valuation({ barrio, m2, estado = 'Buen estado', planta = 'Intermedia', asc = 'Sí', ext = 'Exterior luminoso', hab, base = barrioPpm(barrio) }) {
   const estadoF = ESTADOS[estado] ?? 1;
   const plantaF = PLANTAS[planta] ?? 1;
   m2 = Number(m2) || 90;
@@ -52,18 +51,4 @@ function valuation({ barrio, m2, estado = 'Buen estado', planta = 'Intermedia', 
   };
 }
 
-/** Genera N comparables sintéticos coherentes con la valoración (transparencia del modelo). */
-function comparables(rnd, { barrio, m2, planta }, n = 4) {
-  const estadosArr = Object.keys(ESTADOS), plantasArr = Object.keys(PLANTAS);
-  const out = [];
-  for (let i = 0; i < n; i++) {
-    const dm = Math.max(30, m2 + Math.round((rnd() - 0.5) * 30));
-    const est = estadosArr[Math.floor(rnd() * estadosArr.length)];
-    const pl = plantasArr[Math.floor(rnd() * plantasArr.length)];
-    const v = valuation({ barrio, m2: dm, estado: est, planta: pl, asc: rnd() > 0.3 ? 'Sí' : 'No' });
-    out.push({ m2: dm, estado: est, planta: pl, value: v.value, ppm: v.ppm });
-  }
-  return out;
-}
-
-module.exports = { BARRIOS, ESTADOS, PLANTAS, barrioPpm, valuation, comparables };
+module.exports = { BARRIOS, ESTADOS, PLANTAS, barrioPpm, valuation };

@@ -12,6 +12,7 @@ const auth = require('../src/auth');
 const users = require('../src/users');
 const tele = require('../src/telefonista');
 const scouting = require('../src/scouting');
+const preciosBarrio = require('../src/precios-barrio');
 const municipios = require('../src/municipios');
 const almacenScouting = require('../src/scouting-almacen');
 
@@ -207,7 +208,7 @@ module.exports = async (req, res) => {
     if (!user) return send(res, 401, { error: 'No autenticado' });
     const isDir = user.role === 'direccion';
     // Scouting desde la nube de la UE (Vercel): se trae el último barrido antes de usarlo.
-    if (['scouting', 'captacion', 'seguridad'].includes(r[0])) { try { await scouting.refrescar(); } catch (e) { console.error('scouting nube', e.message); } }
+    if (['scouting', 'captacion', 'seguridad', 'precios-barrio', 'valuation'].includes(r[0])) { try { await scouting.refrescar(); } catch (e) { console.error('scouting nube', e.message); } }
 
     /* ---------- Resumen de captación de particulares (solo dirección; datos reales) ---------- */
     if (r[0] === 'captacion' && m === 'GET') {
@@ -227,6 +228,7 @@ module.exports = async (req, res) => {
     }
     if (r[0] === 'diag') { if (!isDir) return send(res, 403, { error: 'Solo dirección' }); return send(res, 200, await inmovilla.probe()); }
     if (r[0] === 'barrios') return send(res, 200, { data: [...BARRIOS].sort((a, b) => b.ppm - a.ppm) });
+    if (r[0] === 'precios-barrio' && m === 'GET') return send(res, 200, preciosBarrio.resumen());
     if (r[0] === 'agents') return send(res, 200, { data: AGENTS });
 
     /* ---------- Catastro (función disponible para TODOS los usuarios) ---------- */
@@ -504,9 +506,10 @@ module.exports = async (req, res) => {
 
     /* ---------- Valoración ---------- */
     if (r[0] === 'valuation' && m === 'POST') {
-      const p = await readBody(req); const v = avm.valuation(p);
-      let a = (p.m2 | 0) + 7; const rnd = () => (a = (a * 16807) % 2147483647) / 2147483647;
-      return send(res, 200, { data: { ...v, comparables: avm.comparables(rnd, { barrio: p.barrio || 'Russafa', m2: +p.m2 || 90, planta: p.planta }) } });
+      const p = await readBody(req); const m2 = +p.m2 || 90;
+      const b = preciosBarrio.barrio(p.ciudad, p.barrio, m2);
+      if (!b) return send(res, 400, { error: 'Elige una ciudad y un barrio con anuncios suficientes.' });
+      return send(res, 200, { data: { ...avm.valuation({ ...p, m2, base: b.ppm }), anuncios: b.n, comparables: b.comparables } });
     }
 
     /* ---------- Leads ---------- */

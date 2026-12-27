@@ -53,6 +53,10 @@ tr:hover td{background:var(--paper)}
 .feed{max-height:300px;overflow-y:auto}.fitem{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px}
 .fdot{width:8px;height:8px;border-radius:50%;margin-top:5px;flex:none}.ftime{color:var(--muted);font-size:11px}
 @media(max-width:880px){.kpis{grid-template-columns:repeat(2,1fr)}}
+#precioCiudad{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+#precioCiudad button{font:inherit;font-weight:600;font-size:13.5px;color:var(--navy);background:#fff;border:1px solid var(--line);border-radius:22px;padding:0 16px;min-height:44px;cursor:pointer}
+#precioCiudad button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+#precioCiudad button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
 </style>
 <script src="/dentro.js"></script>
 </head>
@@ -87,7 +91,7 @@ tr:hover td{background:var(--paper)}
   </div>
   <div class="row">
     <div class="card"><h2>Embudo de captación<span class="demo">datos de prueba</span></h2><div class="cdesc">Del detectado por IA al encargo firmado (últimos 30 días)</div><div id="funnel"></div></div>
-    <div class="card"><h2>Precio medio por barrio (€/m²)</h2><div class="cdesc">Base del modelo de valoración · Valencia 2026</div><div id="barchart"></div></div>
+    <div class="card"><h2>Precio pedido por barrio (€/m²)</h2><div class="cdesc" id="precioNota"></div><div id="precioCiudad" role="group" aria-label="Ciudad"></div><div id="barchart"></div></div>
   </div>
   <div class="row">
     <div class="card" style="flex:1.3"><h2>Impacto de la automatización<span class="demo">datos de prueba</span></h2><div class="cdesc">Antes vs. con Mobia</div><div id="impact"></div>
@@ -154,8 +158,6 @@ async function load(){
   $('#roi').textContent=k.roi;$('#payback').textContent=k.payback;
   const fmax=d.funnel[0][1];
   $('#funnel').innerHTML=d.funnel.map(f=>`<div style="margin:9px 0"><div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:4px"><span>${f[0]}</span><span class="mono" style="color:var(--navy);font-weight:600">${f[1]}</span></div><div style="height:22px;border-radius:6px;background:var(--sand);overflow:hidden"><div style="height:100%;width:${Math.round(f[1]/fmax*100)}%;background:linear-gradient(90deg,var(--teal),var(--gold));border-radius:6px"></div></div></div>`).join('');
-  const bmax=d.barrios[0].ppm;
-  $('#barchart').innerHTML=d.barrios.map(b=>`<div style="display:flex;align-items:center;gap:9px;margin:5px 0;font-size:12px"><span style="width:150px;color:var(--muted)">${b.name}</span><div style="flex:1;height:14px;background:var(--sand);border-radius:4px;overflow:hidden"><div style="height:100%;width:${Math.round(b.ppm/bmax*100)}%;background:var(--teal);border-radius:4px"></div></div><span class="mono" style="width:60px;text-align:right;color:var(--navy)">${b.ppm}€</span></div>`).join('');
   $('#impact').innerHTML='<table><thead><tr><th>Métrica</th><th>Antes</th><th>Con Mobia</th><th>Mejora</th></tr></thead><tbody>'+d.impacto.map(r=>`<tr><td>${r[0]}</td><td style="color:var(--muted)">${r[1]}</td><td style="font-weight:700;color:var(--navy)">${r[2]}</td><td style="color:var(--good);font-weight:600">▲</td></tr>`).join('')+'</tbody></table>';
   const tt=d.tiers,tot=(tt.A||0)+(tt.B||0)+(tt.C||0)||1;const tc={A:'#bb4d3e',B:'#0b78a8',C:'#66808f'};
   $('#tiers').innerHTML=['A','B','C'].map(t=>`<div style="margin:10px 0"><div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px"><span><b>Tier ${t}</b> · ${t==='A'?'caliente':t==='B'?'templado':'frío'}</span><span class="mono">${tt[t]||0}</span></div><div style="height:16px;border-radius:5px;background:var(--sand);overflow:hidden"><div style="height:100%;width:${Math.round((tt[t]||0)/tot*100)}%;background:${tc[t]};border-radius:5px"></div></div></div>`).join('');
@@ -165,6 +167,19 @@ async function load(){
   await loadPipeline();
   loadRecados();loadCampanas();
 }
+let PRECIOS=null,precioCiudad='';
+const escH=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+async function loadPrecios(){PRECIOS=await api('/precios-barrio').catch(()=>null);pintaPrecios()}
+function pintaPrecios(){
+  const cs=(PRECIOS&&PRECIOS.ciudades)||[];
+  if(!cs.length){$('#precioNota').textContent='No se han podido leer los precios del barrido.';return}
+  const c=cs.find(x=>x.nombre===precioCiudad);
+  $('#precioNota').textContent='Precio mediano que piden los anuncios del barrido del '+new Date(PRECIOS.generado).toLocaleDateString('es-ES',{day:'numeric',month:'long'})+'. No es lo que se paga. '+(c?'Solo barrios con '+PRECIOS.minimo+' anuncios o más.':'Toca una ciudad para ver sus barrios.');
+  $('#precioCiudad').innerHTML=['',...cs.map(x=>x.nombre)].map(n=>`<button type="button" data-ciudad="${escH(n)}" aria-pressed="${n===precioCiudad}">${escH(n||'Todas')}</button>`).join('');
+  const filas=c?c.barrios:cs.filter(x=>x.mediana_m2).map(x=>({name:x.nombre,ppm:x.mediana_m2})),max=Math.max(...filas.map(f=>f.ppm));
+  $('#barchart').innerHTML=filas.map(b=>`<div data-b="${escH(b.name)}" style="display:flex;align-items:center;gap:9px;margin:5px 0;font-size:12px"><span style="width:150px;color:var(--muted)">${escH(b.name)}${b.n?` (${b.n})`:''}</span><div style="flex:1;height:14px;background:var(--sand);border-radius:4px;overflow:hidden"><div style="height:100%;width:${Math.round(b.ppm/max*100)}%;background:var(--teal);border-radius:4px"></div></div><span class="mono" style="width:56px;text-align:right">${b.ppm.toLocaleString('es-ES')}</span></div>`).join('')||'<div class="cdesc">Ningún barrio llega al mínimo de anuncios.</div>';
+}
+$('#precioCiudad').addEventListener('click',e=>{const b=e.target.closest('[data-ciudad]');if(!b)return;precioCiudad=b.dataset.ciudad;pintaPrecios();$('#precioCiudad [aria-pressed="true"]').focus()});
 async function loadRecados(){
   try{
     const {data}=await api('/recados');
@@ -279,7 +294,7 @@ async function openAgent(id){
   if(!meR.ok){location.href='/login.html';return}
   const me=(await meR.json()).user;
   if(me.role!=='direccion'){location.href='/';return}  // los vendedores no acceden al panel
-  load();setInterval(load,60000) /* antes 8000: cada vuelta lee 4 colecciones de Firestore y agotaba la cuota diaria (429, 21-sep) */;
+  load();loadPrecios();setInterval(load,60000) /* antes 8000: cada vuelta lee 4 colecciones de Firestore y agotaba la cuota diaria (429, 21-sep) */;
 })();
 </script>
 </body>
