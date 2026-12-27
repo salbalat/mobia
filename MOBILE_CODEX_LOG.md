@@ -57,3 +57,4 @@
 - 27-12-2026 · Radar de captación: particulares reales del barrido con motivo para llamar, por ciudad (detalle en ESTADO.md).
 - 27-12-2026 · Vercel: sin «Pasar a campaña» en Radar y Scouting; en el servidor sigue (detalle en ESTADO.md).
 - 27-12-2026 · Panel de Dirección: solo datos reales, fuera las cifras de ejemplo (detalle en ESTADO.md).
+- 27-12-2026 · Panel de Dirección: el menú de arriba cabe en el móvil (detalle en ESTADO.md).

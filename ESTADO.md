@@ -573,5 +573,5 @@ pasan el umbral. El prompt está guardado en `docs/PROMPTS.md`.
 - **Volverán** cuando haya leads y agentes reales (hoy falta `INMOVILLA_TOKEN`).
 - **Siguen con datos inventados, sin tocar:** Leads, Mi cartera y las demás pantallas que leen esos 16 leads e inmuebles.
 - **Comprobado:** 14 pruebas pasan (nueva: `probar-panel.js`); visto en Vercel y en el servidor, en ordenador y en móvil.
-- **Sin arreglar, ya pasaba antes:** en el móvil el menú de arriba del Panel se sale unos 490 px.
+- **Menú en el móvil, arreglado** (Salvador, 27-12: «Si»): los botones de arriba del Panel pasan a la línea siguiente en pantallas de hasta 880 px (antes se salían 490 px) y miden 44 px de alto; la tabla de campañas se desliza dentro de su recuadro. Medido en Vercel y en el servidor: 0 px de más. En el ordenador, igual.
 - **Ojo al publicar:** `publicar-en-vercel.mjs` da el OK mirando el barrido y el Radar; si solo cambia una pantalla, puede decir OK unos segundos antes de que Vercel enseñe la nueva.
