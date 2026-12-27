@@ -76,6 +76,8 @@ app.listen(0, '127.0.0.1', async () => {
         ok(!/datos de prueba|demostraci|ROI|payback|340|Impacto|Embudo|Túnel de ventas|Mix de leads|Control del equipo|simulado/i.test(t), donde + ': nada inventado en la pantalla');
         ok(/Captación de particulares/.test(t) && /Catastro/.test(t) && /Actividad reciente/.test(t) && /Telefonista/.test(t), donde + ': lo demás sigue');
         ok(await p.$$eval('#kpis .kpi', (x) => x.every((e) => e.getBoundingClientRect().right <= innerWidth)), donde + ': las cifras caben');
+        const menu = await p.evaluate(() => ({ sobra: document.documentElement.scrollWidth - innerWidth, botones: [...document.querySelectorAll('.topbar a')].map((e) => e.getBoundingClientRect()).map((c) => c.left >= 0 && c.right <= innerWidth && (innerWidth > 880 || c.height >= 44)) }));
+        ok(menu.sobra <= 0 && menu.botones.length === 8 && menu.botones.every(Boolean), donde + `: el menú cabe y se toca bien (sobran ${menu.sobra} px)`);
         await ctx.close(); delete process.env.MIA_COPIA_LECTURA;
       }
       await b.close();

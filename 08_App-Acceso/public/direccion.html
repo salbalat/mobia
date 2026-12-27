@@ -44,6 +44,7 @@ tr:hover td{background:var(--paper)}
 .feed{max-height:300px;overflow-y:auto}.fitem{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px}
 .fdot{width:8px;height:8px;border-radius:50%;margin-top:5px;flex:none}.ftime{color:var(--muted);font-size:11px}
 @media(max-width:880px){.kpis{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:880px){.topbar{padding:16px 20px}.topbar>div{flex-wrap:wrap}.topbar>div:last-child{gap:8px!important}.topbar a{display:inline-flex;align-items:center;min-height:44px}}
 #precioCiudad{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
 #precioCiudad button{font:inherit;font-weight:600;font-size:13.5px;color:var(--navy);background:#fff;border:1px solid var(--line);border-radius:22px;padding:0 16px;min-height:44px;cursor:pointer}
 #precioCiudad button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
@@ -91,7 +92,7 @@ tr:hover td{background:var(--paper)}
   </div>
   <div class="card" style="border:2px solid var(--gold)"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h2>📣 Campañas (promociones)</h2><a href="/campanas.html" style="font-size:13px">Abrir el canvas →</a></div>
     <div class="cdesc">Por cada promoción enviada: contactos, cuántos han contestado, interesados y no interesados</div>
-    <div id="campanasPanel" style="color:var(--muted);font-size:13px">Cargando…</div></div>
+    <div id="campanasPanel" style="color:var(--muted);font-size:13px;overflow-x:auto">Cargando…</div></div>
 
   <div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h2>Actividad reciente</h2>
 </div>
