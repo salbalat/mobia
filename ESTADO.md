@@ -561,3 +561,5 @@ pasan el umbral. El prompt está guardado en `docs/PROMPTS.md`.
 - **Vercel:** el programa que publica sube ahora también `nuevos-actual.json` e `historial-actual.json`, y comprueba que el Radar de allí da el mismo número que el paquete.
 - **Comprobado:** 13 pruebas pasan (nueva: `probar-radar.js`); visto en Vercel y en el servidor, en ordenador y en móvil. «Pasar a campaña» se probó entero solo en la app de prueba; en las publicadas se abrió y se cerró sin guardar.
 - **Sin comprobar:** la publicación automática de las 7:00 con los dos ficheros nuevos (primera vez, 28-12).
+
+- **Vercel, sin campañas** (Salvador, 27-12: «Sí, quítalo»): en la copia de Vercel no salen «Pasar a campaña» (Radar) ni «＋ A campaña» (Scouting), y el servidor de allí se niega a guardarlo, porque esa copia no tiene base de datos y se perdía. En la app del servidor siguen los dos. La pantalla Campañas de Vercel no se ha tocado.

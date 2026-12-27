@@ -55,3 +55,4 @@
 - 27-12-2026 · Scouting: botones para elegir ciudad y recuadros por ciudad (detalle en ESTADO.md).
 - 27-12-2026 · Panel de Dirección y Workspace: elegir ciudad, con precios por barrio del barrido (detalle en ESTADO.md).
 - 27-12-2026 · Radar de captación: particulares reales del barrido con motivo para llamar, por ciudad (detalle en ESTADO.md).
+- 27-12-2026 · Vercel: sin «Pasar a campaña» en Radar y Scouting; en el servidor sigue (detalle en ESTADO.md).
