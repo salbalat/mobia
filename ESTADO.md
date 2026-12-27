@@ -532,4 +532,11 @@ pasan el umbral. El prompt está guardado en `docs/PROMPTS.md`.
 - **Vercel es de solo lectura en Scouting** (`MIA_COPIA_LECTURA` en `vercel.json`): sin «Rastrear ahora» ni elegir ciudades. Las `MIA_NUBE_*` se quitaron de Vercel el 26-12: la nube no respondía y no dejaba entrar. El resto de la app en Vercel va con datos de demostración en memoria.
 - **Comprobado el 27-12:** 1.986 anuncios, Madrid 768 (150 de particulares), mediana 6.282 €/m², en pantalla de ordenador y móvil. Sin comprobar: el encadenado real a las 7:00 (primera vez, el 28-12).
 - **Para apagarlo:** quitar `~/.config/systemd/user/scouting-diario.service.d/vercel.conf` y `systemctl --user daemon-reload`.
-- **Pendiente:** los recuadros de arriba de Scouting suman todas las ciudades aunque se elija una (solo cambia la mediana).
+- **Recuadros por ciudad:** arreglado el mismo día (apartado siguiente).
+
+## 27-12-2026 — Scouting: botones para elegir ciudad (hecho, con el OK de Salvador)
+
+- **Causa:** al entrar no había ciudad elegida y se ordenaba por mayor diferencia: 9 de los 10 primeros eran de Valencia. La ciudad solo se cambiaba en un desplegable entre otros tres, y los recuadros no la seguían.
+- **Ahora:** botones «Todas» y uno por ciudad del barrido, con su número de anuncios. Cambian la lista, los barrios, los recuadros y el aviso de «muy barato». Sin ciudad elegida y con «Mayor diferencia», sale un anuncio de cada ciudad por turno.
+- **Prueba:** `08_App-Acceso/probar-scouting-pantalla.js` (navegador, datos inventados; fallaba antes del arreglo). Comprobado con datos reales en Vercel (ordenador y móvil) y en la app del servidor.
+- **Visto y sin tocar:** en móvil la pantalla es 8 px más ancha que la ventana (ya pasaba antes); Workspace tiene 14 barrios fijos, todos de Valencia (`src/avm.js`).
