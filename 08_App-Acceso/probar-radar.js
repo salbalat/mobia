@@ -24,9 +24,9 @@ const ops = [
   an('sinzona', 'Valencia', { zona: null, dias_en_mercado: 200 }),
 ];
 const escribe = (f, x) => fs.writeFileSync(path.join(dir, f), JSON.stringify(x));
-escribe('actual.json', { generado, universo: ops.length, modo: 'todos', oportunidades: ops, ciudades: ['Valencia', 'Madrid', 'Jávea'].map((nombre) => ({ nombre, mediana_m2: 3000 })) });
+escribe('actual.json', { generado, universo: ops.length, mediana_ciudad_m2: 3000, prima_reformado: 1.2, modo: 'todos', oportunidades: ops, ciudades: ['Valencia', 'Madrid', 'Jávea'].map((nombre) => ({ nombre, mediana_m2: 3000 })) });
 escribe('nuevos-actual.json', { barrido_generado: generado, nuevos: ['https://p/nuevo'], n_nuevos: 1 });
-escribe('historial-actual.json', { barrido_generado: generado, por_url: { 'https://p/viejo': { cambio_eur: -20000 }, 'https://p/normal': { cambio_eur: 5000 } }, repetidos: {} });
+escribe('historial-actual.json', { barrido_generado: generado, por_url: { 'https://p/viejo': { cambio_eur: -20000, cambio_pct: -6.3, desde_precio: generado }, 'https://p/normal': { cambio_eur: 5000, cambio_pct: 2.5, desde_precio: generado } }, repetidos: {} });
 Object.assign(process.env, { MIA_SQLITE: path.join(dir, 'app.db'), SCOUTING_JSON: path.join(dir, 'actual.json'), SCOUTING_NUEVOS_JSON: path.join(dir, 'nuevos-actual.json'),
   SCOUTING_HISTORIAL_JSON: path.join(dir, 'historial-actual.json'), SCOUT_CIUDADES_JSON: path.join(dir, 'ciudades.json'), SCOUT_BARRIDOS_DIR: dir, SESSION_SECRET: 'prueba-' + Date.now() });
 delete process.env.MIA_USERS;
@@ -79,6 +79,17 @@ app.listen(0, '127.0.0.1', async () => {
           await p.reload(); await p.waitForSelector('#opplist .opp'); await p.click('#filters [data-f="Madrid"]');
           ok(/En campaña «/.test(await p.textContent('#opplist')), 'y sigue marcado al volver a entrar');
         }
+        // La copia de Vercel no tiene dónde guardar: ni botón ni guardado (27-12-2026).
+        process.env.MIA_COPIA_LECTURA = '1';
+        await p.goto(base + '/'); await p.waitForSelector('#opplist .opp');
+        ok(await p.locator('#opplist [data-camp]').count() === 0 && await p.locator('#opplist a').count() === 5, quien + ': en la copia de lectura el Radar no deja pasar a campaña');
+        await p.goto(base + '/scouting.html'); await p.waitForSelector('a.ver');
+        ok(await p.locator('button.acamp').count() === 0, quien + ': ni Scouting tampoco');
+        const no = await fetch(base + '/api/scouting/a-campana', { method: 'POST', headers: { cookie: cookies[quien] }, body: JSON.stringify({ url: 'https://p/nuevo', nueva: true }) });
+        ok(no.status === 409, quien + ': y si se pide igual, se niega');
+        delete process.env.MIA_COPIA_LECTURA;
+        await p.reload(); await p.waitForSelector('a.ver');
+        ok(await p.locator('button.acamp').count() > 0, quien + ': en la app del servidor el botón sigue');
         await ctx.close();
       }
       await b.close();

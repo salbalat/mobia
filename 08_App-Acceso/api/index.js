@@ -230,7 +230,7 @@ module.exports = async (req, res) => {
     if (r[0] === 'diag') { if (!isDir) return send(res, 403, { error: 'Solo dirección' }); return send(res, 200, await inmovilla.probe()); }
     if (r[0] === 'barrios') return send(res, 200, { data: [...BARRIOS].sort((a, b) => b.ppm - a.ppm) });
     if (r[0] === 'precios-barrio' && m === 'GET') return send(res, 200, preciosBarrio.resumen());
-    if (r[0] === 'radar' && m === 'GET') return send(res, 200, radar.listar());
+    if (r[0] === 'radar' && m === 'GET') return send(res, 200, { ...radar.listar(), solo_lectura: almacenScouting.soloLectura() });
     if (r[0] === 'agents') return send(res, 200, { data: AGENTS });
 
     /* ---------- Catastro (función disponible para TODOS los usuarios) ---------- */
@@ -250,6 +250,7 @@ module.exports = async (req, res) => {
     if (r[0] === 'scouting') {
       /* Del anuncio a la campaña (07-10-2026): solo anuncios de particular del barrido actual. */
       if (r[1] === 'a-campana' && m === 'POST') {
+        if (almacenScouting.soloLectura()) return send(res, 409, { error: 'Las campañas se llevan en la app del servidor: esta copia no las guarda.' });
         try {
           const b = await readBody(req);
           const a = (scouting.listar().data || []).find((o) => o.url && o.url === b.url);
@@ -301,13 +302,13 @@ module.exports = async (req, res) => {
       if (r[1] === 'nuevos') return send(res, 200, scouting.nuevos());
       if (r[1] === 'historial') return send(res, 200, scouting.historial());
       const q = url.searchParams;
-      return send(res, 200, scouting.listar({
+      return send(res, 200, { solo_lectura: almacenScouting.soloLectura(), ...scouting.listar({
         zona: q.get('zona') || undefined,
         ciudad: q.get('ciudad') || undefined,
         clase: q.get('clase') || undefined,
         min: q.get('min') ? Number(q.get('min')) : undefined,
         limite: q.get('limite') ? Number(q.get('limite')) : undefined,
-      }));
+      }) });
     }
 
     /* ---------- Campañas (promociones) y su canvas de clientes ----------

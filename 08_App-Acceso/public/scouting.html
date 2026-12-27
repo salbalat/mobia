@@ -304,7 +304,7 @@ function pinta(){
         <div><div class="ahorrol">Diferencia</div><div class="ahorro">${o.ahorro_eur==null?'—':eur(o.ahorro_eur)}</div></div>
         ${o.url ? `<a class="ver" href="${o.url}" target="_blank" rel="noopener">Ver anuncio →</a>` : ''}
         ${REP[o.url] ? `<span class="rep">posible repetido: también en ${REP[o.url].map(x => `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.portal||'otro')}</a>`).join(', ')}</span>` : ''}
-        ${o.anunciante === 'particular' && o.url ? (EN_CAMP[o.url] ? `<span class="encamp">✓ en campaña «${esc(EN_CAMP[o.url].join('», «'))}»</span>` : `<button class="acamp" data-url="${esc(o.url)}">＋ A campaña</button>`) : ''}
+        ${o.anunciante === 'particular' && o.url && !D.solo_lectura ? (EN_CAMP[o.url] ? `<span class="encamp">✓ en campaña «${esc(EN_CAMP[o.url].join('», «'))}»</span>` : `<button class="acamp" data-url="${esc(o.url)}">＋ A campaña</button>`) : ''}
       </div>
     </article>`).join('') || '<div class="card" style="color:var(--muted)">Nada con esos filtros.</div>';
 }

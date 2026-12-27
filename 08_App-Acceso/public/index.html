@@ -271,7 +271,7 @@ function pintaRadar(){
         ${o.motivos.map(m=>`<span class="tag">${escH(m)}</span>`).join(' ')}</div>
       <div class="val"><div class="e">${o.precio?eur(o.precio):'—'}</div><div class="sm">precio que pide</div></div>
       <div class="acc"><a class="btn ghost" href="${escH(o.url)}" target="_blank" rel="noopener">Ver anuncio</a>
-        ${EN_CAMP[o.url]?`<span class="cdesc">En campaña «${escH(EN_CAMP[o.url].join('», «'))}»</span>`:`<button type="button" class="btn" data-camp="${escH(o.url)}">Pasar a campaña</button>`}</div>
+        ${EN_CAMP[o.url]?`<span class="cdesc">En campaña «${escH(EN_CAMP[o.url].join('», «'))}»</span>`:RADAR.solo_lectura?'':`<button type="button" class="btn" data-camp="${escH(o.url)}">Pasar a campaña</button>`}</div>
     </div>`).join('')||'<div class="cdesc">Hoy no hay particulares con motivo para llamar en esta ciudad.</div>';
 }
 $('#filters').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;radarCiudad=b.dataset.f;pintaRadar();$('#filters [aria-pressed="true"]').focus()});
